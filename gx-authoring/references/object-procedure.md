@@ -171,11 +171,11 @@ Procedure AddProduct
 {
 	New
 		ProductName = &Name
-		ProductDescription = &Description
+		ProductPrice = &Price
 	EndNew
 
 	#Rules
-		parm(in: &Name, in: &Description);
+		parm(in: &Name, in: &Price);
 	#End
 
 	#Conditions
@@ -183,7 +183,7 @@ Procedure AddProduct
 
 	#Variables
 		Name [ DataType = 'Attribute:ProductName' ]
-		Description [ DataType = 'Attribute:ProductDescription' ]
+		Price [ DataType = 'Attribute:ProductPrice' ]
 	#End
 
 	#Properties

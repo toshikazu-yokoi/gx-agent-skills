@@ -1,0 +1,19 @@
+Transaction Customer
+{
+	CustomerId* [ DataType = 'Numeric(10.0)', Autonumber = 'True' ]
+	CustomerName! [ DataType = 'VarChar(128)' ]
+	CustomerEmail [ DataType = 'VarChar(128)' ]
+	CustomerActive [ DataType = 'Boolean' ]
+
+	#Rules
+	#End
+
+	#Events
+	#End
+
+	#Variables
+	#End
+
+	#Properties
+	#End
+}

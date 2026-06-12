@@ -211,4 +211,3 @@ relatedObjects: [OBJ-TBL, OBJ-DPR]
 openQuestions:
   - "Source examples are inconsistent about emitting all sections; catalog examples include all in-file sections, with #Documentation excluded because the output contract forbids it inside the .gx main file"
   - "Source error literals used the ! prefix on translatable user-facing texts; corrected to translatable form per the literal rules"
-  - "Mode comparison operator in events (= vs ==) needs confirmation against gxnext validate"

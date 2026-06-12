@@ -1,0 +1,59 @@
+# gxnext / GeneXus MCP server — discovery notes (2026-06-12)
+
+Findings confirmed empirically on macOS against **GeneXus Next 2026.01** (engine `19.2.0.265`,
+container `bl-265-services1.2.106`) with **GeneXus.Next.CLI 1.0.0**. These notes ground the
+gx-kb skill and the validation pipeline; the runtime source of truth remains
+`gxnext list-tools --json`.
+
+## Architecture
+
+- `gxnext` is a thin CLI client for the **GeneXus MCP server** (`GeneXus.PIA.McpServer`).
+  Its only built-in command is `list-tools`; every other command is generated dynamically
+  (kebab-case) from the tools the server exposes.
+- Default server URL: `http://127.0.0.1:1989/mcp` (`-s` / `$GXNEXT_MCP_SERVER` to override;
+  `$GXNEXT_MCP_SERVER_EXE` for auto-start).
+- The MCP server **ships with GeneXus Next 2026.01+** (it does not exist in older builds and is
+  not on NuGet — only the CLI client is). On macOS the server lives inside the GeneXus Next
+  backend container (e.g. `/app/GeneXus.PIA.McpServer.dll`) and port 1989 is mapped to the host.
+  The services-host `settings.json` (container `/app/settings.json`) has an `McpServer` section
+  (`Url`, `Port`, `AutoStart`, `SessionIdleTimeoutMinutes`). With `AutoStart: false` it can be
+  started manually: `docker exec -d <gxms-container> dotnet /app/GeneXus.PIA.McpServer.dll`.
+
+## Tool inventory (snapshot: docs/gxnext-tools-snapshot.json)
+
+12 tools: `create_knowledge_base`, `open_knowledge_base`, `close_knowledge_base`,
+`export_kb_to_text`, `import_text_to_kb`, `validate_kb_text_files`, `delete_kb_objects`,
+`build_all`, `build_one`, `reorganize`, `create_or_impact_database`, `run`.
+
+Notable schema conventions:
+- Most tools take `{request: {...}, currentDirectory}`. **`currentDirectory` (the directory
+  gxnext is invoked from) routes the request to a KB session** — the server binds the session
+  to that directory string at create/open time.
+- `names` selectors: `[all]`, `*`, `ObjectName`, `Module.ObjectName`, `typeName:ObjectName`,
+  `typeName:*`, `[kb]`, `[root]`, `environment:Name`, `version:Name`.
+- File I/O (`rootDirectory`) is performed **server-side**: paths must be visible to the server
+  process. On macOS that means container paths; `~/GeneXus/data/kbs` ↔ `/app/kbs` is bind-mounted.
+
+## Proven validation flow
+
+```bash
+mkdir session && cd session
+gxnext create-knowledge-base --knowledge-base-name GxAgentFixture   # 18s; exports KB text to cwd (server-side)
+# place fixture .gx files under <server-visible>/src/  (macOS: docker cp into the container)
+gxnext validate-kb-text-files --names "[all]" --root-directory <server-visible-root>
+# -> "✓ Validation completed successfully" / per-file [ERROR] lines with file:line positions
+```
+
+Validation result for this repo's fixture (2026-06-12): **13 objects, 0 errors, 0 warnings** —
+all catalog examples pass real engine validation.
+
+## Canonical text format confirmations (vs. catalog assumptions)
+
+The KB export (`export_kb_to_text` / create-KB side effect) confirmed:
+- `*.kb.gx` `#Product` section uses **`ProductVersion`** (e.g. `"19.2.0.265"`) — never `ProductNumber`.
+- **`CurrentEnvironment` lives in `<name>.local.kb.gx`**, not the shared `.kb.gx` (decision D4 correct).
+- `BackendOnly = "True"`, `KbLanguage = "English"` in `.kb.gx` `#Properties`.
+- Directory layout `src/#preferences/`, `src/#categories/`, `src/#localization/`, `ref/GeneXus/`
+  matches the output contract in `catalog/artifacts/output-rules.yaml`.
+- Engine-validated syntax details: `&Mode = TrnMode.Insert` (single `=` comparison) is valid;
+  SDT collection iteration via item instance + `.Add(&item)` is valid.

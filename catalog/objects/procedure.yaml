@@ -153,11 +153,11 @@ examples:
           {
           	New
           		ProductName = &Name
-          		ProductDescription = &Description
+          		ProductPrice = &Price
           	EndNew
 
           	#Rules
-          		parm(in: &Name, in: &Description);
+          		parm(in: &Name, in: &Price);
           	#End
 
           	#Conditions
@@ -165,7 +165,7 @@ examples:
 
           	#Variables
           		Name [ DataType = 'Attribute:ProductName' ]
-          		Description [ DataType = 'Attribute:ProductDescription' ]
+          		Price [ DataType = 'Attribute:ProductPrice' ]
           	#End
 
           	#Properties
@@ -207,4 +207,3 @@ relatedObjects: [OBJ-TRN, OBJ-SDT, OBJ-DPR]
 openQuestions:
   - "Commit usage is inconsistent in the source (update examples include Commit, create examples omit it); canonical commit policy unstated"
   - "The Sub signature comment format is shown only by example, not formally specified"
-  - "Collection Add() pattern rewritten to item-instance style; original multi-argument Add() signature was undefined in the source — verify against gxnext validate"

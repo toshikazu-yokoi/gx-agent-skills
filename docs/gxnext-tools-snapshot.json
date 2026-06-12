@@ -1,0 +1,829 @@
+[
+  {
+    "name": "reorganize",
+    "description": "Executes reorganization",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for reorganization",
+          "type": "object",
+          "properties": {
+            "doNotExecuteReorg": {
+              "description": "If true, do not execute reorganization",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "failIfReorg": {
+              "description": "If true, fail if reorganization is required",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "build_all",
+    "description": "Builds all objects in the working model with specified options",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for building all objects",
+          "type": "object",
+          "properties": {
+            "objectName": {
+              "description": "Object name to build. If null or empty, builds all objects.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectKey": {
+              "description": "Object key to build",
+              "type": "string",
+              "format": "uuid"
+            },
+            "forceRebuild": {
+              "description": "Whether to force a rebuild even if object hasn\u0027t changed",
+              "type": "boolean"
+            },
+            "detailedNavigation": {
+              "description": "Whether to generate detailed navigation information",
+              "type": "boolean"
+            },
+            "doNotExecuteReorg": {
+              "type": "boolean"
+            },
+            "failIfReorg": {
+              "type": "boolean"
+            },
+            "compileMains": {
+              "type": "boolean"
+            },
+            "buildCalled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "close_knowledge_base",
+    "description": "Closes an opened GeneXus Knowledge Base",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "directory": {
+          "description": "Directory path of the Knowledge Base to close",
+          "type": "string"
+        }
+      },
+      "required": [
+        "directory"
+      ]
+    }
+  },
+  {
+    "name": "export_kb_to_text",
+    "description": "Exports GeneXus objects from the Knowledge Base to text files. Only \u0027names\u0027 is required (use \u0027[all]\u0027 for entire KB). All other parameters are optional and have sensible defaults.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for exporting KB objects to text files",
+          "type": "object",
+          "properties": {
+            "indentString": {
+              "description": "String used for indentation in exported text files",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rootDirectory": {
+              "description": "Root directory for the file system operations",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "names": {
+              "description": "Array of selectors. Each element can be: [all] or * (entire KB), ObjectName (unqualified, matches by suffix), Module.ObjectName (dot-qualified, e.g. BusinessLogic.Customer), typeName:ObjectName or typeName:* (type filter, e.g. transaction:Customer, procedure:*), [kb] (KB metadata), [root] (root module), environment:Name, version:Name. Modules and folders include children recursively.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "listOnly": {
+              "description": "Only list the objects without performing the operation",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "stopOnError": {
+              "description": "Stop processing on the first error",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "skip": {
+              "description": "Number of objects to skip from the beginning of the list. Useful for resuming large operations that failed partway through.",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ignore": {
+              "description": "Array of selectors for objects to exclude. Supports the same syntax as Names (e.g. ObjectName, Module.ObjectName, typeName:*, [all]). The effective set is Names minus Ignore.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "names"
+          ]
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "create_or_impact_database",
+    "description": "Create or impact database",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for creating or impacting database",
+          "type": "object",
+          "properties": {
+            "executeCreate": {
+              "description": "Whether to execute database creation",
+              "type": "boolean"
+            },
+            "isCreate": {
+              "description": "Whether this is a create operation (true) or impact operation (false)",
+              "type": "boolean"
+            },
+            "objectKey": {
+              "description": "Object key for the database operation",
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "delete_kb_objects",
+    "description": "Deletes GeneXus objects from the Knowledge Base resolved from text Format files on disk",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for deleting KB objects",
+          "type": "object",
+          "properties": {
+            "includeChildren": {
+              "description": "Include children of modules and folders recursively",
+              "type": "boolean"
+            },
+            "rootDirectory": {
+              "description": "Root directory for the file system operations",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "names": {
+              "description": "Array of selectors. Each element can be: [all] or * (entire KB), ObjectName (unqualified, matches by suffix), Module.ObjectName (dot-qualified, e.g. BusinessLogic.Customer), typeName:ObjectName or typeName:* (type filter, e.g. transaction:Customer, procedure:*), [kb] (KB metadata), [root] (root module), environment:Name, version:Name. Modules and folders include children recursively.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "listOnly": {
+              "description": "Only list the objects without performing the operation",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "stopOnError": {
+              "description": "Stop processing on the first error",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "skip": {
+              "description": "Number of objects to skip from the beginning of the list. Useful for resuming large operations that failed partway through.",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ignore": {
+              "description": "Array of selectors for objects to exclude. Supports the same syntax as Names (e.g. ObjectName, Module.ObjectName, typeName:*, [all]). The effective set is Names minus Ignore.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "names"
+          ]
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "run",
+    "description": "Run the application",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for running a specific object",
+          "type": "object",
+          "properties": {
+            "objectKey": {
+              "description": "GUID of the object to run",
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            },
+            "build": {
+              "description": "Whether to build the object before running",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "forceRebuild": {
+              "description": "Whether to force a full rebuild of the object",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "buildCalled": {
+              "description": "Whether to also build called objects",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "detailedNavigation": {
+              "description": "Whether to generate detailed navigation information",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "parameters": {
+              "description": "Parameters to pass to the executed object",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "import_text_to_kb",
+    "description": "Imports text files back into the GeneXus Knowledge Base",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for importing text files into KB",
+          "type": "object",
+          "properties": {
+            "includeChildren": {
+              "description": "Include children of modules and folders recursively",
+              "type": "boolean"
+            },
+            "forceSave": {
+              "description": "Force saving of objects even when they have not changed",
+              "type": "boolean"
+            },
+            "rootDirectory": {
+              "description": "Root directory for the file system operations",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "names": {
+              "description": "Array of selectors. Each element can be: [all] or * (entire KB), ObjectName (unqualified, matches by suffix), Module.ObjectName (dot-qualified, e.g. BusinessLogic.Customer), typeName:ObjectName or typeName:* (type filter, e.g. transaction:Customer, procedure:*), [kb] (KB metadata), [root] (root module), environment:Name, version:Name. Modules and folders include children recursively.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "listOnly": {
+              "description": "Only list the objects without performing the operation",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "stopOnError": {
+              "description": "Stop processing on the first error",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "skip": {
+              "description": "Number of objects to skip from the beginning of the list. Useful for resuming large operations that failed partway through.",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ignore": {
+              "description": "Array of selectors for objects to exclude. Supports the same syntax as Names (e.g. ObjectName, Module.ObjectName, typeName:*, [all]). The effective set is Names minus Ignore.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "names"
+          ]
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "build_one",
+    "description": "Builds a specific object by name or key",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for building a specific object",
+          "type": "object",
+          "properties": {
+            "objectName": {
+              "description": "Object name to build. If null or empty, builds all objects.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "objectKey": {
+              "description": "Object key to build",
+              "type": "string",
+              "format": "uuid"
+            },
+            "forceRebuild": {
+              "description": "Whether to force a rebuild even if object hasn\u0027t changed",
+              "type": "boolean"
+            },
+            "detailedNavigation": {
+              "description": "Whether to generate detailed navigation information",
+              "type": "boolean"
+            },
+            "doNotExecuteReorg": {
+              "type": "boolean"
+            },
+            "failIfReorg": {
+              "type": "boolean"
+            },
+            "compileMains": {
+              "type": "boolean"
+            },
+            "buildCalled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "open_knowledge_base",
+    "description": "Opens an existing GeneXus Knowledge Base, only \u0027knowledgeBaseName\u0027 is required. All other parameters are optional and have sensible defaults. If the current directory does not contain a \u0027src\u0027 folder, exports all KB objects as text files to it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for opening a Knowledge Base",
+          "type": "object",
+          "properties": {
+            "knowledgeBaseName": {
+              "type": "string"
+            },
+            "directory": {
+              "description": "Directory where the Knowledge Base is located",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "mdfPath": {
+              "description": "Path to the MDF file for SQL Server databases",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "enableMultiuser": {
+              "description": "Whether to enable multi-user mode",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "compressData": {
+              "description": "Whether to compress data",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "databaseUser": {
+              "description": "Database user name",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "databasePassword": {
+              "description": "Database password",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "autoUpdate": {
+              "description": "Whether to automatically update the KB when opening",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "detachOnClose": {
+              "description": "Whether to detach the database when closing the KB",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "targetModelId": {
+              "description": "Target model ID to open",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "knowledgeBaseName"
+          ]
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory from which the tool is being called.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "create_knowledge_base",
+    "description": "Creates a new GeneXus Knowledge Base with the specified configuration, only \u0027knowledgeBaseName\u0027 is required. All other parameters are optional and have sensible defaults. After creation, exports all KB objects as text files to the current directory.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for creating a Knowledge Base",
+          "type": "object",
+          "properties": {
+            "knowledgeBaseName": {
+              "description": "Name of the Knowledge Base to create",
+              "type": "string"
+            },
+            "environment": {
+              "description": "Environment to use for creating the Knowledge Base, e.g., \u0027Java\u0027, \u0027.NET\u0027",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dbms": {
+              "description": "Database Management System to use for creating the Knowledge Base, e.g., \u0027SQLServer\u0027, \u0027Oracle\u0027, \u0027MySQL\u0027, \u0027PostgreSQL\u0027",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "directory": {
+              "description": "Directory where the Knowledge Base will be created",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "serverInstance": {
+              "description": "SQL Server instance name",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dbName": {
+              "description": "Database name for the Knowledge Base",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dbCollation": {
+              "description": "Database collation to use",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "userId": {
+              "description": "Database user ID",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "password": {
+              "description": "Database password",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "integratedSecurity": {
+              "description": "Whether to use Windows integrated security",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "createDbInKbFolder": {
+              "description": "Whether to create the database in the KB folder",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "detachOnClose": {
+              "description": "Whether to detach the database when closing the KB",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "useExistentDB": {
+              "description": "Whether to use an existing database",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "templatesPath": {
+              "description": "Path to the templates directory",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "language": {
+              "description": "Default language for the Knowledge Base",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "overwrite": {
+              "description": "Whether to overwrite an existing Knowledge Base",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "bulkCopyFile": {
+              "description": "Path to bulk copy file for initial data",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "conversions": {
+              "description": "Conversions to apply during creation",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "forceTemplate": {
+              "description": "Whether to force the template to be applied",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "backendOnly": {
+              "description": "Whether to create the KB in backend-only mode (no UI objects like themes, user controls, or design system resources). When null, defaults to true (backend-only). MSBuild task sets this to false explicitly.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "knowledgeBaseName"
+          ]
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory from which the tool is being called. All KB objects will be exported here after creation.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  },
+  {
+    "name": "validate_kb_text_files",
+    "description": "Validates GeneXus Object Text Format files without modifying the Knowledge Base",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "description": "Configuration for validating KB text files",
+          "type": "object",
+          "properties": {
+            "includeChildren": {
+              "description": "Include children of modules and folders recursively",
+              "type": "boolean"
+            },
+            "rootDirectory": {
+              "description": "Root directory for the file system operations",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "names": {
+              "description": "Array of selectors. Each element can be: [all] or * (entire KB), ObjectName (unqualified, matches by suffix), Module.ObjectName (dot-qualified, e.g. BusinessLogic.Customer), typeName:ObjectName or typeName:* (type filter, e.g. transaction:Customer, procedure:*), [kb] (KB metadata), [root] (root module), environment:Name, version:Name. Modules and folders include children recursively.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "listOnly": {
+              "description": "Only list the objects without performing the operation",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "stopOnError": {
+              "description": "Stop processing on the first error",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "skip": {
+              "description": "Number of objects to skip from the beginning of the list. Useful for resuming large operations that failed partway through.",
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ignore": {
+              "description": "Array of selectors for objects to exclude. Supports the same syntax as Names (e.g. ObjectName, Module.ObjectName, typeName:*, [all]). The effective set is Names minus Ignore.",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "names"
+          ]
+        },
+        "currentDirectory": {
+          "description": "Absolute path of the current working directory. The server uses it to identify which Knowledge Base this request belongs to, especially across MCP session rotations.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request",
+        "currentDirectory"
+      ]
+    }
+  }
+]

@@ -95,6 +95,13 @@ for (const o of objects) {
 {
   console.log("Materializing fixture examples:");
   const fixtureRoot = path.join(ROOT, "catalog", "examples", "fixture-kb");
+  // support objects: hand-maintained fixtures that examples depend on (e.g. referenced Transactions)
+  const supportRoot = path.join(ROOT, "catalog", "examples", "support");
+  if (fs.existsSync(supportRoot)) {
+    for (const f of fs.readdirSync(path.join(supportRoot, "src"))) {
+      write(path.join(fixtureRoot, "src", f), read(path.join(supportRoot, "src", f)));
+    }
+  }
   const manifest = [];
   for (const o of objects) {
     for (const ex of o.data.examples ?? []) {
