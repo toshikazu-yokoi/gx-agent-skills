@@ -204,6 +204,12 @@
     "file": "catalog/examples/fixture-kb/src/OrdersSince.gx"
   },
   {
+    "id": "EX-QRY-004",
+    "object": "OBJ-QRY",
+    "title": "Primitive-typed parameter",
+    "file": "catalog/examples/fixture-kb/src/OrdersAboveTotal.gx"
+  },
+  {
     "id": "EX-SDT-001",
     "object": "OBJ-SDT",
     "title": "Flat SDT",

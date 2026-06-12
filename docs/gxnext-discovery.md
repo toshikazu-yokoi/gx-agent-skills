@@ -77,14 +77,17 @@ The KB export (`export_kb_to_text` / create-KB side effect) confirmed:
   (`File AppConfig` validates; `File AppSettings.json` parses the dot as a module qualifier).
   Content is inline text or a raw sibling artifact named with the physical file name; IDE
   binary exports produce `<physical-name>.gx` + raw sibling.
-- **Query (PARTIALLY RESOLVED 2026-06-12)**: parameters are declared WITHOUT `&` and referenced
-  WITH `&` from filters; `#Filters` lines take NO semicolons. ATTRIBUTE-DERIVED parameters are
-  typed with `BasedOn = '<attribute>'` (e.g. `FromDate [ BasedOn = 'OrderDate' ]`) — the same
-  attribute-derivation concept that variable definitions express as `DataType = 'Attribute:X'`.
-  Per expert feedback, PRIMITIVE-typed parameters (Numeric/Character/VarChar/Date, ...) are also
-  supported via a different notation (pending an IDE sample; the literal `[ DataType = 'Date' ]`
-  form fails). Canonical export serialization: lowercase clause keywords (`by`), property
-  brackets on indented continuation lines, empty sections omitted.
+- **Query (RESOLVED 2026-06-12, IDE samples + round-trip)**: parameters are declared WITHOUT `&`
+  and referenced WITH `&` from filters; `#Filters` lines take NO semicolons. Attribute-derived
+  parameters: `BasedOn = '<attribute>'` (the concept variables express as `DataType = 'Attribute:X'`).
+  Primitive-typed and collection parameters serialize WITHOUT any type notation in the text format
+  (Description only; IDE-side type metadata is not exported) and validate with usage-based typing.
+  `DataType = '...'` on a Query parameter is invalid. DataSelector parameters are the OPPOSITE:
+  `&Name [ DataType = 'Date' ]` round-trips (engine-confirmed).
+- **Round-trip duplication WARNING**: repeatedly importing/validating the same object can
+  duplicate section entries — an object validated/imported ~5 times accumulated five copies of
+  its `#Orders` entry and a stray `;` line in `#Conditions`. Export-and-diff after import is a
+  prudent guard for repeated syncs of the same object.
 - **BPD (RESOLVED 2026-06-12)**: the text header is `BPDiagram <name>` with a `#Diagram`
   XML section (empty diagram = `<Properties />`) — not raw JSON. The inner #Diagram XML
   schema for non-empty diagrams is still undocumented.

@@ -31,3 +31,6 @@ Guarantee that every written `.gx` artifact is syntactically valid, imported int
 - Import rejects an artifact → read the rejection reason, fix the artifact or its references, and re-run the import for the affected artifacts.
 - Integration check reports broken cross-references → locate the missing or renamed objects under `src/**`, fix the references, then repeat validate, import, and the integration check.
 - The validate or import operation cannot be found in the tool list → re-run `gxnext list-tools --json` (or refresh the MCP tool list) and report to the user if the operation is genuinely unavailable; do not guess tool names.
+
+# Caveats
+- Repeatedly importing/validating the same object can duplicate entries in some sections (observed: `#Orders` entries duplicated and a stray `;` accumulated in `#Conditions` after ~5 imports of one DataSelector, engine 19.2.0.265). For repeated syncs of one object, export it back afterwards and diff against the intended text.

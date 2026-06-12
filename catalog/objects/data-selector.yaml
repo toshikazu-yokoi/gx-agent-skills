@@ -137,4 +137,4 @@ examples:
           }
 relatedObjects: [OBJ-DPR, OBJ-QRY, OBJ-PRC, OBJ-TRN]
 openQuestions:
-  - "DataSelector parameter names start with `&` while Query (OBJ-QRY) parameters are prefix-less; this is an explicit cross-object exception, kept as the source rule states"
+  - "ENGINE-CONFIRMED (2026-06-12, round-trip): DataSelector parameters use the `&` prefix WITH `DataType = '...'` typing (e.g. `&StartDate [ DataType = 'Date' ]`), while Query parameters are prefix-less and never carry DataType — the cross-object asymmetry is real"
