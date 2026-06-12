@@ -1,0 +1,166 @@
+name: properties-object-external-object
+description: Configurable external object properties
+source: nexa/references/properties-object-external-object.md
+object: OBJ-EXO
+appliesTo: "External Object objects"
+categories:
+  - name: GENERAL
+    include: "properties-common"
+    properties:
+      - name: Type
+        description: Integration kind used to consume the external implementation
+        type: "enum{Native Object,Stored Procedure,WSDL,Java Session Bean,SAP Connector Interface}"
+        options:
+          - {value: "Native Object", description: "Uses native object integration"}
+          - {value: "Stored Procedure", description: "Uses database stored procedure integration"}
+          - {value: "WSDL", description: "Uses WSDL-based service definition"}
+          - {value: "Java Session Bean", description: "Uses Java Session Bean integration mode"}
+          - {value: "SAP Connector Interface", description: "Uses SAP Connector Interface integration"}
+        default: "Native Object"
+      - name: Namespace
+        description: Namespace used when generating external references
+        type: "string"
+      - name: ImporterVersion
+        description: Importer version used to track the source metadata format
+        type: "string"
+      - name: SourceURI
+        description: Source URI used to import external object metadata
+        type: "string"
+  - name: DOTNET FRAMEWORK INFORMATION
+    properties:
+      - name: .Net External Name
+        description: .NET runtime type name used to bind the external implementation
+        type: "string"
+      - name: AssemblyName
+        description: .NET assembly name that contains the external implementation
+        type: "string"
+      - name: .Net Constructor Parameters
+        description: Constructor arguments used in .NET runtime binding
+        type: "string"
+  - name: DOTNET INFORMATION
+    properties:
+      - name: .Net Core External Name
+        description: .NET runtime type name used to bind the external implementation
+        type: "string"
+      - name: NetCoreAssemblyName
+        description: .NET assembly name that contains the external implementation
+        type: "string"
+      - name: NetCorePackageName
+        description: NuGet package name used to resolve the dependency
+        type: "string"
+      - name: NetCorePackageVersion
+        description: NuGet package version used to resolve the dependency
+        type: "string"
+      - name: .Net Core Constructor Parameters
+        description: Constructor arguments used in .NET Core runtime binding
+        type: "string"
+  - name: JAVA INFORMATION
+    properties:
+      - name: Java External Name
+        description: Java class name used to bind the external implementation
+        type: "string"
+      - name: JavaArtifactId
+        description: Artifact id used to resolve Java dependency
+        type: "string"
+      - name: JavaArtifactVersion
+        description: Maven artifact version used to resolve the dependency
+        type: "string"
+      - name: External Package Name
+        description: Java package that contains the external class
+        type: "string"
+      - name: Java Constructor Parameters
+        description: Constructor arguments used in Java runtime binding
+        type: "string"
+  - name: RUBY INFORMATION
+    properties:
+      - name: Ruby External Name
+        description: Ruby class or module name used to bind the external implementation
+        type: "string"
+      - name: Required file
+        description: Runtime file required by Ruby integration
+        type: "string"
+      - name: Ruby Constructor Parameters
+        description: Constructor arguments used in Ruby runtime binding
+        type: "string"
+  - name: IOS INFORMATION
+    properties:
+      - name: iOS External Name
+        description: iOS class name used to bind the external implementation
+        type: "string"
+      - name: Library Name
+        description: iOS library name that contains the external implementation
+        type: "string"
+      - name: Header File Name
+        description: iOS header file that declares the external implementation
+        type: "string"
+  - name: ANDROID INFORMATION
+    properties:
+      - name: Android External Name
+        description: Android class name used to bind the external implementation
+        type: "string"
+      - name: External Package Name
+        description: Android package that contains the external class
+        type: "string"
+  - name: JAVASCRIPT INFORMATION
+    properties:
+      - name: Javascript External Name
+        description: JavaScript symbol name used to bind the external implementation
+        type: "string"
+      - name: Javascript Referenced file
+        description: JavaScript file loaded for external object runtime
+        type: "string"
+  - name: JAVASCRIPT MODULE INFORMATION
+    properties:
+      - name: Javascript Module Name
+        description: JavaScript module name used to import the dependency
+        type: "string"
+      - name: Javascript Module Path
+        description: Path used to resolve the JavaScript module location
+        type: "string"
+      - name: Javascript Module Reference
+        description: Reference used to install or resolve module dependency
+        type: "string"
+  - name: EXTERNAL OBJECT METHOD PROPERTIES
+    properties:
+      - name: Internal Name
+        description: Internal identifier used in generated code
+        type: "string"
+      - name: Type
+        description: GeneXus data type used by the external method member
+        type: "string"
+      - name: Based on
+        description: Base attribute or domain used for definition
+        type: "string"
+      - name: XML Name
+        description: XML element name used in serialization
+        type: "string"
+  - name: EXTERNAL OBJECT PROPERTY PROPERTIES
+    properties:
+      - name: Property Type
+        description: Access mode for external object property
+        type: "enum{Read/Write,Read,Write,Member}"
+        options:
+          - {value: "Read/Write", description: "Allows both read and write access"}
+          - {value: "Read", description: "Allows read access only"}
+          - {value: "Write", description: "Allows write access only"}
+          - {value: "Member", description: "Exposes the item as a member"}
+        default: "Read/Write"
+      - name: Collection Item Name
+        description: Element name used inside collections
+        type: "string"
+      - name: ControlType
+        description: UI control used to edit or display the value
+        type: "enum{Combo Box,Radio Button,Edit,Check Box,Dynamic Combo Box,List Box,Dynamic List Box,Image}"
+        options:
+          - {value: "Combo Box", description: "Renders a drop-down selector with fixed values"}
+          - {value: "Radio Button", description: "Renders mutually exclusive options as radio buttons"}
+          - {value: "Edit", description: "Renders a standard editable input field"}
+          - {value: "Check Box", description: "Renders a boolean value as a checkbox"}
+          - {value: "Dynamic Combo Box", description: "Renders a drop-down selector loaded dynamically"}
+          - {value: "List Box", description: "Renders a visible list selector with fixed values"}
+          - {value: "Dynamic List Box", description: "Renders a visible list selector loaded dynamically"}
+          - {value: "Image", description: "Renders the value as an image"}
+        default: "Edit"
+notes: |
+  "External Package Name" appears in both JAVA INFORMATION (Java package) and ANDROID INFORMATION (Android package); the meaning depends on the category.
+  "Type" appears in both GENERAL (integration kind enum) and EXTERNAL OBJECT METHOD PROPERTIES (GeneXus data type of the method member).

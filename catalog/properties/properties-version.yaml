@@ -1,0 +1,339 @@
+name: properties-version
+description: Configurable version properties
+source: nexa/references/properties-version.md
+object: null
+appliesTo: "Version definition (#Version section) in Knowledge Base model file (*.kb.gx)"
+categories:
+  - name: GENERAL
+    properties:
+      - name: Significant attribute name length
+        description: Significant attributes & domains name length
+        type: "integer"
+        default: "30"
+      - name: Significant table name length
+        description: Significant table/index/data-View name length
+        type: "integer"
+        default: "30"
+      - name: Significant object name length
+        description: Significant Trn/Wkp/Wbp/Rpt/Prc/Mnu/Mbar & Styles name length
+        type: "integer"
+        default: "128"
+      - name: Multi Tenant
+        description: Enable Multi Tenant support
+        type: "boolean"
+        default: "False"
+      - name: Preserve Table Casing
+        description: Preserve the original casing of table names in the database
+        type: "boolean"
+        default: "True"
+      - name: Generate prompt programs
+        description: Controls whether prompt objects are generated automatically or not
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Yes"}
+          - {value: "No", description: "No"}
+        default: "Yes"
+      - name: Root module visibility
+        description: Object visibility value of Root module
+        type: "enum{Public,Knowledge Base,Internal,Private}"
+        options:
+          - {value: "Public", description: "Public"}
+          - {value: "Knowledge Base", description: "Knowledge Base"}
+          - {value: "Internal", description: "Internal"}
+          - {value: "Private", description: "Private"}
+        default: "Knowledge Base"
+      - name: LIKE escape character
+        type: "string"
+      - name: Enable Integrated Security
+        description: Enables GAM integrated security for the version
+        type: "boolean"
+        default: "False"
+  - name: INTEGRATED SECURITY
+    properties:
+      - name: Integrated Security Level
+        type: "enum{None,Authentication,Authorization}"
+        options:
+          - {value: "None", description: "None"}
+          - {value: "Authentication", description: "Authentication"}
+          - {value: "Authorization", description: "Authorization"}
+        default: "None"
+      - name: Application ID
+        description: Integrated security application ID
+        type: "string"
+      - name: GAM Backend Style Override
+        description: Defines the Knowledge Base style object used to customize GAM backend style
+        type: "string"
+      - name: Login Object for Web
+        type: "string"
+      - name: Not Authorized Object for Web
+        type: "string"
+      - name: Login Object for SD
+        type: "string"
+      - name: Not Authorized Object for SD
+        type: "string"
+      - name: Change Password Object for SD
+        type: "string"
+  - name: EXTERNAL USAGE
+    properties:
+      - name: Display
+        type: "boolean"
+        default: "True"
+      - name: Insert
+        type: "boolean"
+        default: "True"
+      - name: Update
+        type: "boolean"
+        default: "True"
+      - name: Delete
+        type: "boolean"
+        default: "True"
+  - name: USER INTERFACE
+    properties:
+      - name: Default Style
+        type: "string"
+      - name: Default Form Layout
+        description: Specifies the form template used to generate default form
+        type: "enum{Flat Template,Unanimo Template,Carmine Template,Fiori Template}"
+        options:
+          - {value: "Flat Template", description: "Flat Template"}
+          - {value: "Unanimo Template", description: "Unanimo Template"}
+          - {value: "Carmine Template", description: "Carmine Template"}
+          - {value: "Fiori Template", description: "Fiori Template"}
+      - name: Genexus IDE Connection String
+        type: "string"
+      - name: Web User Experience
+        type: "enum{Smooth,Previous versions compatible}"
+        options:
+          - {value: "Smooth", description: "Smooth"}
+          - {value: "Previous versions compatible", description: "Previous versions compatible"}
+        default: "Smooth"
+      - name: DefaultWebFormEditor
+        description: The web form editor to be used for new objects by default
+        type: "enum{Abstract Layout,HTML}"
+        options:
+          - {value: "Abstract Layout", description: "Abstract Layout"}
+          - {value: "HTML", description: "HTML"}
+        default: "Abstract Layout"
+      - name: WebFormDefaults
+        description: Indicates if GeneXus must use a responsive web design to generate default forms or the 'old' way
+        type: "enum{Responsive Web Design,Previous versions compatible}"
+        options:
+          - {value: "Responsive Web Design", description: "Responsive Web Design"}
+          - {value: "Previous versions compatible", description: "Previous versions compatible"}
+        default: "Responsive Web Design"
+      - name: Default Master Page
+        description: The Default Master Page
+        type: "string"
+      - name: Prompts Master Page
+        description: Master page used for initialize generated prompts
+        type: "string"
+      - name: Datepicker image
+        description: Image for datepicker
+        type: "string"
+      - name: Delete grid row UI
+        description: Delete grid row method from UI
+        type: "enum{Alternating images,Context menu - Delete}"
+        options:
+          - {value: "Alternating images", description: "Alternating images"}
+          - {value: "Context menu - Delete", description: "Context menu - Delete"}
+      - name: Delete row image
+        description: Image for deleting a grid row
+        type: "string"
+      - name: Undelete row image
+        description: Image for undeleting a grid row
+        type: "string"
+      - name: Prompt image
+        description: Image for prompt
+        type: "string"
+      - name: Delete column position in grids
+        type: "enum{Leftmost column,Rightmost column}"
+        options:
+          - {value: "Leftmost column", description: "Leftmost column"}
+          - {value: "Rightmost column", description: "Rightmost column"}
+      - name: Delete column position in free-style grids
+        type: "enum{Bottom right,Bottom left,Top right,Top left}"
+        options:
+          - {value: "Bottom right", description: "Bottom right"}
+          - {value: "Bottom left", description: "Bottom left"}
+          - {value: "Top right", description: "Top right"}
+          - {value: "Top left", description: "Top left"}
+      - name: Delete column tooltip text
+        type: "string"
+      - name: Delete column title
+        type: "string"
+      - name: Stop on error
+        description: Prevent user from proceeding when validation fails
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Yes"}
+          - {value: "No", description: "No"}
+        default: "No"
+      - name: Validation message position
+        description: Position of validation error and warning messages
+        type: "enum{Top,Right,Bottom,Left}"
+        options:
+          - {value: "Top", description: "Top"}
+          - {value: "Right", description: "Right"}
+          - {value: "Bottom", description: "Bottom"}
+          - {value: "Left", description: "Left"}
+        default: "Right"
+      - name: Validation message overlap adjacent controls
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Yes"}
+          - {value: "No", description: "No"}
+        default: "Yes"
+      - name: Validation message display
+        type: "enum{All at once,One at a time}"
+        options:
+          - {value: "All at once", description: "All at once"}
+          - {value: "One at a time", description: "One at a time"}
+        default: "One at a time"
+      - name: Form Classes
+        type: "string"
+      - name: Add button bitmap
+        type: "string"
+      - name: Update button bitmap
+        type: "string"
+      - name: Confirm button bitmap
+        type: "string"
+      - name: Delete button bitmap
+        type: "string"
+      - name: Attribute Font
+        type: "string"
+        default: "Courier New,9"
+      - name: Text Block Font
+        type: "string"
+        default: "Microsoft Sans Serif,8,style=Bold"
+      - name: Button Font
+        type: "string"
+        default: "Microsoft Sans Serif,8"
+      - name: Use Default Settings
+        type: "boolean"
+        default: "True"
+      - name: Button Prompt
+        type: "boolean"
+      - name: Colored Prompt
+        type: "boolean"
+      - name: Prompt Color
+        type: "string"
+        default: "Black"
+      - name: Report Attribute Font
+        type: "string"
+        default: "Microsoft Sans Serif,8"
+      - name: Report Text Block Font
+        type: "string"
+        default: "Microsoft Sans Serif,8"
+  - name: DEFAULTS
+    properties:
+      - name: Report output
+        type: "enum{Ask User,Only To Screen,Only To Printer,Only To File}"
+        options:
+          - {value: "Ask User", description: "Ask User"}
+          - {value: "Only To Screen", description: "Only To Screen"}
+          - {value: "Only To Printer", description: "Only To Printer"}
+          - {value: "Only To File", description: "Only To File"}
+        default: "Only To File"
+      - name: Exposed namespace
+        type: "string"
+      - name: URL access
+        description: Object can be accessed through the URL
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Yes"}
+          - {value: "No", description: "No"}
+        default: "No"
+      - name: Enable national language support
+        description: National language support
+        type: "enum{No,Yes}"
+        options:
+          - {value: "No", description: "No"}
+          - {value: "Yes", description: "Yes"}
+        default: "No"
+      - name: On session timeout
+        description: Action to perform on session timeout
+        type: "enum{Ignore,Warn}"
+        options:
+          - {value: "Ignore", description: "Ignore"}
+          - {value: "Warn", description: "Warn"}
+        default: "Ignore"
+      - name: XML Null Serialization
+        type: "enum{Empty Tag,No Tag,Nil Tag}"
+        options:
+          - {value: "Empty Tag", description: "Empty Tag"}
+          - {value: "No Tag", description: "No Tag"}
+          - {value: "Nil Tag", description: "Nil Tag"}
+        default: "Empty Tag"
+      - name: XML Date Serialization
+        type: "enum{Date & Time,Date & Time with Timezone,Date & Time with Timezone and Milliseconds}"
+        options:
+          - {value: "Date & Time", description: "Date & Time"}
+          - {value: "Date & Time with Timezone", description: "Date & Time with Timezone"}
+          - {value: "Date & Time with Timezone and Milliseconds", description: "Date & Time with Timezone and Milliseconds"}
+        default: "Date & Time"
+      - name: Automatic refresh
+        description: Automatically refresh grids when their dependencies are changed
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Yes"}
+          - {value: "No", description: "No"}
+        default: "Yes"
+      - name: Static content cache expiration (hours)
+        description: "Static content expiration for content such as images, javascript and css (value in hours). JAVA: Compatible only with Servlet 2.4 or higher"
+        type: "integer"
+        default: "36"
+      - name: User-Agent header
+        description: "Specifies the default User-Agent HTTP request header that will be sent automatically in all outgoing HTTP requests performed by the application (via HttpClient, file downloads, or image retrievals). If left empty, no default User-Agent header will be sent. In the case of HttpClient, a User-Agent can still be set programmatically. Example: AppName/1.4.2 (.NET; Linux x64) - indicates the application name and version, optionally including the OS and architecture"
+        type: "string"
+  - name: IMAGES
+    properties:
+      - name: LargeImageUploadSize
+        description: Size in KBytes or Resolution (<Width> x <Height>) for Large value on Maximum Upload Size property
+        type: "string"
+        default: "1024x1024"
+      - name: MediumImageUploadSize
+        description: Size in KBytes or Resolution (<Width> x <Height>) for Medium value on Maximum Upload Size property
+        type: "string"
+        default: "640x640"
+      - name: SmallImageUploadSize
+        description: Size in KBytes or Resolution (<Width> x <Height>) for Small value on Maximum Upload Size property
+        type: "string"
+        default: "320x320"
+  - name: TEAM DEVELOPMENT
+    properties:
+      - name: Remote Version
+        description: Repository Version
+        type: "string"
+  - name: COMPATIBILITY
+    properties:
+      - name: Time Only Compatibility
+        description: True to activate time only bug for Smart Devices and rest calls (Android and .net)
+        type: "boolean"
+        default: "True"
+      - name: Nulls Behavior
+        type: "enum{Current Version,Version 8.0 and prior (Deprecated)}"
+        options:
+          - {value: "Current Version", description: "Current Version"}
+          - {value: "Version 8.0 and prior (Deprecated)", description: "Version 8.0 and prior (Deprecated)"}
+        default: "Current Version"
+      - name: Empty as null behavior
+        type: "enum{Current Version,Version 8.0 and prior (Deprecated),Blank as Null}"
+        options:
+          - {value: "Current Version", description: "Current Version"}
+          - {value: "Version 8.0 and prior (Deprecated)", description: "Version 8.0 and prior (Deprecated)"}
+          - {value: "Blank as Null", description: "Blank as Null"}
+        default: "Current Version"
+      - name: Show Master Page when Pop-up
+        type: "boolean"
+        default: "False"
+      - name: Column Title Default
+        type: "enum{From Description,From Parent}"
+        options:
+          - {value: "From Description", description: "From Description"}
+          - {value: "From Parent", description: "From Parent"}
+        default: "From Parent"
+notes: |
+  Use this file to select editable Version properties and metadata.
+  Version properties are written in TOML syntax inside the #Version section of src/#preferences/<name>.kb.gx.
+  The description for "Preserve Table Casing" was missing in the source and was added during conversion:
+  "Preserve the original casing of table names in the database".

@@ -1,0 +1,342 @@
+name: properties-environment-backend
+description: Configurable backend generator properties
+source: nexa/references/properties-environment-backend.md
+object: null
+appliesTo: "Backend Generator block (#Backend Generators) of an Environment deployment target file (*.env.gx)"
+categories:
+  - name: GENERAL
+    properties:
+      - name: Generate developer menu
+        description: Enable the developer menu for generated apps
+        type: "boolean"
+      - name: Generate OpenAPI interface
+        description: Generate OpenAPI interfaces for services
+        type: "boolean"
+      - name: OpenAPI version
+        description: Set the OpenAPI version to generate
+        type: "enum{3.0,2.0,APIGateway 2.0}"
+        options:
+          - {value: "3.0", description: "Generate OpenAPI 3.0"}
+          - {value: "2.0", description: "Generate OpenAPI 2.0"}
+          - {value: "APIGateway 2.0", description: "Generate an OpenAPI 2.0 variant required by AWS API Gateway"}
+      - name: Use decimal arithmetic
+        description: Use decimal arithmetic in generated code
+        type: "boolean"
+  - name: LOGGING
+    properties:
+      - name: Log Level
+        description: Set the generator log verbosity
+        type: "enum{0. Off,1. Fatal,2. Error,3. Warn,4. Info,5. Debug,6. All}"
+        options:
+          - {value: "0. Off", description: "Turns off logging (default)"}
+          - {value: "1. Fatal", description: "Very severe errors that typically abort the application"}
+          - {value: "2. Error", description: "Error events that might allow the application to continue"}
+          - {value: "3. Warn", description: "Potentially harmful situations or warnings"}
+          - {value: "4. Info", description: "Informational messages about progress"}
+          - {value: "5. Debug", description: "Fine-grained informational events for debugging"}
+          - {value: "6. All", description: "Enables all logging levels"}
+      - name: User Log Level
+        description: Set the user log verbosity; same values as Log Level
+        type: "enum{0. Off,1. Fatal,2. Error,3. Warn,4. Info,5. Debug,6. All}"
+      - name: Log output
+        description: Select the log output provider
+        type: "enum{File,Console,Azure Application Insights}"
+        options:
+          - {value: "File", description: "Write logs to files"}
+          - {value: "Console", description: "Write logs to console output"}
+          - {value: "Azure Application Insights", description: "Send logs to Application Insights (.NET)"}
+      - name: Log file
+        description: Set the log file name
+        type: "string"
+      - name: PDF Reports Library
+        description: Select the PDF reporting library
+        type: "enum{iText (Legacy),iText 8,PDFBox,PDFPig}"
+        options:
+          - {value: "iText (Legacy)", description: "Use legacy iText"}
+          - {value: "iText 8", description: "Use iText 8"}
+          - {value: "PDFBox", description: "Use Apache PDFBox (Java)"}
+          - {value: "PDFPig", description: "Use PDFPig (.NET)"}
+  - name: HTTPCLIENT POOL
+    properties:
+      - name: Maximum pool size per host
+        description: Set the max HttpClient pool size per host
+        type: "integer"
+  - name: DATA ACCESS INFORMATION
+    properties:
+      - name: Reorganize server table
+        description: Enable server table reorganization when requested by Impact Analysis
+        type: "boolean"
+      - name: Join management
+        description: Set how joins are executed
+        type: "enum{Join tables on the server,Join tables on the client,Use Environment property value}"
+        options:
+          - {value: "Join tables on the server", description: "Execute joins on the database server"}
+          - {value: "Join tables on the client", description: "Execute joins on the client/server side"}
+          - {value: "Use Environment property value", description: "Inherit from the Environment setting"}
+      - name: Join type
+        description: Select the join type strategy
+        type: "enum{Use default for server,Natural Join,Outer Join}"
+        options:
+          - {value: "Use default for server"}
+          - {value: "Natural Join", description: "Use natural (inner) join semantics"}
+          - {value: "Outer Join", description: "Use outer (left) join semantics"}
+      - name: Transactional integrity
+        description: Generate transaction/procedure logic with transactional integrity
+        type: "boolean"
+      - name: Initialize not referenced attributes
+        description: Initialize attributes not referenced in the load
+        type: "boolean"
+      - name: Generate null for nullvalue
+        description: Generate NULL instead of the nullvalue for null attributes
+        type: "boolean"
+      - name: RPC declarations prefix
+        description: Set the prefix for RPC declarations
+        type: "string"
+      - name: Use client login as userid
+        description: Use client login as user id for auditing
+        type: "boolean"
+      - name: Maximum cached cursors
+        description: Set the max number of cached cursors
+        type: "integer"
+  - name: OPTIMIZATION
+    properties:
+      - name: Copy table groups
+        description: Control table group copy behavior
+        type: "enum{If no unique index,Always,Never,Use Environment property value}"
+        options:
+          - {value: "If no unique index", description: "Copy only when no unique index exists"}
+          - {value: "Always", description: "Always apply copy table optimization"}
+          - {value: "Never", description: "Never apply copy table optimization"}
+          - {value: "Use Environment property value", description: "Inherit from the Environment setting"}
+  - name: HINTS
+    properties:
+      - name: Fast first rows
+        description: Optimize for fast first rows
+        type: "enum{Yes,No}"
+  - name: EVENT HANDLING
+    properties:
+      - name: Before commit
+        description: Set the procedure to run before commit
+        type: "string"
+      - name: After commit
+        description: Set the procedure to run after commit
+        type: "string"
+      - name: Before rollback
+        description: Set the procedure to run before rollback
+        type: "string"
+      - name: After rollback
+        description: Set the procedure to run after rollback
+        type: "string"
+      - name: Before connect
+        description: Set the procedure to run before connect
+        type: "string"
+      - name: After connect
+        description: Set the procedure to run after connect
+        type: "string"
+  - name: SPECIFICATION
+    properties:
+      - name: Expand dynamic calls
+        description: Expand dynamic calls during generation
+        type: "boolean"
+      - name: Generate prompt programs
+        description: Generate prompt programs
+        type: "boolean"
+  - name: TYPE CHECKING
+    properties:
+      - name: Check type errors
+        description: Enable type checking
+        type: "boolean"
+      - name: Standard Functions
+        description: Set behavior for non-standard functions
+        type: "enum{Error on non-standard functions,Allow non-standard functions,Only standard functions,Use Environment property value}"
+        options:
+          - {value: "Error on non-standard functions", description: "Fail on non-standard functions"}
+          - {value: "Allow non-standard functions", description: "Allow non-standard functions"}
+          - {value: "Only standard functions", description: "Allow only standard functions"}
+          - {value: "Use Environment property value", description: "Inherit from the Environment setting"}
+  - name: WARNING MESSAGES
+    properties:
+      - name: Disabled warnings
+        description: Disable selected warnings
+        type: "boolean"
+      - name: Warnings treated as errors
+        description: Treat warnings as errors
+        type: "boolean"
+  - name: BUILD PROCESS
+    properties:
+      - name: Standard classes update
+        description: Set how standard classes are updated
+        type: "enum{Defined by Generator,Custom}"
+      - name: Standard classes specification
+        description: Set the standard classes specification
+        type: "string"
+  - name: ADVANCED
+    properties:
+      - name: MSBuild options
+        description: Set additional MSBuild options (.NET)
+        type: "string"
+      - name: Reorganization Option
+        description: Set reorganization execution flags
+        type: "string"
+        options:
+          - {value: "-nogui", description: "Run without UI"}
+          - {value: "-force", description: "Force reorganization execution"}
+          - {value: "-noverifydatabaseschema", description: "Skip schema verification"}
+          - {value: "-recordcount", description: "Include record count checks"}
+          - {value: "-ignoreresume", description: "Ignore previous resume state"}
+          - {value: "-donotexecute", description: "Generate but do not execute"}
+      - name: Create Database Option
+        description: Set database creation execution flags
+        type: "string"
+        options:
+          - {value: "-nogui", description: "Run without UI"}
+          - {value: "-force", description: "Force database creation"}
+          - {value: "-noverifydatabaseschema", description: "Skip schema verification"}
+          - {value: "-recordcount", description: "Include record count checks"}
+          - {value: "-ignoreresume", description: "Ignore previous resume state"}
+          - {value: "-donotexecute", description: "Generate but do not execute"}
+  - name: EXECUTION
+    properties:
+      - name: Execution Options
+        description: Configure prototyping in cloud and server URL
+        type: "string"
+      - name: Web Server to be Used
+        description: Select the target web server for deployment
+        type: "boolean"
+      - name: Deploy to cloud
+        description: Enable cloud deployment
+        type: "boolean"
+      - name: Web Server
+        description: Select the target web server
+        type: "string"
+      - name: Web Root
+        description: Set the web root URL
+        type: "string"
+        scope: ".local"
+  - name: FULL TEXT SEARCH OPTIONS
+    properties:
+      - name: Searchable
+        description: Enable full text search
+        type: "enum{Yes,No}"
+  - name: JAVA SPECIFIC
+    properties:
+      - name: Compiler Options
+        description: Set additional javac parameters
+        type: "string"
+      - name: JDK Directory (JAVA HOME)
+        description: Set the installed JDK path
+        type: "string"
+      - name: Interpreter Options
+        description: Set additional JVM interpreter parameters
+        type: "string"
+      - name: Gradle Options
+        description: Set additional Gradle parameters
+        type: "string"
+      - name: Use Default Browser
+        description: Use the default browser for execution
+        type: "boolean"
+  - name: .NET SPECIFIC
+    properties:
+      - name: SQL Server Data Store
+        description: Select the SQL Server Data Store used by the session state provider
+        type: "string"
+      - name: .NET Application name
+        description: Set the .NET application name/namespace
+        type: "string"
+      - name: Generate strong name
+        description: Generate a strong name for assemblies
+        type: "boolean"
+  - name: STORAGE CONFIGURATION
+    properties:
+      - name: Storage Provider
+        description: Select the storage provider
+        type: "enum{Local,Amazon S3,Amazon S3 V1 (Legacy),Microsoft Azure,Google Cloud Storage,IBM Cloud Object Storage}"
+  - name: NOTIFICATION CONFIGURATION
+    properties:
+      - name: Notifications Provider
+        description: Select the notifications provider
+        type: "enum{None,OneSignal,JPush}"
+        options:
+          - {value: "None", description: "Disable notifications"}
+          - {value: "OneSignal", description: "Use OneSignal notifications"}
+          - {value: "JPush", description: "Use JPush notifications"}
+  - name: SESSION CONFIGURATION
+    properties:
+      - name: Session Timeout
+        description: Set the session timeout (minutes)
+        type: "integer"
+      - name: Session State Provider
+        description: Select the session state provider
+        type: "enum{In Process,Redis,Database}"
+        options:
+          - {value: "In Process", description: "Store sessions in process"}
+          - {value: "Redis", description: "Store sessions in Redis"}
+          - {value: "Database", description: "Store sessions in SQL database"}
+  - name: CACHE CONFIGURATION
+    properties:
+      - name: Database access cache
+        description: Enable database access cache
+        type: "enum{Yes,No}"
+      - name: Cache Provider
+        description: Select the cache provider
+        type: "enum{In Process,Memcached,Redis}"
+  - name: ENTERPRISE AI CONFIGURATION
+    properties:
+      - name: AI Provider Address
+        description: Set the AI provider address
+        type: "string"
+      - name: AI Provider API Key
+        description: Set the AI provider API key
+        type: "string"
+        scope: ".local"
+      - name: AI Provider Project Id
+        description: Set the AI provider project id
+        type: "string"
+      - name: AI Provider Project Name
+        description: Set the AI provider project name
+        type: "string"
+      - name: Default Agents AI Model
+        description: "Set the default Agents AI model; see Supported Chat Models (https://docs.globant.ai/en/wiki?200,Supported+Chat+Models)"
+        type: "string"
+        default: "openai/gpt-4.1"
+  - name: WEB NOTIFICATION CONFIGURATION
+    properties:
+      - name: Web Notifications Provider
+        description: Select the web notifications provider
+        type: "enum{None,InProcess}"
+        options:
+          - {value: "None", description: "Use none"}
+          - {value: "InProcess", description: "Use in-process web notifications"}
+      - name: Received Handler
+        description: Set the received handler
+        type: "string"
+      - name: Open Handler
+        description: Set the open handler
+        type: "string"
+      - name: Close Handler
+        description: Set the close handler
+        type: "string"
+      - name: Error Handler
+        description: Set the error handler
+        type: "string"
+  - name: OBSERVABILITY
+    properties:
+      - name: Observability Provider
+        description: Select the observability provider
+        type: "enum{None,OpenTelemetry,AWS Distro for OpenTelemetry,Azure Monitor Application Insights}"
+        options:
+          - {value: "None", description: "Disable observability"}
+          - {value: "OpenTelemetry", description: "Use OpenTelemetry SDK"}
+          - {value: "AWS Distro for OpenTelemetry", description: "Use ADOT provider"}
+          - {value: "Azure Monitor Application Insights", description: "Use Azure Monitor provider"}
+notes: |
+  Use this file to select editable properties, defaults, and valid options for a backend Generator
+  from an Environment deployment target. Local-scoped values (scope ".local") belong in the
+  <name>.local.env.gx override file.
+  "User Log Level" has no explicit Type line in the source; it accepts the same values as "Log Level",
+  so that enum was carried over.
+  The flag lists of "Reorganization Option" and "Create Database Option" (source "Flags:") are captured
+  as options; the property value itself is a string of flags.
+  The source type of "Storage Provider" carried an "AUTO:" generation marker, and the source type of
+  "Session State Provider" carried a stray " -->" comment remnant; both markers were stripped during
+  conversion, keeping the enum values verbatim.

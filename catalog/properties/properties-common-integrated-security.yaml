@@ -1,0 +1,19 @@
+name: properties-common-integrated-security
+description: Shared integrated security properties for object property definitions
+source: nexa/references/properties-common-integrated-security.md
+object: null
+appliesTo: "common definition for integrated security property groups"
+categories:
+  - name: INTEGRATED SECURITY
+    properties:
+      - name: Integrated Security Level
+        description: Authentication and authorization requirement level
+        type: "enum{None,Authentication,Authorization}"
+        options:
+          - {value: "None", description: "No security checks are enforced for the object"}
+          - {value: "Authentication", description: "Requires a logged-in user, without permission checks"}
+          - {value: "Authorization", description: "Requires authentication and permission checks through GAM"}
+        default: "Depends on the EnableNationalLanguageSupport property in src/#preferences/*.kb.gx version: if EnableNationalLanguageSupport = 'Yes' the default is Authentication; if EnableNationalLanguageSupport = 'No' or not set, the default is None"
+      - name: Permission Prefix
+        description: Prefix used when generating permissions
+        type: "string"

@@ -61,6 +61,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-url-rewrite](./properties-object-url-rewrite.md) — URL Rewrite objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-URW-001` Define each rewrite rule with arrow (=>) and terminal semicolon (;)

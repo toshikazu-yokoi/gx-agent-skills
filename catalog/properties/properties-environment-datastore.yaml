@@ -1,0 +1,253 @@
+name: properties-environment-datastore
+description: Configurable data store properties
+source: nexa/references/properties-environment-datastore.md
+object: null
+appliesTo: "Backend DataStore block (#Backend DataStores) of an Environment deployment target file (*.env.gx)"
+categories:
+  - name: COMMON
+    properties:
+      - name: Access technology to set
+        description: Select the access technology for this Data Store
+        type: "enum{ADO.NET,JDBC,ODBC,Embedded SQL,iSeries Native,Ruby}"
+        options:
+          - {value: "ADO.NET", description: "Used by the .NET generator defined in the Environment"}
+          - {value: "JDBC", description: "Used by the Java generator defined in the Environment"}
+          - {value: "ODBC", description: "Used by the Visual FoxPro generator defined in the Environment"}
+          - {value: "Embedded SQL", description: "Embedded SQL access"}
+          - {value: "iSeries Native", description: "Used by RPG and Cobol generators defined in the Environment"}
+          - {value: "Ruby", description: "Used by the Ruby generator defined in the Environment (until GeneXus X Evolution 3)"}
+      - name: List of external stored procedures
+        description: Register external stored procedures
+        type: "string"
+      - name: Database Name
+        description: Set the database name (or library for iSeries)
+        type: "string"
+        scope: ".local"
+      - name: Server Name
+        description: Set the database server host
+        type: "string"
+        scope: ".local"
+      - name: Server TCP/IP port
+        description: Set the server port
+        type: "integer"
+      - name: Connect to server
+        description: Select connection mode to server
+        type: "enum{At first request,At application startup}"
+        options:
+          - {value: "At first request", description: "Connect after the first request to the server"}
+          - {value: "At application startup", description: "Connect during initialization before the main object is displayed"}
+      - name: Show connection dialog
+        description: Show the connection dialog
+        type: "enum{Never}"
+        options:
+          - {value: "Never", description: "Never show the dialog"}
+      - name: User Id
+        description: Set the database user
+        type: "string"
+        scope: ".local"
+      - name: User Password
+        description: Set the database password
+        type: "string"
+        scope: ".local"
+      - name: Additional connection string attributes
+        description: Add extra connection string attributes
+        type: "string"
+      - name: Use datasource for web-based applications
+        description: Use a datasource in web apps
+        type: "enum{True,False}"
+        options:
+          - {value: "True", description: "Use an application server JDBC Datasource"}
+          - {value: "False", description: "Use the standard JDBC connection"}
+      - name: Read Replica
+        description: Enable read replica usage
+        type: "boolean"
+      - name: Enable connection pooling
+        description: Enable connection pooling
+        type: "enum{True,False}"
+        options:
+          - {value: "True", description: "Enable GeneXus built-in connection pooling"}
+          - {value: "False", description: "Disable GeneXus built-in connection pooling"}
+      - name: Unlimited size
+        description: Allow unlimited pool size
+        type: "boolean"
+      - name: Recycle pool connections
+        description: Enable pool recycling
+        type: "boolean"
+      - name: Recycle type
+        description: Select recycling strategy
+        type: "enum{By creation time,By idle time}"
+        options:
+          - {value: "By creation time", description: "Recycle by creation time"}
+          - {value: "By idle time", description: "Recycle by idle time"}
+      - name: Recycle time (minutes)
+        description: Set recycle interval
+        type: "integer"
+      - name: Database schema
+        description: Set the default schema
+        type: "string"
+      - name: Primary key definition
+        description: Select primary key definition strategy
+        type: "enum{Primary Key,Index,Constraint}"
+        options:
+          - {value: "Primary Key", description: "Declare primary key using the PRIMARY KEY clause"}
+          - {value: "Index", description: "Declare primary key using a unique index"}
+          - {value: "Constraint", description: "Declare primary key using a CONSTRAINT clause"}
+      - name: Declare referential integrity
+        description: Generate referential integrity
+        type: "enum{Yes,No,Remove}"
+        options:
+          - {value: "Yes", description: "Declare all integrity references during creation/reorganization"}
+          - {value: "No", description: "Do not declare referential integrity"}
+          - {value: "Remove", description: "Remove integrity references for reorganized tables"}
+      - name: Default tables storage area
+        description: Set default table storage
+        type: "string"
+      - name: Default indices storage area
+        description: Set default index storage
+        type: "string"
+      - name: Default temporary storage area
+        description: Set default temp storage
+        type: "string"
+      - name: Generate COMMENT ON statements
+        description: Generate COMMENT ON statements
+        type: "boolean"
+      - name: Isolation level
+        description: Set the isolation level
+        type: "enum{Read Committed,Read Uncommitted,Repeatable Read,Serializable}"
+        options:
+          - {value: "Read Committed", description: "Use Read Committed"}
+          - {value: "Read Uncommitted", description: "Use Read Uncommitted"}
+          - {value: "Repeatable Read", description: "Use Repeatable Read"}
+          - {value: "Serializable", description: "Use Serializable"}
+      - name: Lock time-out (seconds)
+        description: Set lock timeout
+        type: "integer"
+      - name: Lock retry count
+        description: Set lock retry count
+        type: "integer"
+  - name: MYSQL SPECIFIC
+    properties:
+      - name: MySQL Version
+        description: Set the MySQL version for SQL generation
+        type: "enum{4.x to 5.0.2,5.0.3 to 5.7.6,5.7.7 to 5.7.23,8.x,9.x or higher}"
+        default: "9.x or higher"
+  - name: SQL SERVER SPECIFIC
+    properties:
+      - name: Connect using
+        description: Select the ODBC connection method
+        type: "string"
+      - name: Driver name
+        description: Set the ODBC driver name
+        type: "string"
+      - name: Server connection pooling
+        description: Configure connection pooling
+        type: "string"
+      - name: Size
+        description: Set max pool size
+        type: "integer"
+      - name: Create all pool connections at startup
+        description: Pre-create pool connections
+        type: "boolean"
+      - name: Show Connection Dialog in WinForms
+        description: Prompt for connection in WinForms
+        type: "boolean"
+      - name: Use trusted connection
+        description: Enable Windows authentication instead of using user/password. Only applicable for .NET environments with SQL Server data store
+        type: "boolean"
+        scope: ".local"
+      - name: SQL server version
+        description: Set the SQL Server version for SQL generation
+        type: "enum{2012 or higher,2005 to 2008 R2}"
+  - name: POSTGRESQL SPECIFIC
+    properties:
+      - name: JDBC driver
+        description: Select the PostgreSQL JDBC driver
+        type: "enum{PostgreSQL JDBC Driver (Type 4),Custom Driver}"
+      - name: Use custom JDBC URL
+        description: Enable a custom JDBC URL
+        type: "boolean"
+        scope: ".local"
+      - name: Custom JDBC URL
+        description: Custom JDBC URL
+        type: "string"
+        notes: "Source listed this as a second 'Use custom JDBC URL'; renamed to the evident intent (the URL value paired with the boolean toggle)"
+        scope: ".local"
+      - name: Show connection dialog in WinForms
+        description: Prompt for connection in WinForms
+        type: "boolean"
+      - name: PostgreSQL version
+        description: Set the PostgreSQL version for SQL generation
+        type: "enum{7.x,8.0,8.1 or 8.2,8.3 or higher}"
+      - name: PostgreSQL Extensions
+        description: Set enabled extensions
+        type: "string"
+  - name: ORACLE SPECIFIC
+    properties:
+      - name: Generate FOR UPDATE clause
+        description: Generate FOR UPDATE clause in SQL statements
+        type: "boolean"
+      - name: Declare Varchar as Varchar2
+        description: Use VARCHAR2 data type for VARCHAR
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Declare Varchar attributes as Varchar2"}
+          - {value: "No", description: "Declare Varchar attributes as Varchar"}
+      - name: Oracle version
+        description: Set the Oracle version for SQL generation
+        type: "enum{12c or higher,8.1.5 to 8.x.x,9 to 11g}"
+  - name: ISERIES SPECIFIC
+    properties:
+      - name: Initial catalog
+        description: Set the initial catalog
+        type: "string"
+      - name: Data library name
+        description: Set the data library name
+        type: "string"
+        scope: ".local"
+      - name: Programs library name
+        description: Set the programs library name
+        type: "string"
+        scope: ".local"
+      - name: Create save file
+        description: Configure save file creation
+        type: "string"
+      - name: Name of journal
+        description: Set the journal name
+        type: "string"
+      - name: Order attributes in file
+        description: Set attribute order in file
+        type: "string"
+      - name: Library list
+        description: Set the library list
+        type: "string"
+      - name: OS for iSeries version
+        description: Set the iSeries OS version for SQL generation
+        type: "string"
+      - name: Date data type definition
+        description: Set the date data type definition
+        type: "string"
+  - name: INFORMIX SPECIFIC
+    properties:
+      - name: Database type
+        description: Set the Informix database type
+        type: "string"
+      - name: Lock mode
+        description: Set the lock mode
+        type: "enum{Do not specify lock level,Use page level locking,Use row level locking}"
+        options:
+          - {value: "Do not specify lock level", description: "Do not generate a lock level clause"}
+          - {value: "Use page level locking", description: "Generate Lock Mode Page clause"}
+          - {value: "Use row level locking", description: "Generate Lock Mode Row clause"}
+      - name: Informix Version
+        description: Set the Informix version for SQL generation
+        type: "string"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for a backend DataStore
+  from an Environment deployment target. Local-scoped values (scope ".local"), such as database
+  credentials and server names, must be written to the <name>.local.env.gx override file, never to
+  the main *.env.gx file.
+  The source type of "Show connection dialog" was wrapped in an "AUTO:" generation comment; the
+  marker was stripped, keeping the enum value (Never) verbatim.
+  The POSTGRESQL SPECIFIC category defines two properties with the same source heading
+  "Use custom JDBC URL": a boolean toggle ("Enable a custom JDBC URL") and a string holding the
+  custom JDBC URL itself; both are preserved verbatim from the source.

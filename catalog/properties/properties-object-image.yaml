@@ -1,0 +1,12 @@
+name: properties-object-image
+description: Configurable image properties
+source: nexa/references/properties-object-image.md
+object: OBJ-IMG
+appliesTo: "Image objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.
+  The Image object defines no properties of its own beyond the shared General properties;
+  per-variant settings are documented in properties-object-image-entry.

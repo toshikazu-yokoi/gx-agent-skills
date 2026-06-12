@@ -1,0 +1,214 @@
+name: properties-object-structured-data-type
+description: Configurable structured data type properties
+source: nexa/references/properties-object-structured-data-type.md
+object: OBJ-SDT
+appliesTo: "Structured Data Type objects and their items"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Exposed name
+        description: Name exposed to external interfaces
+        type: "string"
+      - name: Exposed namespace
+        description: Namespace exposed to external interfaces
+        type: "string"
+      - name: Json Input Format
+        description: Input JSON wrapping strategy for services
+        type: "enum{Wrapped,Unwrapped}"
+        options:
+          - {value: "Wrapped", description: "Includes wrapper/root element in serialized output"}
+          - {value: "Unwrapped", description: "Omits wrapper/root element in serialized output"}
+        default: "Wrapped"
+      - name: IsSapParameter
+        description: Mark object as SAP parameter
+        type: "boolean"
+        default: false
+      - name: Dynamic structure
+        description: Allows dynamic member structure at runtime
+        type: "boolean"
+        default: false
+  - name: SDT ITEM GENERAL
+    properties:
+      - name: Title
+        description: Label shown in generated UI and tooling
+        type: "string"
+      - name: Column title
+        description: Column header shown in tabular UI
+        type: "string"
+      - name: ContextualTitle
+        description: Context-aware label shown in UI
+        type: "string"
+      - name: Formula
+        description: Expression used to calculate the value
+        type: "string"
+      - name: AllowNull
+        description: Allow null value
+        type: "boolean"
+        default: false
+      - name: EmptyAsNull
+        description: Define empty to null behavior
+        type: "enum{No Nulls,Empty as Null,Blank as Null,Compatible}"
+        options:
+          - {value: "No Nulls", description: "Keeps empty values as non-null values"}
+          - {value: "Empty as Null", description: "Converts empty input values to null"}
+          - {value: "Blank as Null", description: "Converts blank-only input values to null"}
+          - {value: "Compatible", description: "Uses legacy-compatible null handling behavior"}
+      - name: Class
+        description: Theme class applied to rendering
+        type: "string"
+  - name: SDT ITEM TYPE
+    properties:
+      - name: Supertype
+        description: Type selector that controls generation behavior
+        type: "string"
+      - name: Based on
+        description: Base attribute or domain used for definition
+        type: "string"
+      - name: Data Type
+        description: Logical type used for storage and validation
+        type: "string"
+      - name: Length
+        description: Maximum length for character or numeric values
+        type: "integer"
+        default: 4
+      - name: Decimals
+        description: Decimal precision for numeric values
+        type: "integer"
+        default: 0
+      - name: Signed
+        description: Allows negative numeric values
+        type: "boolean"
+        default: false
+      - name: Autonumber
+        description: Enables automatic sequential value generation
+        type: "boolean"
+      - name: Autonumber start
+        description: Initial value used by autonumber sequence
+        type: "integer"
+      - name: Autonumber step
+        description: Increment used by autonumber sequence
+        type: "integer"
+      - name: Autonumber for replication
+        description: Replicates autonumber values across environments
+        type: "boolean"
+        default: true
+      - name: Rows
+        description: Number of rows used by matrix or multiline controls
+        type: "integer"
+        default: 3
+      - name: Initial value
+        description: Value assigned when no explicit value is provided
+        type: "string"
+  - name: SDT ITEM VALIDATION
+    properties:
+      - name: Value range
+        description: Allowed value interval for validation
+        type: "string"
+      - name: Validation Failed Message
+        description: Message shown when validation fails
+        type: "string"
+  - name: SDT ITEM PICTURE
+    properties:
+      - name: Left fill
+        description: Padding strategy applied to numeric formatting
+        type: "enum{Blank,Zero,Blank when Zero}"
+        options:
+          - {value: "Blank", description: "Pads unused leading positions with blanks"}
+          - {value: "Zero", description: "Pads unused leading positions with zeros"}
+          - {value: "Blank when Zero", description: "Uses blanks when the numeric value is zero"}
+        default: "Blank"
+      - name: Thousand separator
+        description: Displays group separator in numeric formatting
+        type: "boolean"
+        default: false
+      - name: Prefix
+        description: Static prefix added in formatted output
+        type: "string"
+      - name: Picture
+        description: Format mask used for display and parsing
+        type: "string"
+  - name: SDT ITEM CONTROL
+    properties:
+      - name: ControlType
+        description: UI control used to edit or display the value
+        type: "enum{Combo Box,Radio Button,Edit,Check Box,Dynamic Combo Box,List Box,Dynamic List Box,Image}"
+        options:
+          - {value: "Combo Box", description: "Renders a drop-down selector with fixed values"}
+          - {value: "Radio Button", description: "Renders mutually exclusive options as radio buttons"}
+          - {value: "Edit", description: "Renders a standard editable input field"}
+          - {value: "Check Box", description: "Renders a boolean value as a checkbox"}
+          - {value: "Dynamic Combo Box", description: "Renders a drop-down selector loaded dynamically"}
+          - {value: "List Box", description: "Renders a visible list selector with fixed values"}
+          - {value: "Dynamic List Box", description: "Renders a visible list selector loaded dynamically"}
+          - {value: "Image", description: "Renders the value as an image"}
+        default: "Edit"
+      - name: NotifyContextChange
+        description: Raises context-change notification for control updates
+        type: "boolean"
+  - name: SDT ITEM BEHAVIOR
+    properties:
+      - name: InputHistory
+        description: Enables device input history suggestions
+        type: "boolean"
+        default: false
+      - name: IsPassword
+        description: Masks text input as password
+        type: "boolean"
+  - name: SDT ITEM APPEARANCE
+    properties:
+      - name: AutoResize
+        description: Adjusts control size automatically to content
+        type: "boolean"
+      - name: Width
+        description: Width assigned to rendered control
+        type: "string"
+      - name: Height
+        description: Height assigned to rendered control
+        type: "string"
+      - name: Fill
+        description: Expands control to fill available layout space
+        type: "boolean"
+        default: true
+      - name: BackColor
+        description: Background color applied to the control
+        type: "string"
+      - name: ForeColor
+        description: Foreground/text color applied to the control
+        type: "string"
+      - name: Font
+        description: Font family and style used for rendering
+        type: "string"
+      - name: HorizontalAlignment
+        description: Horizontal alignment used for displayed text
+        type: "enum{Left,Center,Right}"
+        options:
+          - {value: "Left", description: "Aligns content to the left"}
+          - {value: "Center", description: "Centers content horizontally"}
+          - {value: "Right", description: "Aligns content to the right"}
+        default: "Left"
+      - name: Format
+        description: Text rendering format mode in UI
+        type: "enum{Text,HTML,Raw HTML,Text with meaningful spaces}"
+        options:
+          - {value: "Text", description: "Renders content as plain text"}
+          - {value: "HTML", description: "Renders content as HTML with formatting support"}
+          - {value: "Raw HTML", description: "Outputs HTML without escaping or additional processing"}
+          - {value: "Text with meaningful spaces", description: "Preserves spaces and line breaks in rendered text"}
+      - name: TooltipText
+        description: Help text shown on hover or focus
+        type: "string"
+      - name: InviteMessage
+        description: Prompt text shown before user input
+        type: "string"
+  - name: SDT ITEM INTERFACE
+    properties:
+      - name: External Name
+        description: External parameter name used when the SDT item is exposed in services
+        type: "string"
+      - name: Required
+        description: Marks the service parameter as mandatory
+        type: "boolean"
+        default: false
+notes: |
+  Categories prefixed "SDT ITEM" apply to individual items (members/fields) inside the SDT structure, not to the SDT object itself.

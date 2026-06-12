@@ -1,0 +1,379 @@
+name: properties-object-transaction
+description: Configurable transaction properties
+source: nexa/references/properties-object-transaction.md
+object: OBJ-TRN
+appliesTo: "Transaction objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Folder
+        description: Folder where the object is organized in the KB
+        type: "string"
+      - name: Business Component
+        description: Exposes transaction as Business Component API
+        type: "boolean"
+      - name: Session Type
+        description: Execution session mode for database access
+        type: "enum{Read Only,Read Write,None}"
+        options:
+          - {value: "Read Only", description: "Allows read operations only"}
+          - {value: "Read Write", description: "Allows both read and write operations"}
+          - {value: "None", description: "Disables additional behavior for this setting"}
+        default: "Read Write"
+      - name: Main program
+        description: "To specify that the object is main. That is: it can be executed as standalone application"
+        type: "boolean"
+        default: false
+  - name: INTEGRATED SECURITY
+    include: properties-common-integrated-security
+    properties: []
+  - name: NETWORK
+    include: properties-common-network
+    properties: []
+  - name: BUSINESS COMPONENT
+    properties:
+      - name: Call protocol
+        description: Define how the object is invoked, and its output
+        type: "enum{Internal,HTTP,Command Line,SOAP,Enterprise Java Bean}"
+        options:
+          - {value: "Internal", description: "Executes internally within the application runtime"}
+          - {value: "HTTP", description: "Exposes or invokes behavior over HTTP"}
+          - {value: "Command Line", description: "Enables command-line invocation"}
+          - {value: "SOAP", description: "Exposes or invokes behavior as SOAP service"}
+          - {value: "Enterprise Java Bean", description: "Uses Enterprise Java Bean integration mode"}
+        default: "Internal"
+      - name: Exposed name
+        description: Name exposed to external interfaces
+        type: "string"
+      - name: Exposed namespace
+        description: Namespace exposed to external interfaces
+        type: "string"
+      - name: Expose as Web Service
+        description: Publishes the object as a web service endpoint
+        type: "boolean"
+        default: false
+      - name: Display
+        description: Allows read/display operation in exposed interface
+        type: "boolean"
+        default: true
+      - name: Insert
+        description: Allows insert operation in exposed interface
+        type: "boolean"
+        default: true
+      - name: Update
+        description: Allows update operation in exposed interface
+        type: "boolean"
+        default: true
+      - name: Delete
+        description: Allows delete operation in exposed interface
+        type: "boolean"
+        default: true
+  - name: OBSERVABILITY
+    include: properties-common-observability
+    properties: []
+  - name: WEB TRANSACTION
+    properties:
+      - name: Theme
+        description: Name of an existing Design System object applied to generated web UI
+        type: "string"
+      - name: Form Layout
+        description: Select template used to generate default form
+        type: "enum{FlatTemplate,UnanimoTemplate,CarmineTemplate,FioriTemplate}"
+        options:
+          - {value: "FlatTemplate", description: "Uses the FlatTemplate form layout"}
+          - {value: "UnanimoTemplate", description: "Uses the UnanimoTemplate form layout"}
+          - {value: "CarmineTemplate", description: "Uses the CarmineTemplate form layout"}
+          - {value: "FioriTemplate", description: "Uses the FioriTemplate form layout"}
+      - name: Type
+        description: Web Panel Type
+        type: "enum{Component,Web Page,Master Page}"
+        options:
+          - {value: "Component", description: "Generates the object as a reusable component"}
+          - {value: "Web Page", description: "Generates the object as a web page"}
+          - {value: "Master Page", description: "Generates the object as a master page template"}
+        default: "Web Page"
+      - name: Master Page
+        description: The Master Page containing this object
+        type: "string"
+      - name: Show Master Page when Pop-up
+        description: Renders master page when opened as popup
+        type: "boolean"
+      - name: On session timeout
+        description: Action to perform on session timeout
+        type: "enum{Ignore,Warn}"
+        options:
+          - {value: "Ignore", description: "Ignores this condition without notifying the user"}
+          - {value: "Warn", description: "Shows a warning for this condition"}
+        default: "Ignore"
+      - name: Encrypt URL parameters
+        description: Allow or deny URL parameter encryption level
+        type: "string"
+      - name: Protocol specification
+        description: The protocol used for services and absolute URLs
+        type: "string"
+      - name: Web Security Level
+        description: Security strictness for web runtime behavior
+        type: "enum{Use Environment property value,High,Medium}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "High", description: "Uses the high level for this setting"}
+          - {value: "Medium", description: "Uses the medium level for this setting"}
+        default: "High"
+  - name: DATA
+    properties:
+      - name: Update Policy
+        description: Choose between Updatable and Read Only
+        type: "enum{Updatable,Read Only}"
+        options:
+          - {value: "Updatable", description: "Allows data updates"}
+          - {value: "Read Only", description: "Allows read operations only"}
+        default: "Updatable"
+  - name: DATA WAREHOUSING
+    properties:
+      - name: DW transaction
+        description: Enables Data Warehouse behavior for transaction
+        type: "boolean"
+        default: false
+  - name: TRANSACTION INTEGRITY
+    properties:
+      - name: Commit on exit
+        description: Commits transaction when object execution ends
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+  - name: USER INTERFACE
+    properties:
+      - name: Confirm Transactions
+        description: Asks confirmation before transaction commit
+        type: "enum{No,Yes}"
+        options:
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes", description: "Enables this behavior"}
+        default: "No"
+      - name: Confirmation
+        description: Request user confirmation when moving between transaction actions from
+        type: "string"
+      - name: Client side validation
+        description: Runs validation in client before submit
+        type: "enum{Yes,No,Use Environment property value}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "Yes"
+      - name: Web User Experience
+        description: Web user experience
+        type: "enum{Smooth,Previous versions compatible}"
+        options:
+          - {value: "Smooth", description: "Uses smooth web experience behavior"}
+          - {value: "Previous versions compatible", description: "Uses legacy-compatible rendering behavior"}
+      - name: WebFormDefaults
+        description: Choose responsive or legacy generation for default web forms
+        type: "enum{Responsive Web Design,Previous versions compatible}"
+        options:
+          - {value: "Responsive Web Design", description: "Uses responsive web design rendering mode"}
+          - {value: "Previous versions compatible", description: "Uses legacy-compatible rendering behavior"}
+        default: "Responsive Web Design"
+      - name: Enable Datepicker
+        description: Enables calendar picker for date and datetime controls
+        type: "enum{Yes,No,Use Environment property value}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "Yes"
+      - name: Show week numbers
+        description: Show calendar week numbers
+        type: "enum{Yes,No,Use Environment property value}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "No"
+      - name: First day of week
+        description: Select first day of week for calendar
+        type: "enum{Sunday,Monday,Use Environment property value}"
+        options:
+          - {value: "Sunday", description: "Sets Sunday as the first day of week"}
+          - {value: "Monday", description: "Sets Monday as the first day of week"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "Sunday"
+      - name: Assign Function Keys to Standard Events
+        description: Maps function keys to standard events
+        type: "enum{Yes,No,Use Environment property value}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "No"
+      - name: Menubar
+        description: Menu bar style applied in Win interface
+        type: "string"
+      - name: Border style
+        description: Window border style in Win interface
+        type: "enum{Sizable,None,Fixed Single,Fixed Dialog}"
+        options:
+          - {value: "Sizable", description: "Allows the window to be resized"}
+          - {value: "None", description: "Disables additional behavior for this setting"}
+          - {value: "Fixed Single", description: "Uses a fixed single-border window"}
+          - {value: "Fixed Dialog", description: "Uses a fixed dialog-style window"}
+        default: "Fixed Single"
+      - name: Maximize button
+        description: Shows maximize button in Win interface
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+      - name: Minimize button
+        description: Shows minimize button in Win interface
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+      - name: Show in taskBar (SDI)
+        description: Shows form in Windows taskbar in SDI mode
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+      - name: Form icon
+        description: Icon used in form window
+        type: "string"
+      - name: Control box
+        description: Enables standard form control box
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+      - name: Modal dialog
+        description: Opens form as modal dialog
+        type: "enum{Yes if parameters specified,Yes,No}"
+        options:
+          - {value: "Yes if parameters specified", description: "Enables this behavior only when parameters are present"}
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes if parameters specified"
+      - name: Show form
+        description: Initial visibility state of the form
+        type: "enum{Use Environment property value,Before Start Event,After Start Event}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "Before Start Event", description: "Applies before the Start event executes"}
+          - {value: "After Start Event", description: "Applies after the Start event executes"}
+        default: "Before Start Event"
+      - name: Scrollable form
+        description: Enables scroll bars in form container
+        type: "enum{Use Environment property value,No,Auto}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Auto", description: "Lets GeneXus decide the best behavior automatically"}
+        default: "No"
+      - name: Add button bitmap
+        description: Bitmap used by add action
+        type: "string"
+      - name: Update button bitmap
+        description: Bitmap used by update action
+        type: "string"
+      - name: Confirm button bitmap
+        description: Bitmap used by confirm action
+        type: "string"
+      - name: Delete button bitmap
+        description: Bitmap used by delete action
+        type: "string"
+      - name: Autocenter objects in (0,0)
+        description: Centers report controls around origin
+        type: "enum{Use Environment property value,No,Yes}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes", description: "Enables this behavior"}
+        default: "No"
+      - name: Generate as a Popup window
+        description: Generates object as popup window
+        type: "enum{No,Yes\\, automatic border,Yes\\, user defined border}"
+        options:
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes, automatic border", description: "Enables this behavior using an automatically selected border style"}
+          - {value: "Yes, user defined border", description: "Enables this behavior using a border style defined by the user"}
+        default: "No"
+        notes: "Source enum listed five comma-split fragments (No, Yes, automatic border, Yes, user defined border); reconstructed as the three values No / Yes, automatic border / Yes, user defined border because the value separators were unescaped commas inside two of the values."
+      - name: Color
+        description: Color used by associated control or section
+        type: "enum{Default to color rule,White,Red,Green,Yellow,Blue,Cyan,Magenta}"
+        options:
+          - {value: "Default to color rule", description: "Uses color behavior defined by color rules"}
+          - {value: "White", description: "Uses white color"}
+          - {value: "Red", description: "Uses red color"}
+          - {value: "Green", description: "Uses green color"}
+          - {value: "Yellow", description: "Uses yellow color"}
+          - {value: "Blue", description: "Uses blue color"}
+          - {value: "Cyan", description: "Uses cyan color"}
+          - {value: "Magenta", description: "Uses magenta color"}
+        default: "Default to color rule"
+      - name: Display attribute
+        description: Attribute used as display value in UI
+        type: "enum{Default to color rule,Reverse Image,High,Blinking,No Display}"
+        options:
+          - {value: "Default to color rule", description: "Uses color behavior defined by color rules"}
+          - {value: "Reverse Image", description: "Displays content using reverse video style"}
+          - {value: "High", description: "Uses the high level for this setting"}
+          - {value: "Blinking", description: "Displays content with blinking effect"}
+          - {value: "No Display", description: "Hides content from display output"}
+        default: "Default to color rule"
+      - name: Characters
+        description: Character count used by associated setting
+        type: "string"
+  - name: WARNING MESSAGES
+    include: properties-common-warning-messages
+    properties: []
+  - name: COMPATIBILITY
+    properties:
+      - name: Standard Functions
+        description: Standard functions checking
+        type: "enum{Use Environment property value,Only standard functions,Allow non-standard functions}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "Only standard functions", description: "Allows only standard GeneXus functions"}
+          - {value: "Allow non-standard functions", description: "Allows non-standard functions in expressions"}
+        default: "Use Environment property value"
+      - name: Initialize not referenced attributes
+        description: Initializes attributes not referenced in code
+        type: "enum{Yes,No,Use Environment property value}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "Yes"
+      - name: Generate null for nullvalue()
+        description: Generates database null when Nullvalue() is used
+        type: "enum{No,Yes,Use Environment property value}"
+        options:
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "No"
+  - name: MULTI TIER GENERATION
+    properties:
+      - name: Optimize for multi tier execution
+        description: Optimizes rule execution strategy for multi-tier deployments to reduce remote round trips
+        type: "string"
+  - name: FULL TEXT SEARCH OPTIONS
+    properties:
+      - name: Searchable
+        description: Enables search capabilities for the control
+        type: "enum{True,False,Use Environment property value}"
+        options:
+          - {value: "True", description: "Enables this behavior"}
+          - {value: "False", description: "Disables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+      - name: Search viewer
+        description: Viewer used for search interaction
+        type: "string"

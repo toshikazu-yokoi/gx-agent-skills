@@ -1,0 +1,31 @@
+name: properties-object-design-system
+description: Configurable design system properties
+source: nexa/references/properties-object-design-system.md
+object: OBJ-DSO
+appliesTo: "Design System objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Folder
+        description: Folder where the object is organized in the KB
+        type: "string"
+      - name: Base CSS
+        description: A CSS library to include as a base style
+        type: "enum{None,Bootstrap v3,Bootstrap v3 RTL}"
+        options:
+          - {value: "None", description: "Disables additional behavior for this setting"}
+          - {value: "Bootstrap v3", description: "Uses the Bootstrap v3 design system"}
+          - {value: "Bootstrap v3 RTL", description: "Uses the Bootstrap v3 RTL design system"}
+        default: "None"
+      - name: Default Template Layout
+        description: Specifies a template used to generate default Transactions and WorkWith web layouts
+        type: "enum{FlatTemplate,UnanimoTemplate,CarmineTemplate,FioriTemplate}"
+        options:
+          - {value: "FlatTemplate", description: "Uses the FlatTemplate form layout"}
+          - {value: "UnanimoTemplate", description: "Uses the UnanimoTemplate form layout"}
+          - {value: "CarmineTemplate", description: "Uses the CarmineTemplate form layout"}
+          - {value: "FioriTemplate", description: "Uses the FioriTemplate form layout"}
+        default: "UnanimoTemplate"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.

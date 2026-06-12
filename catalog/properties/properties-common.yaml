@@ -1,0 +1,21 @@
+name: properties-common
+description: Shared properties across all objects
+source: nexa/references/properties-common.md
+object: null
+appliesTo: "shared properties included by object property catalogs; applies to every object type"
+categories:
+  - name: GENERAL
+    properties:
+      - name: Description
+        description: Describes the content or purpose of the element
+        type: "string"
+      - name: Object Visibility
+        description: "Defines object visibility, access scope, and distribution; inherited from containing Module object unless explicitly overridden"
+        type: "enum{Public,Private,Internal,Knowledge Base}"
+        options:
+          - {value: "Public", description: "Visible and accessible outside the module"}
+          - {value: "Private", description: "Visible only within the same module and its sub-modules"}
+          - {value: "Internal", description: "Visible within the module but not exposed externally"}
+          - {value: "Knowledge Base", description: "Visible across the knowledge base"}
+notes: |
+  Description: optional but recommended (source hint).

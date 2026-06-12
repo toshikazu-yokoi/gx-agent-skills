@@ -69,6 +69,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-subtype-group](./properties-object-subtype-group.md) — Subtype Group objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-STG-001` Each subtype name must be unique

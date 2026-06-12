@@ -16,6 +16,7 @@ ajv.addFormat("uri", /^https?:\/\/.+/);
 const objectSchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/schema/object.schema.json"), "utf8")));
 const constraintsSchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/schema/constraints.schema.json"), "utf8")));
 const languageSchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/schema/language.schema.json"), "utf8")));
+const propertiesSchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/schema/properties.schema.json"), "utf8")));
 
 // Terminology lint: strings that must never appear anywhere in the catalog.
 const FORBIDDEN = [
@@ -83,6 +84,45 @@ for (const name of languageFiles) {
 for (const { file, data } of parsedLangs) {
   for (const ref of data.requires ?? []) {
     if (!langNames.has(ref)) fail(file, `requires references unknown language module ${ref}`);
+  }
+}
+
+// ---- property catalogs -------------------------------------------------------------
+const propNames = new Set();
+const propsDir = path.join(ROOT, "catalog/properties");
+const propFiles = fs.existsSync(propsDir) ? fs.readdirSync(propsDir).filter((f) => f.endsWith(".yaml")) : [];
+const parsedProps = [];
+for (const name of propFiles) {
+  const file = path.join(propsDir, name);
+  const text = fs.readFileSync(file, "utf8");
+  lintText(file, text);
+  let data;
+  try {
+    data = YAML.parse(text);
+  } catch (e) {
+    fail(file, `YAML parse error: ${e.message}`);
+    continue;
+  }
+  if (!propertiesSchema(data)) {
+    for (const e of propertiesSchema.errors) fail(file, `${e.instancePath} ${e.message}`);
+    continue;
+  }
+  if (`${data.name}.yaml` !== name) fail(file, `name '${data.name}' does not match file name`);
+  registerId(data.name, file);
+  propNames.add(data.name);
+  parsedProps.push({ file, data });
+}
+for (const { file, data } of parsedProps) {
+  for (const cat of data.categories) {
+    if (cat.include && !propNames.has(cat.include)) fail(file, `category '${cat.name}' includes unknown module ${cat.include}`);
+    // duplicate property names within one module
+  }
+  for (const cat of data.categories) {
+    const seen = new Set(); // property names are unique per category (the same name may recur across categories, e.g. platform-specific sections)
+    for (const p of cat.properties ?? []) {
+      if (seen.has(p.name)) fail(file, `duplicate property '${p.name}' in category '${cat.name}'`);
+      seen.add(p.name);
+    }
   }
 }
 
@@ -155,9 +195,15 @@ for (const { file, data } of parsed) {
   }
 }
 
+// property catalogs: object references resolve
+for (const { file, data } of parsedProps) {
+  if (data.object && !objectIds.has(data.object)) fail(file, `object references unknown ${data.object}`);
+}
+
 if (errors.length) {
   console.error(`\nCatalog validation FAILED (${errors.length} error${errors.length > 1 ? "s" : ""}):`);
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`Catalog validation OK: ${objectFiles.length} objects, ${languageFiles.length} language modules, ${constraintIds.size} shared constraints, ${ids.size} unique IDs.`);
+const propCount = parsedProps.reduce((n, p) => n + p.data.categories.reduce((m, c) => m + (c.properties?.length ?? 0), 0), 0);
+console.log(`Catalog validation OK: ${objectFiles.length} objects, ${languageFiles.length} language modules, ${propFiles.length} property catalogs (${propCount} properties), ${constraintIds.size} shared constraints, ${ids.size} unique IDs.`);

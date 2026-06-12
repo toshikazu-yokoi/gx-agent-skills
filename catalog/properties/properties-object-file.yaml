@@ -1,0 +1,32 @@
+name: properties-object-file
+description: Configurable file properties
+source: nexa/references/properties-object-file.md
+object: OBJ-FIL
+appliesTo: "File objects"
+categories:
+  - name: GENERAL
+    include: "properties-common"
+    properties:
+      - name: External File Name
+        description: Name of the file when it is extracted from the Knowledge Base to the file system
+        type: "string"
+      - name: Extract for Java Generator
+        description: Includes this file in Java generator output
+        type: "boolean"
+      - name: Extract for .Net Generator
+        description: Includes this file in .NET generator output
+        type: "boolean"
+      - name: Extract for .Net Core Generator
+        description: Includes this file in .NET Core generator output
+        type: "boolean"
+      - name: Extract for iOS Generator
+        description: Includes this file in iOS generator output
+        type: "boolean"
+      - name: Extract for Android Generator
+        description: Includes this file in Android generator output
+        type: "boolean"
+      - name: Extract Zip
+        description: Extract zip file content when copying
+        type: "boolean"
+notes: |
+  File object names do not include a file extension (engine-confirmed); the extension belongs to the External File Name used when extracting to the file system.

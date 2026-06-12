@@ -91,6 +91,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-agent](./properties-object-agent.md) — Agent objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-AGT-001` Variable interpolation uses {{&varname}} syntax

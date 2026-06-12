@@ -1,0 +1,189 @@
+name: properties-environment
+description: Configurable environment properties for deployment target configuration
+source: nexa/references/properties-environment.md
+object: null
+appliesTo: "Environment deployment target file (*.env.gx, #Properties section)"
+categories:
+  - name: GENERAL
+    properties:
+      - name: Reorganization Generator
+        description: Generator used to execute database reorganizations
+        type: "string"
+      - name: TargetPath
+        description: Base path where generated model resources are written
+        type: "string"
+      - name: Startup Object
+        description: Default object executed when application starts
+        type: "string"
+      - name: Preserve Table Casing
+        description: Preserves declared table letter casing in generated schema
+        type: "boolean"
+        default: "True"
+      - name: Business Component
+        description: Default Business Component behavior at environment level
+        type: "boolean"
+        default: "False"
+      - name: Populate Data
+        description: Allows controlling whether data population should be run as part of the build process
+        type: "boolean"
+        default: "True"
+      - name: Synchronize with External Wiki
+        description: Synchronizes documentation with configured external wiki
+        type: "boolean"
+        default: "True"
+      - name: DateTime storage timezone
+        description: Timezone for datetime database storage
+        type: "string"
+        default: "0000"
+      - name: User Interface
+        description: Type of user interface for the generated application
+        type: "enum{Web,Win,Smart Devices}"
+        options:
+          - {value: "Web", description: "Web interface"}
+          - {value: "Win", description: "Windows interface (ProductVersion: <15)"}
+          - {value: "Smart Devices", description: "Native interface; Mobile and Angular"}
+  - name: TRANSACTION INTEGRITY
+    properties:
+      - name: Commit on exit
+        description: Commits transaction when object execution ends
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+  - name: WEB INFORMATION
+    properties:
+      - name: Encrypt URL parameters
+        description: Allow or deny URL parameter encryption level
+        type: "string"
+      - name: Protocol specification
+        description: The protocol used for services and absolute URLs
+        type: "string"
+      - name: SameSite cookie attribute
+        description: Set cookie scope for first-party and cross-site requests
+        type: "string"
+      - name: Web Security Level
+        description: Security strictness for web runtime behavior
+        type: "enum{Use Environment property value,High,Medium}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "High", description: "Uses the high level for this setting"}
+          - {value: "Medium", description: "Uses the medium level for this setting"}
+        default: "High"
+      - name: HTML Document Type
+        description: HTML document type declaration for generated web pages
+        type: "enum{Do not specify,HTML 4.01 Transitional,HTML 4.01 Strict,XHTML 1.0 Transitional,HTML 5}"
+        options:
+          - {value: "Do not specify", description: "Do not specify"}
+          - {value: "HTML 4.01 Transitional", description: "HTML 4.01 Transitional"}
+          - {value: "HTML 4.01 Strict", description: "HTML 4.01 Strict"}
+          - {value: "XHTML 1.0 Transitional", description: "XHTML 1.0 Transitional"}
+          - {value: "HTML 5", description: "HTML 5"}
+        default: "HTML 5"
+  - name: HTTP ERRORS HANDLERS
+    properties:
+      - name: Http Error Handlers
+        description: Enables custom handlers for HTTP error responses
+        type: "string"
+        default: "Disabled"
+      - name: Http Error Handlers Values
+        description: Maps HTTP status codes to handler objects
+        type: "string"
+  - name: DOCKER
+    properties:
+      - name: Use Docker containers
+        description: Prototype using Docker containers
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "No"
+  - name: LOCATION CONFIGURATION
+    properties:
+      - name: Google API Key
+        description: API key for Google Location services
+        type: "string"
+  - name: USER INTERFACE
+    properties:
+      - name: Genexus IDE Connection String
+        description: Connection string used by IDE-level data access tools
+        type: "string"
+      - name: Default Master Page
+        description: The Default Master Page
+        type: "string"
+      - name: Prompts Master Page
+        description: Master page used for initialize generated prompts
+        type: "string"
+      - name: Report Attribute Font
+        description: Default font for report attribute controls
+        type: "string"
+        default: "Microsoft Sans Serif,8"
+      - name: Report Text Block Font
+        description: Default font for report text block controls
+        type: "string"
+        default: "Microsoft Sans Serif,8"
+  - name: DEFAULTS
+    properties:
+      - name: User-Agent header
+        description: Default User-Agent header sent in outgoing HTTP requests
+        type: "string"
+  - name: COMPATIBILITY
+    properties:
+      - name: Parameters Style
+        description: Defines whether generated URLs use named parameters or positional parameters
+        type: "enum{Named,Positional}"
+        options:
+          - {value: "Named", description: "Uses named parameter passing"}
+          - {value: "Positional", description: "Uses positional parameter passing"}
+        default: "Named"
+  - name: BACKEND
+    properties:
+      - name: Generator
+        description: Target code generation platform
+        type: "enum{.NET,Java}"
+        options:
+          - {value: ".NET", description: "Generates C# code targeting .NET platform"}
+          - {value: "Java", description: "Generates Java code targeting JVM platform"}
+      - name: DBMS
+        description: Database management system for the default data store
+        type: "enum{SQL Server,PostgreSQL,MySQL,Oracle,SQLite,Informix,DB2 UDB,Dameng}"
+        options:
+          - {value: "SQL Server", description: "Microsoft SQL Server"}
+          - {value: "PostgreSQL", description: "PostgreSQL database"}
+          - {value: "MySQL", description: "MySQL database"}
+          - {value: "Oracle", description: "Oracle database"}
+          - {value: "SQLite", description: "SQLite embedded database"}
+          - {value: "Informix", description: "IBM Informix"}
+          - {value: "DB2 UDB", description: "IBM DB2 Universal Database"}
+          - {value: "Dameng", description: "Dameng database"}
+  - name: TRANSLATION
+    properties:
+      - name: Translation type
+        description: Type of literal translation support
+        type: "enum{No translation,Run-time,Static}"
+        default: "No translation"
+      - name: Translate to language
+        description: "Target language (language code) for static translation of all literals. Requires: Translation type = Static"
+        type: "string"
+      - name: Translation exceptions
+        description: "List of regular expressions that are excluded from translation. Requires: Translation type != No translation"
+        type: "string"
+        default: "@a[0-9A-F]{6}#0.*javascript.*#0[ \\t\\-_=x\\*]+#0[^\\p{L}]*#1<.*>#1"
+  - name: TESTING
+    properties:
+      - name: Generate Code Coverage information
+        description: Indicates whether to generate GeneXus source-level runtime code coverage information
+        type: "enum{No,Yes}"
+        default: "No"
+      - name: Generate Mockable Objects
+        description: Indicates whether to generate GeneXus source-level code to allow mock testing on objects
+        type: "enum{No,Yes}"
+        default: "No"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for an Environment deployment target.
+  Environment properties are written in TOML syntax inside the #Properties section of src/#preferences/<name>.env.gx;
+  machine-specific (local-scoped) values belong in <name>.local.env.gx.
+  The environment selection key CurrentEnvironment is local-scoped and lives in the *.local.kb.gx file,
+  not in the environment file itself.
+  The default of "Translation exceptions" contained HTML-encoded angle brackets (&lt; / &gt;) in the source;
+  they were decoded to < and > during conversion.

@@ -1,0 +1,12 @@
+name: properties-object-subtype-group
+description: Configurable subtype group properties
+source: nexa/references/properties-object-subtype-group.md
+object: OBJ-STG
+appliesTo: "Subtype Group objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+notes: |
+  Use this file to select editable SubType Group properties.
+  GENERAL category includes the General properties from ./properties-common.md;
+  this object defines no additional properties of its own.

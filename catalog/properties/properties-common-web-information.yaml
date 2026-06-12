@@ -1,0 +1,25 @@
+name: properties-common-web-information
+description: Shared web-information properties for object property definitions
+source: nexa/references/properties-common-web-information.md
+object: null
+appliesTo: "common definition for web-information property groups"
+categories:
+  - name: WEB INFORMATION
+    properties:
+      - name: Encrypt URL parameters
+        description: Configures URL parameter encryption for web invocation and routing
+        type: "enum{Use Environment property value,No,Session key,Site key}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the model or environment-level encryption setting"}
+          - {value: "No", description: "Sends URL parameters without encryption"}
+          - {value: "Session key", description: "Encrypts URL parameters with a session-scoped key"}
+          - {value: "Site key", description: "Encrypts URL parameters with a site-level key"}
+        default: "No"
+      - name: Protocol specification
+        description: Selects HTTP or HTTPS policy for services and absolute URLs
+        type: "enum{Use Environment property value,Unsecure (HTTP:),Secure (HTTPS:),Do not specify}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the protocol defined at model or environment level"}
+          - {value: "Unsecure (HTTP:)", description: "Forces generated absolute URLs to use HTTP"}
+          - {value: "Secure (HTTPS:)", description: "Forces generated absolute URLs to use HTTPS"}
+          - {value: "Do not specify", description: "Does not force protocol in generated URLs"}

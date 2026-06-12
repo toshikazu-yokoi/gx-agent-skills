@@ -92,6 +92,11 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-attribute](./properties-object-attribute.md) — Attribute definitions inside Transaction structures
+- [properties-object-transaction](./properties-object-transaction.md) — Transaction objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-TRN-001` Check Transaction existence before updating it

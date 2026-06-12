@@ -128,6 +128,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.doc.md`
   - `<name>.report.xml (only when the procedure defines a report layout)`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-procedure](./properties-object-procedure.md) — Procedure objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-PRC-001` Define parameters with the Parm rule using in:, out:, inout: accessors

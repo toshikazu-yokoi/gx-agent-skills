@@ -1,0 +1,54 @@
+name: properties-object-image-entry
+description: Configurable image entry properties
+source: nexa/references/properties-object-image-entry.md
+object: OBJ-IMG
+appliesTo: "Image entry property blocks"
+categories:
+  - name: GENERAL
+    properties:
+      - name: Description
+        description: Describes the purpose of the image
+        type: "string"
+      - name: Is Internal
+        description: Accessible through URL (false) or not
+        type: "boolean"
+      - name: Style
+        description: Name of a DesignSystem object used for styling
+        type: "string"
+      - name: Language
+        description: Name of a Language object used for localization context
+        type: "string"
+      - name: Density
+        description: Screen pixel density for which this image variant is intended
+        type: "enum{Unknown, 75% (ldpi Android, .75x Web), 100% (mdpi Android, 1x iOS, 1x Web), 125% (1.25x Web), 150% (hdpi Android, 1.5x Web), 200% (xhdpi Android, 2x iOS, 2x Web), 300% (xxhdpi Android, 3x iOS, 3x Web), 400% (xxxhdpi Android, 4x Web)}"
+        options:
+          - {value: "Unknown", description: "Compatibility value; HDPI on Android and MDPI on iOS, avoid for new images"}
+          - {value: "75% (ldpi Android, .75x Web)"}
+          - {value: "100% (mdpi Android, 1x iOS, 1x Web)"}
+          - {value: "125% (1.25x Web)"}
+          - {value: "150% (hdpi Android, 1.5x Web)"}
+          - {value: "200% (xhdpi Android, 2x iOS, 2x Web)"}
+          - {value: "300% (xxhdpi Android, 3x iOS, 3x Web)"}
+          - {value: "400% (xxxhdpi Android, 4x Web)"}
+      - name: Layer
+        description: Visual stacking layer for multi-layer image compositions
+        type: "enum{None,Background,Middle,Foreground}"
+        options:
+          - {value: "None", description: "No layer assignment"}
+          - {value: "Background", description: "Bottom layer"}
+          - {value: "Middle", description: "Between background and foreground"}
+          - {value: "Foreground", description: "Top layer"}
+        default: "None"
+      - name: Rendering Mode
+        description: How image is drawn
+        type: "enum{Automatic,Original,Template}"
+        options:
+          - {value: "Automatic", description: "Context-dependent (Template in toolbars/tabs/buttons, Original elsewhere)"}
+          - {value: "Original", description: "Draws with original colors"}
+          - {value: "Template", description: "Renders as a mask tinted by the system"}
+        default: "Original"
+      - name: Flips for Right to Left
+        description: Enables horizontal mirroring in RTL language contexts
+        type: "boolean"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.

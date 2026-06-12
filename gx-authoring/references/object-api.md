@@ -147,6 +147,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-api](./properties-object-api.md) — API objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-API-001` Implementation calls match implementation object Parm rule signature

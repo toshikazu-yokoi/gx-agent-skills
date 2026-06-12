@@ -1,0 +1,190 @@
+name: properties-object-attribute
+description: Configurable attribute properties
+source: nexa/references/properties-object-attribute.md
+object: OBJ-TRN
+appliesTo: "Attribute definitions inside Transaction structures"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Title
+        description: Label shown in generated UI and tooling
+        type: "string"
+      - name: ColumnTitle
+        description: Column header shown in tabular UI
+        type: "string"
+      - name: ContextualTitle
+        description: Context-aware label shown in UI
+        type: "string"
+      - name: Formula
+        description: Expression used to calculate the value
+        type: "string"
+      - name: AllowNull
+        description: Allows null values in persistence and runtime
+        type: "boolean"
+        default: false
+      - name: EmptyAsNull
+        description: How empty input is converted to null values
+        type: "enum{No Nulls,Empty as Null,Blank as Null,Compatible}"
+        options:
+          - {value: "No Nulls", description: "Empty input is stored as a concrete empty value, never as null"}
+          - {value: "Empty as Null", description: "Empty input is converted to null"}
+          - {value: "Blank as Null", description: "Blank-only input is converted to null"}
+          - {value: "Compatible", description: "Preserves compatibility behavior defined by GeneXus for legacy objects"}
+      - name: Class
+        description: Theme class applied to rendering
+        type: "string"
+  - name: TYPE DEFINITION
+    properties:
+      - name: SuperType
+        description: Name of supertype
+        type: "string"
+      - name: BasedOn
+        description: Base attribute or domain used for definition
+        type: "string"
+      - name: DataType
+        description: Logical type used for storage and validation
+        type: "string"
+      - name: Length
+        description: Maximum length for character or numeric values
+        type: "integer"
+        default: 4
+      - name: Decimals
+        description: Decimal precision for numeric values
+        type: "integer"
+        default: 0
+      - name: Signed
+        description: Allows negative numeric values
+        type: "boolean"
+        default: false
+      - name: Autonumber
+        description: Enables automatic sequential value generation
+        type: "boolean"
+      - name: AutonumberStart
+        description: Initial value used by autonumber sequence
+        type: "integer"
+      - name: AutonumberStep
+        description: Increment used by autonumber sequence
+        type: "integer"
+      - name: AutonumberForReplication
+        description: Replicates autonumber values across environments
+        type: "boolean"
+        default: true
+        notes: "Source spelled this property AutonumbeForReplication; corrected to AutonumberForReplication."
+      - name: Rows
+        description: Number of rows used by matrix or multiline controls
+        type: "integer"
+        default: 3
+      - name: InitialValue
+        description: Value assigned when no explicit value is provided
+        type: "string"
+  - name: VALIDATION
+    properties:
+      - name: ValueRange
+        description: Allowed value interval for validation
+        type: "string"
+      - name: ValidationFailedMessage
+        description: Message shown when validation fails
+        type: "string"
+  - name: PICTURE
+    properties:
+      - name: LeftFill
+        description: Padding strategy applied to numeric formatting
+        type: "enum{Blank,Zero,Blank when Zero}"
+        options:
+          - {value: "Blank", description: "Pads unused leading positions with blanks"}
+          - {value: "Zero", description: "Pads unused leading positions with zeros"}
+          - {value: "Blank when Zero", description: "Uses blanks when the numeric value is zero"}
+        default: "Blank"
+      - name: ThousandSeparator
+        description: Displays group separator in numeric formatting
+        type: "boolean"
+        default: false
+      - name: Prefix
+        description: Static prefix added in formatted output
+        type: "string"
+      - name: Picture
+        description: Format mask used for display and parsing
+        type: "string"
+  - name: CONTROL INFO
+    properties:
+      - name: ControlType
+        description: UI control used to edit or display the value
+        type: "enum{Combo Box,Radio Button,Edit,Check Box,Dynamic Combo Box,List Box,Dynamic List Box,Image}"
+        options:
+          - {value: "Combo Box", description: "Renders a drop-down selector with fixed values"}
+          - {value: "Radio Button", description: "Renders mutually exclusive options as radio buttons"}
+          - {value: "Edit", description: "Renders a standard editable input field"}
+          - {value: "Check Box", description: "Renders a boolean value as a checkbox"}
+          - {value: "Dynamic Combo Box", description: "Renders a drop-down selector loaded dynamically"}
+          - {value: "List Box", description: "Renders a visible list selector with fixed values"}
+          - {value: "Dynamic List Box", description: "Renders a visible list selector loaded dynamically"}
+          - {value: "Image", description: "Renders the value as an image"}
+        default: "Edit"
+      - name: NotifyContextChange
+        description: Raises context-change notification for control updates
+        type: "boolean"
+  - name: BEHAVIOR
+    properties:
+      - name: InputHistory
+        description: Enables device input history suggestions
+        type: "boolean"
+        default: false
+      - name: IsPassword
+        description: Masks text input as password
+        type: "boolean"
+  - name: APPEARANCE
+    properties:
+      - name: AutoResize
+        description: Adjusts control size automatically to content
+        type: "boolean"
+      - name: Width
+        description: Calculated width of the element
+        type: "string"
+      - name: Height
+        description: Calculated height of the element
+        type: "string"
+      - name: Fill
+        description: Expands control to fill available layout space
+        type: "boolean"
+        default: true
+      - name: BackColor
+        description: Background color applied to the control
+        type: "string"
+      - name: ForeColor
+        description: Foreground/text color applied to the control
+        type: "string"
+      - name: Font
+        description: Font family and style used for rendering
+        type: "string"
+      - name: HorizontalAlignment
+        description: Horizontal alignment used for displayed text
+        type: "enum{Left,Center,Right}"
+        options:
+          - {value: "Left", description: "Aligns displayed content to the left"}
+          - {value: "Center", description: "Centers displayed content horizontally"}
+          - {value: "Right", description: "Aligns displayed content to the right"}
+        default: "Left"
+      - name: Format
+        description: Text rendering format mode in UI
+        type: "enum{Text,HTML,Raw HTML,Text with meaningful spaces}"
+        options:
+          - {value: "Text", description: "Renders content as plain text"}
+          - {value: "HTML", description: "Renders content as HTML with GeneXus formatting handling"}
+          - {value: "Raw HTML", description: "Outputs HTML without processing or escaping"}
+          - {value: "Text with meaningful spaces", description: "Renders plain text preserving spaces and line breaks"}
+      - name: TooltipText
+        description: Help text shown on hover or focus
+        type: "string"
+      - name: InviteMessage
+        description: Text to invite the user to interact with the object
+        type: "string"
+  - name: INTERFACE INFORMATION
+    properties:
+      - name: ExternalName
+        description: External name used when the variable is a service parameter
+        type: "string"
+      - name: Required
+        description: Value is Required when the variable is a service parameter
+        type: "boolean"
+        default: false

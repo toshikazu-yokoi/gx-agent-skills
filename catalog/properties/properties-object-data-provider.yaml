@@ -1,0 +1,55 @@
+name: properties-object-data-provider
+description: Configurable data provider properties
+source: nexa/references/properties-object-data-provider.md
+object: OBJ-DPR
+appliesTo: "Data Provider objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Expose as Web Service
+        description: Publishes the object as a web service endpoint
+        type: "boolean"
+        default: false
+      - name: Main program
+        description: "To specify that the object is main. That is: it can be executed as standalone application"
+        type: "boolean"
+        default: false
+      - name: Call protocol
+        description: Define how the object is invoked, and its output
+        type: "enum{Internal,HTTP,Command Line,SOAP,Enterprise Java Bean}"
+        options:
+          - {value: "Internal", description: "Executes internally within the application runtime"}
+          - {value: "HTTP", description: "Exposes or invokes behavior over HTTP"}
+          - {value: "Command Line", description: "Enables command-line invocation"}
+          - {value: "SOAP", description: "Exposes or invokes behavior as SOAP service"}
+          - {value: "Enterprise Java Bean", description: "Uses Enterprise Java Bean integration mode"}
+        default: "Internal"
+  - name: OUTPUT
+    properties:
+      - name: Infer Structure
+        description: Infers output SDT from assignment structure
+        type: "enum{Yes\\, if SDT is dynamic,No}"
+        options:
+          - {value: "Yes, if SDT is dynamic", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "No"
+      - name: Output
+        description: Type
+        type: "string"
+      - name: Collection
+        description: Indicates whether output is a collection
+        type: "boolean"
+        default: false
+  - name: NETWORK
+    include: properties-common-network
+    properties: []
+  - name: OBSERVABILITY
+    include: properties-common-observability
+    properties: []
+  - name: INTEGRATED SECURITY
+    include: properties-common-integrated-security
+    properties: []
+  - name: WARNING MESSAGES
+    include: properties-common-warning-messages
+    properties: []

@@ -86,6 +86,11 @@ Resolve paths and artifacts per [output](./output.md) with:
 - Files:
   - `<name>.gx (where <name> matches the owner Transaction or Transaction + Level name)`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-table-index](./properties-object-table-index.md) — Index definitions inside Table objects
+- [properties-object-table](./properties-object-table.md) — Table objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-TBL-001` Never create Table objects; they derive from their owner Transaction

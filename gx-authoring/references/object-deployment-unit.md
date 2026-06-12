@@ -54,6 +54,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-deployment-unit](./properties-object-deployment-unit.md) — Deployment Unit objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-DPU-001` Include only deployable references supported by the GeneXus Deployment Unit object scope: main objects, file objects, and business process diagram objects

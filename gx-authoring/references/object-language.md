@@ -67,6 +67,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-language](./properties-object-language.md) — Language objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-LNG-001` Encode localized text using UTF-8; allow the full Unicode character set

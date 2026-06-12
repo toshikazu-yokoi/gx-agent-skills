@@ -60,6 +60,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `#files/<name>.gx`
   - `#files/<physical-file-name> (raw sibling, only when content is not inline)`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-file](./properties-object-file.md) — File objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-FIL-001` The object name must NOT include a file extension; dots in the header are parsed as module qualifiers (engine-confirmed)

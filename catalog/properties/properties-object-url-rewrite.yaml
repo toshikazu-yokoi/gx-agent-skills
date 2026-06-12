@@ -1,0 +1,36 @@
+name: properties-object-url-rewrite
+description: Configurable url rewrite properties
+source: nexa/references/properties-object-url-rewrite.md
+object: OBJ-URW
+appliesTo: "URL Rewrite objects"
+categories:
+  - name: GENERAL
+    include: "properties-common"
+    properties:
+      - name: Encrypt URL parameters
+        description: Keep target web objects with URL parameter encryption disabled
+        type: "enum{Use Environment property value,No,Session key,Site key}"
+        options:
+          - {value: "Use Environment property value", description: "Inherit encryption behavior from environment"}
+          - {value: "No", description: "Disable URL parameter encryption for rewrite compatibility"}
+          - {value: "Session key", description: "Encrypt URL parameters with session-scoped key"}
+          - {value: "Site key", description: "Encrypt URL parameters with site-scoped key"}
+      - name: Parameters Style
+        description: Use named parameters in environment routing configuration
+        type: "enum{Use Environment property value,Named,Positional}"
+        options:
+          - {value: "Use Environment property value", description: "Inherit parameter style from environment"}
+          - {value: "Named", description: "Use named parameters required by URL rewrite mappings"}
+          - {value: "Positional", description: "Use ordered parameters without explicit names"}
+      - name: Web User Experience
+        description: Prefer smooth navigation mode on affected web objects
+        type: "enum{Smooth,Previous versions compatible}"
+        options:
+          - {value: "Smooth", description: "Use modern navigation behavior compatible with URL rewrite"}
+          - {value: "Previous versions compatible", description: "Keep legacy navigation compatibility mode"}
+notes: |
+  Property dependencies declared in the source:
+  - Encrypt URL parameters: dependants are Parameters Style and Web User Experience.
+  - Parameters Style: dependant is Encrypt URL parameters.
+  - Web User Experience: dependant is Encrypt URL parameters.
+  No defaults are declared for these properties in the source.

@@ -1,0 +1,24 @@
+name: properties-object-query
+description: Configurable query properties
+source: nexa/references/properties-object-query.md
+object: OBJ-QRY
+appliesTo: "Query objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Title
+        description: Label shown in generated UI and tooling
+        type: "string"
+      - name: Output Type
+        description: Type selector that controls generation behavior
+        type: "enum{Card,Chart,Pivot Table}"
+        options:
+          - {value: "Card", description: "Displays results in card layout"}
+          - {value: "Chart", description: "Displays results in chart layout"}
+          - {value: "Pivot Table", description: "Displays results in pivot table layout"}
+      - name: Cache expiration lapse
+        description: Cache validity duration before refresh
+        type: "string"
+notes: |
+  Use this file to select editable Query properties.

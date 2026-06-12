@@ -81,6 +81,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-structured-data-type](./properties-object-structured-data-type.md) — Structured Data Type objects and their items
+
 # CONSTRAINTS
 Object-specific:
 - `CON-SDT-001` Check SDT existence before updating it

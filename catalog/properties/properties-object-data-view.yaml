@@ -1,0 +1,18 @@
+name: properties-object-data-view
+description: Configurable data view properties
+source: nexa/references/properties-object-data-view.md
+object: OBJ-DVW
+appliesTo: "DataView objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Associated table
+        description: Associated table
+        type: "string"
+      - name: Datastore
+        description: Datastore
+        type: "string"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.
+  GENERAL category includes the General properties from ./properties-common.md.

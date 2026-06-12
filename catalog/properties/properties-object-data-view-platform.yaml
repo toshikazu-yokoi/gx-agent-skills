@@ -1,0 +1,90 @@
+name: properties-object-data-view-platform
+description: Configurable data view platform properties
+source: nexa/references/properties-object-data-view-platform.md
+object: OBJ-DVW
+appliesTo: "Platform entries inside DataView objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Name
+        description: Physical external table name for selected platform
+        type: "string"
+      - name: Location
+        description: "Source location: file path, directory, library, or database name"
+        type: "string"
+        platforms: "Access, AS400, DB2400, DBFCDX, DBFIDX, Informix, Oracle, SQLServer, SQLCE, PostgreSQL, MySQL, SQLite, Service, HANA, Dameng"
+      - name: Record format
+        description: Physical file record format name
+        type: "string"
+        platforms: "AS400"
+      - name: Schema name
+        description: Schema or owner qualifying the external object name
+        type: "string"
+        platforms: "DB2Common, Informix, Oracle, SQLServer, SQLCE, PostgreSQL, MySQL, HANA, Dameng"
+      - name: Use external name
+        description: Use external or internal table name
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Use the external name"}
+          - {value: "No", description: "Use the internal name"}
+        default: "Yes"
+        platforms: "Access, AS400, DB2Common, DB2400, DBFCDX, DBFIDX, Informix, Oracle, SQLServer, SQLCE, PostgreSQL, MySQL, SQLite, Service, HANA, Dameng"
+  - name: Access SPECIFIC
+    properties:
+      - name: Data format
+        description: Source format
+        type: "enum{Access,ADO,Text,Foxpro 2.6}"
+        options:
+          - {value: "Access", description: "Access database file"}
+          - {value: "ADO", description: "ADO provider"}
+          - {value: "Text", description: "Delimited or fixed-length text files"}
+          - {value: "Foxpro 2.6", description: "FoxPro 2.6 tables"}
+        default: "Access"
+      - name: Character set
+        description: Character encoding used to read text files
+        type: "enum{OEM,ANSI}"
+        options:
+          - {value: "OEM", description: "OEM encoding"}
+          - {value: "ANSI", description: "ANSI encoding"}
+        default: "OEM"
+      - name: Date format
+        description: "Date mask used to parse text-file date values; e.g. mm-dd-yy"
+        type: "string"
+      - name: Column headings
+        description: Whether first row is treated as column names
+        type: "enum{Yes,No}"
+        options:
+          - {value: "No", description: "First row is data"}
+          - {value: "Yes", description: "First row is column names"}
+        default: "No"
+      - name: Field separation
+        description: Delimiter strategy used to split text-file fields
+        type: "enum{Fixed Length,CSV Delimited,Tab Delimited,Comma Delimited,Space Delimited,Semicolon Delimited}"
+        options:
+          - {value: "Fixed Length", description: "Fixed positions"}
+          - {value: "CSV Delimited", description: "CSV rules"}
+          - {value: "Tab Delimited", description: "Tab-separated values"}
+          - {value: "Comma Delimited", description: "Comma-separated values"}
+          - {value: "Space Delimited", description: "Space-separated values"}
+          - {value: "Semicolon Delimited", description: "Semicolon-separated values"}
+        default: "Fixed Length"
+      - name: Currency decimal symbol
+        description: Decimal separator used in currency values
+        type: "string"
+      - name: Currency thousand symbol
+        description: Thousands separator used in currency values
+        type: "string"
+      - name: Numeric decimal symbol
+        description: Decimal separator used in numeric values
+        type: "string"
+      - name: Provider
+        description: Provider name used for ADO Access
+        type: "string"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.
+  GENERAL category includes the General properties from ./properties-common.md.
+  The "Access SPECIFIC" category contains specific properties for the Access connector.
+  The source file used a "Scope:" marker to list the supported platforms per property; that
+  meaning is captured in the "platforms" field here (the "scope" field is reserved for
+  *.local.* file routing and is intentionally not used in this module).

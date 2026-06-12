@@ -1,0 +1,54 @@
+name: properties-object-table
+description: Configurable table properties
+source: nexa/references/properties-object-table.md
+object: OBJ-TBL
+appliesTo: "Table objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Cluster index
+        description: Index used as clustering index
+        type: "string"
+      - name: Storage area
+        description: Physical storage area used by the DBMS
+        type: "string"
+      - name: Indices storage area
+        description: Storage area used for indexes
+        type: "string"
+      - name: Text storage area
+        description: Storage area used for text segments
+        type: "string"
+      - name: Initial size
+        description: Initial storage allocation size
+        type: "integer"
+      - name: First extent size
+        description: Size of first extent allocation
+        type: "integer"
+      - name: Next extents percentage increase
+        description: Growth percentage for next extents
+        type: "integer"
+      - name: Minimum number of extents
+        description: Minimum extents kept for the object
+        type: "integer"
+      - name: Change frequency
+        description: Expected data volatility for caching heuristics
+        type: "enum{0. Pretty Often,1. Time to Time,2. Hardly Ever,3. Almost Never}"
+        options:
+          - {value: "0. Pretty Often", description: "Uses the highest suggested frequency level"}
+          - {value: "1. Time to Time", description: "Uses a medium-high suggested frequency level"}
+          - {value: "2. Hardly Ever", description: "Uses a low suggested frequency level"}
+          - {value: "3. Almost Never", description: "Uses the minimum suggested frequency level"}
+        default: "0. Pretty Often"
+  - name: SAP HANA PROPERTIES
+    properties:
+      - name: Table Storage Type
+        description: Storage strategy used by supported DB engines
+        type: "enum{Column Based,Row Based}"
+        options:
+          - {value: "Column Based", description: "Uses column-based physical organization"}
+          - {value: "Row Based", description: "Uses row-based physical organization"}
+        default: "Row Based"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.
+  GENERAL category includes the General properties from ./properties-common.md.

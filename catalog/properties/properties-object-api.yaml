@@ -1,0 +1,52 @@
+name: properties-object-api
+description: Configurable api properties
+source: nexa/references/properties-object-api.md
+object: OBJ-API
+appliesTo: "API objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Main program
+        description: To specify that the object is main. That is, it can be executed as standalone application
+        type: "boolean"
+        default: "False"
+      - name: REST Protocol
+        description: Enables REST endpoint generation for the object
+        type: "boolean"
+        default: "True"
+      - name: Include in MCP Server
+        description: Publishes methods as MCP tools when enabled
+        type: "boolean"
+        default: "False"
+      - name: gRPC Protocol
+        description: Enables gRPC Protocol Support
+        type: "boolean"
+        default: "False"
+      - name: Generate OpenAPI interface
+        description: Generate OpenAPI documentation (default.yaml) for exposed services and components
+        type: "enum{Yes,No,Use Environment property value}"
+        options:
+          - {value: "Yes", description: "Generates the OpenAPI contract file for the service"}
+          - {value: "No", description: "Does not generate the OpenAPI contract file"}
+          - {value: "Use Environment property value", description: "Uses the model or environment-level OpenAPI setting"}
+        default: "Yes"
+      - name: Generate As OpenAI Plugin
+        description: Generates Metadata for Use as OpenAI Plugin
+        type: "boolean"
+        default: "False"
+      - name: Services base path
+        description: Base path for web services
+        type: "string"
+  - name: MISCELLANEOUS
+    properties:
+      - name: GenerateObject
+        description: Enable or disable object specification and generation
+        type: "boolean"
+        default: "True"
+  - name: INTEGRATED SECURITY
+    include: properties-common-integrated-security
+  - name: WARNING MESSAGES
+    include: properties-common-warning-messages
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.

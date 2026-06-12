@@ -1,0 +1,35 @@
+name: properties-object-agent
+description: Configurable agent properties
+source: nexa/references/properties-object-agent.md
+object: OBJ-AGT
+appliesTo: "Agent objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Main program
+        description: Marks the object as executable (standalone)
+        type: "boolean"
+        default: "False"
+      - name: AI Model
+        description: "Agent model name; check Supported Chat Models (https://docs.globant.ai/en/wiki?200,Supported+Chat+Models)"
+        type: "string"
+        default: "openai/gpt-4.1"
+  - name: LLM CONFIGURATION
+    properties:
+      - name: Creativity Level (temperature)
+        description: Controls predictability; higher values introduce randomness/diversity
+        type: "number"
+        default: "0.5"
+      - name: Max Tokens
+        description: Controls max tokens in response; higher values allow more detailed answers
+        type: "integer"
+        default: "5000"
+  - name: WORKFLOW
+    properties:
+      - name: Callable from workflow
+        description: Allows agent to be called from a BPD node (see object-business-process)
+        type: "boolean"
+        default: "False"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.

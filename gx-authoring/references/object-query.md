@@ -94,6 +94,10 @@ Resolve paths and artifacts per [output](./output.md) with:
 - Files:
   - `<name>.gx`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-query](./properties-object-query.md) — Query objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-QRY-001` Define join path in the expressions section for multi-table Query objects

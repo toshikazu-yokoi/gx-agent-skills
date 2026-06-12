@@ -1,0 +1,15 @@
+name: properties-common-observability
+description: Shared observability properties for object property definitions
+source: nexa/references/properties-common-observability.md
+object: null
+appliesTo: "common definition for observability property groups"
+categories:
+  - name: OBSERVABILITY
+    properties:
+      - name: Generate Observability span
+        description: Enables generation of OpenTelemetry spans for runtime tracing
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "No"

@@ -1,0 +1,47 @@
+name: properties-object-module
+description: Configurable module properties
+source: nexa/references/properties-object-module.md
+object: OBJ-MOD
+appliesTo: "Module objects"
+categories:
+  - name: GENERAL
+    include: "properties-common"
+  - name: MODULE MANAGER INFORMATION
+    properties:
+      - name: Package Name
+        description: Package identifier used for module publishing
+        type: "string"
+      - name: ModuleVersion
+        description: Module semantic version used for packaging and distribution
+        type: "string"
+        default: "1.0"
+      - name: ModuleDescription
+        description: Functional description used as metadata
+        type: "string"
+      - name: ModuleAuthor
+        description: Author metadata published with the module
+        type: "string"
+      - name: Module License URL
+        description: License reference URL for the module
+        type: "string"
+      - name: Module Project URL
+        description: Project homepage URL for the module
+        type: "string"
+      - name: Module Server URL
+        description: GeneXus Server URL associated to the module
+        type: "string"
+      - name: ModuleTags
+        description: Tags used to categorize and discover the module
+        type: "string"
+      - name: ModuleOwner
+        description: Owner metadata for governance and maintenance
+        type: "string"
+      - name: ModuleResources
+        description: File object resources packaged with the module
+        type: "string"
+      - name: ModuleIdentifier
+        description: Stable module identifier used for packaging, import resolution, and references
+        type: "Guid"
+notes: |
+  ModuleIdentifier rules: required for publishable modules only; preserve value across exports and releases.
+  Object Visibility is inherited from the GENERAL include (properties-common); per design decision D8 its values use "Knowledge Base" with a space.

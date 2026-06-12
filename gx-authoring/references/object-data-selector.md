@@ -81,6 +81,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-data-selector](./properties-object-data-selector.md) — Data Selector objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-DSL-001` Attributes in `#Conditions`, `#Orders`, and `#DefinedBy` must exist in Transactions

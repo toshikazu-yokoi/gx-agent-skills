@@ -70,6 +70,11 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>/<entry-file> (one physical image file per entry, under the /<name> folder)`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-image-entry](./properties-object-image-entry.md) — Image entry property blocks
+- [properties-object-image](./properties-object-image.md) — Image objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-IMG-001` Each image entry must have a unique property combination

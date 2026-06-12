@@ -1,0 +1,11 @@
+name: properties-common-warning-messages
+description: Shared warning-message properties for object property definitions
+source: nexa/references/properties-common-warning-messages.md
+object: null
+appliesTo: "common definition for warning-message property groups"
+categories:
+  - name: WARNING MESSAGES
+    properties:
+      - name: Disabled warnings
+        description: Space-separated warning codes to suppress during build and specification
+        type: "string"

@@ -107,6 +107,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-design-system](./properties-object-design-system.md) — Design System objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-DSO-001` Keep tokens definition before style classes

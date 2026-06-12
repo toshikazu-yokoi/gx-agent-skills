@@ -44,6 +44,10 @@ Resolve paths and artifacts per [output](./output.md) with:
 - Files:
   - `<name>.gx`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-documentation](./properties-object-documentation.md) — Document objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-DOC-001` Define Document objects only in Root Module; no folders or named modules

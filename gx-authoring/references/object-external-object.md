@@ -116,6 +116,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-external-object](./properties-object-external-object.md) — External Object objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-EXO-001` Keep one clear mapping per member for each target platform

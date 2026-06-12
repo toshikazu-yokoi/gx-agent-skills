@@ -1,0 +1,27 @@
+name: properties-object-table-index
+description: Configurable table index properties
+source: nexa/references/properties-object-table-index.md
+object: OBJ-TBL
+appliesTo: "Index definitions inside Table objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Storage area
+        description: Physical storage area used by the DBMS
+        type: "string"
+      - name: Initial size
+        description: Initial storage allocation size
+        type: "integer"
+      - name: First extent size
+        description: Size of first extent allocation
+        type: "integer"
+      - name: Next extents percentage increase
+        description: Growth percentage for next extents
+        type: "integer"
+      - name: Minimum number of extents
+        description: Minimum extents kept for the object
+        type: "integer"
+notes: |
+  Use this file to select editable properties, defaults, and valid options for this target.
+  GENERAL category includes the General properties from ./properties-common.md.

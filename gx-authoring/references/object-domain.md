@@ -56,6 +56,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-domain](./properties-object-domain.md) — Domain objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-DOM-001` Body block must be empty `{ }`; only properties are available (no rules, variables, or source)

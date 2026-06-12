@@ -31,6 +31,19 @@ const languages = fs.existsSync(languageDir)
     }))
   : [];
 const langNames = new Set(languages.map((l) => l.data.name));
+const propsDir = path.join(ROOT, "catalog", "properties");
+const propCatalogs = fs.existsSync(propsDir)
+  ? fs.readdirSync(propsDir).filter((f) => f.endsWith(".yaml")).map((f) => ({
+      sourcePath: rel(path.join(propsDir, f)),
+      data: loadYaml(path.join(propsDir, f)),
+    }))
+  : [];
+const propsByObject = new Map(); // OBJ-ID -> [{name, appliesTo}]
+for (const p of propCatalogs) {
+  if (!p.data.object) continue;
+  if (!propsByObject.has(p.data.object)) propsByObject.set(p.data.object, []);
+  propsByObject.get(p.data.object).push({ name: p.data.name, appliesTo: p.data.appliesTo });
+}
 const globalConstraints = loadYaml(path.join(ROOT, "catalog", "constraints", "global.yaml")).constraints;
 const modelingConstraints = loadYaml(path.join(ROOT, "catalog", "constraints", "modeling.yaml")).constraints;
 const outputRules = loadYaml(path.join(ROOT, "catalog", "artifacts", "output-rules.yaml"));
@@ -43,7 +56,58 @@ const GEN_NOTE = (src) =>
 console.log("Generating object references:");
 for (const o of objects) {
   if (o.data.generateReference === false) continue;
-  write(path.join(REFS, `object-${kebab(o.data.name)}.md`), renderObject(o.data, { objectsById, langNames, sourcePath: o.sourcePath }));
+  write(path.join(REFS, `object-${kebab(o.data.name)}.md`), renderObject(o.data, { objectsById, langNames, propsByObject, sourcePath: o.sourcePath }));
+}
+
+// ---- property catalog references -----------------------------------------------
+console.log("Generating property catalog references:");
+const fmtScalar = (v) => (typeof v === "string" ? v : JSON.stringify(v));
+for (const p of propCatalogs) {
+  const d = p.data;
+  const lines = [GEN_NOTE(p.sourcePath), "---", `name: ${d.name}`, `description: ${d.description}`, "---", ""];
+  const target = d.object ? objectsById.get(d.object) : null;
+  if (d.appliesTo || target) {
+    lines.push(`Applies to: ${d.appliesTo ?? `${target.name} objects`}${target && target.generateReference !== false ? ` ([object-${kebab(target.name)}](./object-${kebab(target.name)}.md))` : ""}`);
+    lines.push("");
+  }
+  for (const cat of d.categories) {
+    lines.push(`# ${cat.name}`);
+    if (cat.description) lines.push(cat.description);
+    if (cat.include) lines.push(`Includes [${cat.include}](./${cat.include}.md).`);
+    lines.push("");
+    for (const prop of cat.properties ?? []) {
+      lines.push(`## ${prop.name}`);
+      if (prop.description) lines.push(prop.description);
+      if (prop.type) lines.push(`- Type: \`${prop.type}\``);
+      if (prop.options?.length) {
+        lines.push("- Options:");
+        for (const o of prop.options) lines.push(`  - \`${fmtScalar(o.value)}\`${o.description ? `: ${o.description}` : ""}`);
+      }
+      if (prop.default !== undefined && prop.default !== null) lines.push(`- Default: \`${fmtScalar(prop.default)}\``);
+      if (prop.scope) lines.push(`- Scope: \`${prop.scope}\` (goes to the local override file)`);
+      if (prop.platforms) lines.push(`- Platforms: ${prop.platforms}`);
+      if (prop.availability) lines.push(`- Availability: ProductVersion \`${prop.availability.productVersion}\``);
+      if (prop.readonly) lines.push("- Readonly: yes");
+      if (prop.notes) lines.push(prop.notes.trim());
+      lines.push("");
+    }
+  }
+  if (d.notes) {
+    lines.push("# NOTES");
+    lines.push(d.notes.trim());
+    lines.push("");
+  }
+  write(path.join(REFS, `${d.name}.md`), lines.join("\n"));
+}
+// properties index
+{
+  const lines = [GEN_NOTE("catalog/properties/*.yaml"), "---", "name: properties",
+    "description: Index of all property catalogs", "---", "", "# PROPERTY CATALOGS", ""];
+  lines.push("| Catalog | Applies to |", "|---|---|");
+  for (const p of propCatalogs) {
+    lines.push(`| [${p.data.name}](./${p.data.name}.md) | ${p.data.appliesTo ?? "-"} |`);
+  }
+  write(path.join(REFS, "properties.md"), lines.join("\n"));
 }
 
 // ---- language module references ------------------------------------------------

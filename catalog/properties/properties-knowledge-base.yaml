@@ -1,0 +1,122 @@
+name: properties-knowledge-base
+description: Configurable knowledge base properties
+source: nexa/references/properties-knowledge-base.md
+object: null
+appliesTo: "Knowledge Base model file (*.kb.gx)"
+categories:
+  - name: KNOWLEDGE BASE OBJECT
+    properties:
+      - name: Maximum numeric length
+        description: Global default max length for numeric types
+        type: "integer"
+        default: "18"
+      - name: Standard Functions
+        description: Restricts usage to standard compatible functions
+        type: "enum{Allows only standard functions on saving,Allows non-standard functions on saving}"
+        options:
+          - {value: "Allows only standard functions on saving", description: "Validates and saves only standard GeneXus functions"}
+          - {value: "Allows non-standard functions on saving", description: "Allows saving expressions with non-standard functions"}
+        default: "Allows only standard functions on saving"
+      - name: Automatic width scale factor
+        description: Scale factor for automatic width calculation
+        type: "enum{Use Environment property value,1x,2x}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the automatic width scale defined at environment level"}
+          - {value: "1x", description: "Uses base width factor for automatic control sizing"}
+          - {value: "2x", description: "Uses double width factor for automatic control sizing"}
+        default: "1x"
+      - name: Base image path
+        description: Base path for image files
+        type: "string"
+      - name: KbLanguage
+        description: Knowledge Base language
+        type: "string"
+  - name: KNOWLEDGE BASE OBJECT USER INTERFACE
+    properties:
+      - name: Autoresize form controls
+        description: Strategy used to determine control size when Auto Resize is enabled
+        type: "enum{Based on message code,Based on current translation,Based on longest available translation}"
+        options:
+          - {value: "Based on message code", description: "Calculates control size from the message code text"}
+          - {value: "Based on current translation", description: "Calculates control size from the active language translation"}
+          - {value: "Based on longest available translation", description: "Calculates control size from the longest translation found"}
+        default: "Based on current translation"
+      - name: Web maximum edit length
+        description: Maximum edit control length before horizontal scrolling in web UI
+        type: "integer"
+        default: "80"
+      - name: Web maximum single line edit length
+        description: Maximum web single-line edit length before switching to multiline
+        type: "integer"
+        default: "159"
+      - name: Web maximum multi line edit lines
+        description: Maximum number of lines for web multiline edit controls
+        type: "integer"
+        default: "10"
+      - name: Win maximum edit length
+        description: Maximum edit control length before horizontal scrolling in Win UI
+        type: "integer"
+        default: "60"
+      - name: Win maximum single line edit length
+        description: Maximum Win single-line edit length before switching to multiline
+        type: "integer"
+        default: "119"
+      - name: Win maximum multi line edit lines
+        description: Maximum number of lines for Win multiline edit controls
+        type: "integer"
+        default: "5"
+      - name: Report maximum edit length
+        description: Maximum edit control length for report output
+        type: "integer"
+        default: "255"
+      - name: Report maximum multi line edit lines
+        description: Maximum number of lines for report multiline controls
+        type: "integer"
+        default: "1"
+      - name: DefaultHtmlFormatTextBlocksOnly
+        description: Default text-block format mode for HTML output
+        type: "enum{Text,HTML,Raw HTML,Text with meaningful spaces}"
+        options:
+          - {value: "Text", description: "Renders text blocks as plain text"}
+          - {value: "HTML", description: "Renders text blocks as HTML with GeneXus formatting handling"}
+          - {value: "Raw HTML", description: "Outputs text blocks as raw HTML without processing"}
+          - {value: "Text with meaningful spaces", description: "Renders text blocks preserving spaces and line breaks"}
+  - name: KNOWLEDGE BASE OBJECT COMPATIBILITY
+    properties:
+      - name: Isolation Level behavior
+        description: Defines isolation level behavior when inherited from Data Store or Generator
+        type: "enum{Read Committed,Inherit from Generator}"
+        options:
+          - {value: "Read Committed", description: "Uses Read Committed isolation when inherited behavior is resolved"}
+          - {value: "Inherit from Generator", description: "Keeps isolation behavior defined by the target generator"}
+        default: "Read Committed"
+  - name: KNOWLEDGE BASE INFO
+    properties:
+      - name: Last Open GX Version ID
+        description: Last GeneXus major version identifier used to open the knowledge base
+        type: "integer"
+      - name: Last Open GX Version Name
+        description: Last GeneXus version label used to open the knowledge base
+        type: "string"
+      - name: Last Open GX Build
+        description: Last GeneXus build number used to open the knowledge base
+        type: "string"
+      - name: GX Build KB Created
+        description: GeneXus build number used when the knowledge base was created
+        type: "string"
+  - name: IMMUTABLE
+    properties:
+      - name: Backend Only
+        description: Prevent (True) or allow (False) the creation of UI-related objects
+        type: "boolean"
+        default: "False"
+        availability: {productVersion: ">=19"}
+        readonly: true
+notes: |
+  Use this file to select editable Knowledge Base properties and metadata.
+  Properties are written in TOML syntax inside the #Properties section of src/#preferences/<name>.kb.gx;
+  local-scoped values belong in <name>.local.kb.gx (for example, CurrentEnvironment is local-scoped).
+  Availability is evaluated against the ProductVersion key of the #Product section in *.kb.gx
+  (e.g. productVersion ">=19" requires GeneXus Next Release or later).
+  The source heading "INMUTABLE" was a misspelling and has been normalized to category "IMMUTABLE";
+  its properties are immutable (readonly).

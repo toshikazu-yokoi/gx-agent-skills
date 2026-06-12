@@ -123,6 +123,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.panel.xml (Panel, MasterPanel, Stencil)`
   - `<name>.web.xml (WebPanel, WebComponent, MasterPage, Stencil)`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-panel](./properties-object-panel.md) — Panel objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-PNL-001` Place code only inside Panel object sections

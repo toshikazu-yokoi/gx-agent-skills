@@ -1,0 +1,195 @@
+name: properties-environment-frontend
+description: Configurable frontend generator properties
+source: nexa/references/properties-environment-frontend.md
+object: null
+appliesTo: "Frontend Generator block (#Frontend: Android, Apple, Angular, or Web) of an Environment deployment target file (*.env.gx)"
+categories:
+  - name: USER INTERFACE
+    properties:
+      - name: Confirmation
+        description: Set confirmation behavior
+        type: "enum{Never prompt,Always prompt,Do not prompt on first level,Use Environment property value}"
+        options:
+          - {value: "Never prompt", description: "Do not show confirmation prompts"}
+          - {value: "Always prompt", description: "Always request confirmation"}
+          - {value: "Do not prompt on first level", description: "Skip confirmation on first level (Transactions only)"}
+          - {value: "Use Environment property value", description: "Inherit from the Environment setting"}
+      - name: Maximum workfile lines
+        description: Set the maximum number of workfile lines
+        type: "integer"
+  - name: WEB INTERFACE
+    properties:
+      - name: Enable Datepicker
+        description: Enable the datepicker widget
+        type: "boolean"
+      - name: Show week number
+        description: Show week number in datepicker
+        type: "boolean"
+      - name: First day of week
+        description: Set the first day of the week
+        type: "enum{Sunday,Monday}"
+  - name: WEB INFORMATION
+    properties:
+      - name: Focus control
+        description: Set focus control behavior
+        type: "enum{First input att/var on the page,First input att/var on the page only if not embedded,Browser dependent,Use Environment property value}"
+        options:
+          - {value: "First input att/var on the page", description: "Focus the first input attribute/variable"}
+          - {value: "First input att/var on the page only if not embedded", description: "Focus only when not embedded"}
+          - {value: "Browser dependent", description: "Let the browser decide focus"}
+          - {value: "Use Environment property value", description: "Inherit from the Environment setting"}
+      - name: Temp media directory
+        description: Set the temporary media directory
+        type: "string"
+      - name: Static content base URL
+        description: Set the base URL for static content
+        type: "string"
+      - name: Internet Explorer compatibility
+        description: Set IE compatibility mode
+        type: "enum{IE7 Compatible,Do not specify}"
+      - name: Expose descriptive metadata
+        description: Expose descriptive metadata
+        type: "boolean"
+      - name: Javascript debug mode
+        description: Enable JavaScript debug mode
+        type: "boolean"
+      - name: Auto compress http traffic
+        description: Enable HTTP compression
+        type: "boolean"
+      - name: Help files base URL
+        description: Set the base URL for help files
+        type: "string"
+  - name: PRINTING
+    properties:
+      - name: Show printer dialog
+        description: Show the printer dialog before printing
+        type: "boolean"
+      - name: Customizable Layout
+        description: Enable customizable layouts
+        type: "boolean"
+      - name: Layout Metadata Dir
+        description: Set the layout metadata directory
+        type: "string"
+  - name: FORMAT
+    properties:
+      - name: Date format in CTOD
+        description: Set CTOD date format behavior
+        type: "enum{Language Dependent,mm/dd/yy,mm/dd/yyyy,dd/mm/yy,dd/mm/yyyy,yyyy/mm/dd,yy/mm/dd}"
+      - name: First year of 20th century
+        description: Set the first year of the 20th century for date parsing
+        type: "integer"
+      - name: Blank when empty
+        description: Return blank when empty
+        type: "string"
+  - name: COMMON
+    properties:
+      - name: Use decimal arithmetic
+        description: Use decimal arithmetic in generated code
+        type: "boolean"
+      - name: Transaction integrity
+        description: Generate transactional integrity in data access
+        type: "string"
+      - name: Initialize not referenced attributes
+        description: Initialize attributes not referenced in the load
+        type: "boolean"
+  - name: ANDROID SPECIFIC
+    properties:
+      - name: Android SDK Directory
+        description: Set the local path to the Android SDK
+        type: "string"
+        scope: ".local"
+      - name: JDK Directory
+        description: Set the local path to the JDK
+        type: "string"
+        scope: ".local"
+      - name: Copy APK To Cloud
+        description: Upload the generated APK when using Deploy to Cloud
+        type: "boolean"
+      - name: MultiDex Build in Android
+        description: Enable MultiDex build
+        type: "boolean"
+      - name: Gradle Options
+        description: Set additional Gradle flags for Android build
+        type: "string"
+      - name: Java package name
+        description: Set the Android application package identifier
+        type: "string"
+      - name: Classpath
+        description: Set extra classpath entries for Android build
+        type: "string"
+      - name: Base Classpath
+        description: Set base classpath entries generated from Modules
+        type: "string"
+      - name: Compiler Path
+        description: Set the path to javac
+        type: "string"
+        scope: ".local"
+      - name: Interpreter Path
+        description: Set the path to java
+        type: "string"
+        scope: ".local"
+  - name: APPLE SPECIFIC
+    properties:
+      - name: Execution Type
+        description: Select the iOS execution mode
+        type: "enum{Simulator (Mac),iOS Device (Mac),iTunes Sync (Local),Build IPA (Local),Build for Distribution (Local),Knowledge Base (Device)}"
+        options:
+          - {value: "Simulator (Mac)", description: "Run on iOS Simulator"}
+          - {value: "iOS Device (Mac)", description: "Run on a physical device connected to Mac"}
+          - {value: "iTunes Sync (Local)", description: "Build and sync .ipa via iTunes"}
+          - {value: "Build IPA (Local)", description: "Build .ipa locally"}
+          - {value: "Build for Distribution (Local)", description: "Build signed .zip for distribution"}
+          - {value: "Knowledge Base (Device)", description: "Run on device using KBN and Service URL"}
+      - name: Simulator
+        description: Select the simulator device type
+        type: "enum{iPhone Retina (3.5-inch),iPhone Retina (4-inch),iPhone Retina (4-inch 64-bits),iPhone Retina (4.7-inch 64-bits),iPhone Retina HD (5.5-inch 64-bits),iPad,iPad Retina,iPad Retina (64-bits)}"
+        options:
+          - {value: "iPhone Retina (3.5-inch)", description: "Use iPhone Retina (3.5-inch)"}
+          - {value: "iPhone Retina (4-inch)", description: "Use iPhone Retina (4-inch)"}
+          - {value: "iPhone Retina (4-inch 64-bits)", description: "Use iPhone Retina (4-inch 64-bits)"}
+          - {value: "iPhone Retina (4.7-inch 64-bits)", description: "Use iPhone Retina (4.7-inch 64-bits)"}
+          - {value: "iPhone Retina HD (5.5-inch 64-bits)", description: "Use iPhone Retina HD (5.5-inch 64-bits)"}
+          - {value: "iPad", description: "Use iPad"}
+          - {value: "iPad Retina", description: "Use iPad Retina"}
+          - {value: "iPad Retina (64-bits)", description: "Use iPad Retina (64-bits)"}
+      - name: Simulator SDK
+        description: Select the iOS SDK for simulator
+        type: "enum{8.0,Latest}"
+      - name: Mac Host
+        description: Set the Mac host name or IP for remote build
+        type: "string"
+        scope: ".local"
+      - name: Mac User
+        description: Set the Mac user for remote build
+        type: "string"
+        scope: ".local"
+      - name: Mac Password
+        description: Set the Mac user password for remote build
+        type: "string"
+        scope: ".local"
+  - name: ANGULAR SPECIFIC
+    properties:
+      - name: Run Target
+        description: Select where the Angular app runs
+        type: "enum{Default,Angular Dev Server,Local Web Server,GeneXusDeployToCloud,AWS S3}"
+        options:
+          - {value: "Default", description: "Run on Angular Dev Server (or DeployToCloud when backend deploys)"}
+          - {value: "Angular Dev Server", description: "Run on local Angular dev server"}
+          - {value: "Local Web Server", description: "Run from the backend web server URL"}
+          - {value: "GeneXusDeployToCloud", description: "Run from GeneXus DeployToCloud"}
+          - {value: "AWS S3", description: "Prepare for manual upload to AWS S3"}
+      - name: Build Mode
+        description: Select Angular build mode
+        type: "enum{Prototype,Development,Distribution}"
+        options:
+          - {value: "Prototype", description: "Import minimum dependencies for prototyping"}
+          - {value: "Development", description: "Include testing/debug packages"}
+          - {value: "Distribution", description: "Build for deployment (ng build --configuration production)"}
+notes: |
+  Use this file to select editable properties, defaults, and valid options for a frontend Generator
+  from an Environment deployment target. Local-scoped values (scope ".local"), such as SDK paths and
+  Mac build host credentials, belong in the <name>.local.env.gx override file.
+  The source type of "Focus control" carried a stray " -->" comment remnant, which was stripped;
+  the enum values are verbatim.
+  The source declared "Mac User" as boolean; this contradicts the engine example in
+  model-environment.md (MacUser = "builder"), so the type was corrected to string.

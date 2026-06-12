@@ -16,7 +16,7 @@ GeneXus object authoring only. Knowledge Base operations (tooling, lifecycle, en
 2. Map the user intent to an object type using the index below.
    - No matching reference → reject the authoring request and state the object type is not supported; suggest the documented replacement when one is defined. Official documentation sites may be consulted to answer technical questions only, never to author objects.
    - A row whose Availability is not satisfied by `kb-info.productVersion` → reject and suggest the replacement; phrase the commercial product name, not the raw version number.
-3. Load only what the task needs: the object reference, [global-constraints](references/global-constraints.md), [output](references/output.md), and the `requires:` modules listed at the bottom of the object reference.
+3. Load only what the task needs: the object reference, [global-constraints](references/global-constraints.md), [output](references/output.md), and the `requires:` modules listed in the object reference. When the task involves configuring object properties, also load the catalogs linked in the object reference's PROPERTIES section (index: [properties](references/properties.md)).
 4. Search `src/**` for existing objects before creating new ones; reuse when purpose, meaning, and responsibility match.
 5. Present an execution plan (objects: name, type, purpose, target module, cross-references) and wait for explicit user approval.
 6. Write the artifacts, then validate and import every written file via the `gx-kb` [task-validate-import](../gx-kb/references/task-validate-import.md) flow.

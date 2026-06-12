@@ -1,0 +1,17 @@
+name: properties-object-documentation
+description: Configurable documentation properties
+source: nexa/references/properties-object-documentation.md
+object: OBJ-DOC
+appliesTo: "Document objects"
+categories:
+  - name: GENERAL
+    include: "properties-common"
+    properties:
+      - name: Synchronize with External Wiki
+        description: Synchronizes documentation with configured external wiki
+        type: "boolean"
+  - name: SERVER DATA
+    properties:
+      - name: PageName
+        description: External wiki page name associated with this documentation object
+        type: "string"

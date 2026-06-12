@@ -1,0 +1,11 @@
+name: properties-common-network
+description: Shared network properties for object property definitions
+source: nexa/references/properties-common-network.md
+object: null
+appliesTo: "common definition for network-related property groups"
+categories:
+  - name: NETWORK
+    properties:
+      - name: Connectivity Support
+        description: Defines whether execution requires connectivity or can run offline
+        type: "string"

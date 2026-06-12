@@ -72,6 +72,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>/module.toml (only when properties exist)`
   - `<name>/README.md (only when #Documentation content exists)`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-module](./properties-object-module.md) — Module objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-MOD-001` Treat the Module SYNTAX as a conceptual representation; never produce a *.gx file for a Module

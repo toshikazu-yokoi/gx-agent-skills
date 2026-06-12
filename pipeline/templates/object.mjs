@@ -4,7 +4,7 @@ export function kebab(name) {
 }
 
 export function renderObject(obj, ctx) {
-  const { objectsById, langNames, sourcePath } = ctx;
+  const { objectsById, langNames, propsByObject, sourcePath } = ctx;
   const lines = [];
   const fence = "~~~";
 
@@ -54,6 +54,16 @@ export function renderObject(obj, ctx) {
   lines.push("- Files:");
   for (const f of obj.artifacts.files) lines.push(`  - \`${f}\``);
   lines.push("");
+
+  const propRefs = propsByObject?.get(obj.id);
+  if (propRefs?.length) {
+    lines.push("# PROPERTIES");
+    lines.push("Load on demand for property names, defaults, and valid options:");
+    for (const pr of propRefs) {
+      lines.push(`- [${pr.name}](./${pr.name}.md)${pr.appliesTo ? ` — ${pr.appliesTo}` : ""}`);
+    }
+    lines.push("");
+  }
 
   lines.push("# CONSTRAINTS");
   lines.push("Object-specific:");

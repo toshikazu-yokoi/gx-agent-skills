@@ -1,0 +1,15 @@
+name: properties-object-deployment-unit
+description: Configurable deployment unit properties
+source: nexa/references/properties-object-deployment-unit.md
+object: OBJ-DPU
+appliesTo: "Deployment Unit objects"
+categories:
+  - name: GENERAL
+    include: "properties-common"
+    properties:
+      - name: Version
+        description: Deployment unit version used by release and deployment pipelines
+        type: "string"
+      - name: Environment
+        description: Target environment label used by deployment pipelines
+        type: "string"

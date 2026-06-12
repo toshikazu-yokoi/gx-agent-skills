@@ -1,0 +1,211 @@
+name: properties-object-procedure
+description: Configurable procedure properties
+source: nexa/references/properties-object-procedure.md
+object: OBJ-PRC
+appliesTo: "Procedure objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Folder
+        description: Folder where the object is organized in the KB
+        type: "string"
+      - name: Session Type
+        description: Execution session mode for database access
+        type: "enum{Read Only,Read Write,None}"
+        options:
+          - {value: "Read Only", description: "Allows read operations only"}
+          - {value: "Read Write", description: "Allows both read and write operations"}
+          - {value: "None", description: "Disables additional behavior for this setting"}
+        default: "Read Write"
+      - name: Main program
+        description: "To specify that the object is main. That is: it can be executed as standalone application"
+        type: "boolean"
+        default: false
+      - name: Call protocol
+        description: Define how the object is invoked, and its output
+        type: "enum{Internal,HTTP,Command Line,SOAP,Enterprise Java Bean}"
+        options:
+          - {value: "Internal", description: "Executes internally within the application runtime"}
+          - {value: "HTTP", description: "Exposes or invokes behavior over HTTP"}
+          - {value: "Command Line", description: "Enables command-line invocation"}
+          - {value: "SOAP", description: "Exposes or invokes behavior as SOAP service"}
+          - {value: "Enterprise Java Bean", description: "Uses Enterprise Java Bean integration mode"}
+        default: "Internal"
+      - name: Execute in new LUW
+        description: Run procedure in a new LUW; controls transaction boundary behavior for called
+        type: "boolean"
+        default: false
+  - name: WEB INFORMATION
+    include: properties-common-web-information
+    properties: []
+  - name: INTEROPERABILITY
+    properties:
+      - name: Expose as Web Service
+        description: Publishes the object as a web service endpoint
+        type: "boolean"
+        default: false
+  - name: INTEGRATED SECURITY
+    include: properties-common-integrated-security
+    properties: []
+  - name: NETWORK
+    include: properties-common-network
+    properties: []
+  - name: OBSERVABILITY
+    include: properties-common-observability
+    properties: []
+  - name: REPORTING OPTIONS
+    properties:
+      - name: Report output
+        description: Output channel used for report generation
+        type: "enum{Ask User,Only To Screen,Only To Printer,Only To File}"
+        options:
+          - {value: "Ask User", description: "Prompts the user to choose output destination at runtime"}
+          - {value: "Only To Screen", description: "Sends output to screen only"}
+          - {value: "Only To Printer", description: "Sends output to printer only"}
+          - {value: "Only To File", description: "Sends output to file only"}
+      - name: Customizable Layout
+        description: Allows layout customization at runtime
+        type: "enum{Yes,No,Use Environment property value}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "No"
+      - name: Confirmation
+        description: Request user confirmation when moving between transaction actions from
+        type: "string"
+      - name: Allow user to cancel processing
+        description: Allows user cancellation during execution
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+      - name: Footer on last page
+        description: Prints footer in last page output
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+      - name: Autocenter objects in (0,0)
+        description: Centers report controls around origin
+        type: "enum{Use Environment property value,No,Yes}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes", description: "Enables this behavior"}
+        default: "No"
+  - name: TRANSACTION INTEGRITY
+    properties:
+      - name: Commit on exit
+        description: Commits transaction when object execution ends
+        type: "enum{Yes,No}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+  - name: WARNING MESSAGES
+    include: properties-common-warning-messages
+    properties: []
+  - name: COMPATIBILITY
+    properties:
+      - name: Standard Functions
+        description: Standard functions checking
+        type: "enum{Use Environment property value,Only standard functions,Allow non-standard functions}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "Only standard functions", description: "Allows only standard GeneXus functions"}
+          - {value: "Allow non-standard functions", description: "Allows non-standard functions in expressions"}
+        default: "Use Environment property value"
+      - name: Initialize not referenced attributes
+        description: Initializes attributes not referenced in code
+        type: "enum{Yes,No,Use Environment property value}"
+        options:
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "Yes"
+      - name: Generate null for nullvalue()
+        description: Generates database null when Nullvalue() is used
+        type: "enum{No,Yes,Use Environment property value}"
+        options:
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "No"
+  - name: ISERIES SPECIFIC
+    properties:
+      - name: Commitment
+        description: Transaction handling mode for LUW boundaries
+        type: "enum{Enabled,Disabled}"
+        options:
+          - {value: "Enabled", description: "Enables this feature"}
+          - {value: "Disabled", description: "Disables this feature"}
+        default: "Enabled"
+      - name: Print using DDSs
+        description: Uses DDS for report print generation
+        type: "enum{Use Environment property value,No,Yes}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes", description: "Enables this behavior"}
+        default: "No"
+      - name: Generate ILE RPG for iSeries
+        description: Generates ILE RPG artifacts for iSeries
+        type: "enum{Use Environment property value,No,Yes}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes", description: "Enables this behavior"}
+        default: "No"
+      - name: Beep on messages
+        description: Plays sound for runtime messages
+        type: "enum{Use Environment property value,No,Yes}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "No", description: "Disables this behavior"}
+          - {value: "Yes", description: "Enables this behavior"}
+        default: "No"
+  - name: CLIENT/SERVER SPECIFIC
+    properties:
+      - name: Join management
+        description: Join execution strategy for navigations
+        type: "enum{Use Environment property value,Join tables on the server,Join tables on the client}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "Join tables on the server", description: "Performs table joins on the server side"}
+          - {value: "Join tables on the client", description: "Performs table joins on the client side"}
+        default: "Join tables on the server"
+      - name: Join type
+        description: Join algorithm preference for query generation
+        type: "enum{Use Environment property value,Use default for server,Natural join,Outer join}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "Use default for server", description: "Uses the server default join behavior"}
+          - {value: "Natural join", description: "Uses natural join strategy"}
+          - {value: "Outer join", description: "Uses outer join strategy"}
+        default: "Use default for server"
+      - name: Copy table groups
+        description: Copies grouped table definitions in generation
+        type: "enum{If no unique index,Always,Never,Use Environment property value}"
+        options:
+          - {value: "If no unique index", description: "Enables this behavior only when no unique index exists"}
+          - {value: "Always", description: "Always applies this behavior"}
+          - {value: "Never", description: "Does not run automatically"}
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+        default: "If no unique index"
+      - name: Generate FOR UPDATE clause
+        description: Adds FOR UPDATE in generated SQL
+        type: "enum{Use Environment property value,Yes,No}"
+        options:
+          - {value: "Use Environment property value", description: "Uses the setting defined at environment level"}
+          - {value: "Yes", description: "Enables this behavior"}
+          - {value: "No", description: "Disables this behavior"}
+        default: "Yes"
+  - name: AGENT OPTIONS
+    properties:
+      - name: Tool Input Schema
+        description: The JSON sent as `inputSchema` when impacting this `Procedure` as a tool
+        type: "string"

@@ -1,0 +1,35 @@
+name: properties-object-domain
+description: Configurable domain properties
+source: nexa/references/properties-object-domain.md
+object: OBJ-DOM
+appliesTo: "Domain objects"
+categories:
+  - name: GENERAL
+    include: properties-common
+    properties:
+      - name: Data Type
+        description: Logical type used for storage and validation
+        type: "string"
+      - name: Length
+        description: Maximum length for character or numeric values
+        type: "integer"
+      - name: Decimals
+        description: Decimal precision for numeric values
+        type: "integer"
+      - name: Signed
+        description: Allow negative numeric values
+        type: "boolean"
+      - name: Default
+        description: Default value used when no input value is provided
+        type: "string"
+  - name: VALIDATION
+    properties:
+      - name: Regular Expression
+        description: Validation pattern applied to accepted values
+        type: "string"
+      - name: Picture
+        description: Format mask used for display and parsing
+        type: "string"
+      - name: EnumValues
+        description: Allowed literals and labels for enumeration domains
+        type: "string"

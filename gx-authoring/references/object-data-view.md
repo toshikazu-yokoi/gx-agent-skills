@@ -117,6 +117,11 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-data-view-platform](./properties-object-data-view-platform.md) — Platform entries inside DataView objects
+- [properties-object-data-view](./properties-object-data-view.md) — DataView objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-DVW-001` Apply the Table object as the Associated table concept

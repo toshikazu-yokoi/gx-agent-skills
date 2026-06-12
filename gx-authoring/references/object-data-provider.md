@@ -123,6 +123,10 @@ Resolve paths and artifacts per [output](./output.md) with:
   - `<name>.gx`
   - `<name>.doc.md`
 
+# PROPERTIES
+Load on demand for property names, defaults, and valid options:
+- [properties-object-data-provider](./properties-object-data-provider.md) — Data Provider objects
+
 # CONSTRAINTS
 Object-specific:
 - `CON-DPR-001` Groups must correspond to existing SDT or BC structures
