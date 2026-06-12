@@ -1,0 +1,20 @@
+Query OrderTotalsPerYearAndCustomer
+{
+	Element1 = Year(OrderDate) [ Description = 'Year' ]
+	Element2 = Sum(OrderTotal) FOR EACH CustomerName [ Description = 'Customers' ]
+
+	#Parameters
+	#End
+
+	#Filters
+	#End
+
+	#Orders
+		Year(OrderDate) [ Order = 'Descending' ]
+	#End
+
+	#Properties
+		Title = "Total order amount by year and customer"
+		OutputType = "Chart"
+	#End
+}

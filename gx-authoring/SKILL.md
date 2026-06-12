@@ -26,9 +26,33 @@ GeneXus object authoring only. Knowledge Base operations (tooling, lifecycle, en
 <!-- BEGIN GENERATED: object-index -->
 | Object | Abbr | Use when | Reference | Availability |
 |---|---|---|---|---|
+| Agent | - | AI-powered content generation from input variables (features) | [object-agent](references/object-agent.md) | ProductVersion `>=19` |
+| API | - | Expose Procedures, DataProviders, or other callable objects as REST services | [object-api](references/object-api.md) | - |
+| BusinessProcessDiagram | BPD | Modeling a business process flow with BPMN 2.0 elements (tasks, gateways, events, connectors) | [object-business-process-diagram](references/object-business-process-diagram.md) | - |
+| ColorPalette | - | - | legacy — Use DesignSystem color tokens instead | ProductVersion `<17.6` |
+| DataProvider | DP | Hierarchical structured data must be produced declaratively, focusing on the output shape rather than retrieval logic | [object-data-provider](references/object-data-provider.md) | - |
+| DataSelector | DS | The same filtering conditions must be reused across multiple For Each commands, DataProviders, or aggregate formulas | [object-data-selector](references/object-data-selector.md) | - |
+| DataView | - | Access an external (non-GeneXus-managed) database table through GeneXus navigation | [object-data-view](references/object-data-view.md) | - |
+| DeploymentUnit | DPU | Group main objects, file objects, and business process diagrams that must be deployed together | [object-deployment-unit](references/object-deployment-unit.md) | - |
+| DesignSystem | DSO | Centralize visual styling (design tokens and style classes) across the application | [object-design-system](references/object-design-system.md) | - |
+| Document | - | Storing documentation content inside the Knowledge Base | [object-document](references/object-document.md) | - |
+| Domain | - | A specific concept (Price, Name, Id) must be typed consistently across multiple attributes and variables | [object-domain](references/object-domain.md) | - |
+| ExternalObject | EO | Expose functionality implemented outside the Knowledge Base (native .NET/Java libraries) with a platform-mapped contract | [object-external-object](references/object-external-object.md) | - |
+| File | - | Storing external text resources (JSON, XML, INI, TXT, scripts, source snippets) inside the Knowledge Base | [object-file](references/object-file.md) | - |
+| Folder | - | Organizing Knowledge Base objects into a hierarchical tree without encapsulation needs | [object-folder](references/object-folder.md) | - |
+| Image | IMG | Group physical bitmap variants (density, language, style, RTL direction) under one logical image asset | [object-image](references/object-image.md) | - |
+| Language | LNG | Add a new target language to a multilingual application | [object-language](references/object-language.md) | - |
+| Module | - | Grouping Knowledge Base objects and encapsulating functionality behind a controlled interface | [object-module](references/object-module.md) | - |
+| Panel | SDP | Define an interactive screen for Android, Apple, Angular, or Web environments | [object-panel](references/object-panel.md) | - |
 | Procedure | PRC | Implement server-side business logic or batch data manipulation (CRUD over Transaction tables) | [object-procedure](references/object-procedure.md) | - |
+| Query | - | Retrieving data from multiple sources with joins, filters, and aggregations | [object-query](references/object-query.md) | - |
 | StructuredDataType | SDT | Grouping related fields into a single reusable compound structure | [object-structured-data-type](references/object-structured-data-type.md) | - |
+| SubTypeGroup | - | Model the same entity in different roles (e.g. Sender/Receiver, Departure/Arrival) | [object-sub-type-group](references/object-sub-type-group.md) | - |
+| Table | TBL | Inspect derived physical tables (src/#tables/*.gx) after exporting a Transaction | [object-table](references/object-table.md) | - |
+| Theme | - | - | legacy — Use DesignSystem style classes instead | ProductVersion `<17.6` |
 | Transaction | TRN | Model a real-world entity that must persist as one or more database tables | [object-transaction](references/object-transaction.md) | - |
+| URLRewrite | URW | Expose user-friendly URLs for web objects instead of default object URLs | [object-urlrewrite](references/object-urlrewrite.md) | - |
+| WorkPanel | - | - | legacy — Use Panel or WebPanel instead | ProductVersion `<15` |
 <!-- END GENERATED: object-index -->
 
 Object types not listed here are not yet supported by this skill (Phase A pilot covers 3 of 24 planned types).

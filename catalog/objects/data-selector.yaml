@@ -1,0 +1,140 @@
+id: OBJ-DSL
+name: DataSelector
+abbreviations: [DS]
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Reusable filter definition applied to data queries
+useWhen:
+  - The same filtering conditions must be reused across multiple For Each commands, DataProviders, or aggregate formulas
+  - A query filter needs input parameters for dynamic filtering
+  - Common ordering criteria should be centralized alongside the filter
+definition: |
+  A `DataSelector` object (or `DS`) defines a reusable filter applied to data queries.
+
+  Rules:
+  - Attributes in `<conditions>`, `<orders>`, and `<attributes>` must exist in Transactions
+  - `<conditions>`, `<orders>`, `<attributes>` section lines must end with `;` + line break
+  - In `#Orders`, attributes in `( )` indicate descending order (e.g. `(CustomerName)` = Z to A)
+  - `#DefinedBy` must be empty if the base table is unambiguous; it lists attributes defining
+    the base table when not inferred
+  - Multiple `#Conditions` lines imply `AND`
+
+  DataSelector objects can be invoked with `USING` in:
+  - `For Each` commands; e.g. `For Each Customer Using SelectPremiumCustomers() ... EndFor`
+  - `DataProvider` objects; e.g. `Customer Using SelectPremiumCustomers() { ... }`
+  - Aggregates; e.g. `Average(CustomerAge, SelectPremiumCustomers(), 0)`
+syntax:
+  grammar: |
+    DataSelector <name>
+    {
+    	#Parameters
+    		<parameters>
+    	#End
+
+    	#Conditions
+    		<conditions>
+    	#End
+
+    	#Orders
+    		<orders>
+    	#End
+
+    	#DefinedBy
+    		<attributes>
+    	#End
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter
+    - `<parameters>`: Input parameters (name starts with `&`, mandatory `DataType`); omit if none
+    - `<conditions>`: Boolean filters (comparisons, operators, functions, formulas); multiple lines imply `AND`
+    - `<orders>`: Sorting attributes (comma-separated; compound allowed; parentheses indicate descending)
+    - `<attributes>`: Attributes defining the base table when not inferred
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation (external `.doc.md` artifact)
+  sections:
+    - {name: "#Parameters", required: true}
+    - {name: "#Conditions", required: true}
+    - {name: "#Orders", required: true}
+    - {name: "#DefinedBy", required: true}
+    - {name: "#Properties", required: false}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-DSL-001, rule: "Attributes in `#Conditions`, `#Orders`, and `#DefinedBy` must exist in Transactions"}
+  - {id: CON-DSL-002, rule: "`#Conditions`, `#Orders`, and `#DefinedBy` section lines must end with `;` followed by a line break"}
+  - {id: CON-DSL-003, rule: "Parameter names start with `&` and each parameter must define the mandatory `DataType` property"}
+  - {id: CON-DSL-004, rule: "Define the `#Parameters` section content only for dynamic filters; leave it empty otherwise"}
+  - {id: CON-DSL-005, rule: "Define one condition per `#Conditions` line; all lines combine with implicit `AND`"}
+  - {id: CON-DSL-006, rule: "`#DefinedBy` must be empty if the base table is unambiguous"}
+  - {id: CON-DSL-007, rule: "In `#Orders`, wrap an attribute in parentheses to indicate descending order"}
+bestPractices:
+  - "Reuse a DataSelector across caller objects (For Each, DataProvider, aggregates) instead of duplicating conditions"
+requires: [lang-markdown]
+artifacts:
+  category: null
+  files: ["<name>.gx", "<name>.doc.md"]
+examples:
+  - id: EX-DSL-001
+    title: Simple DataSelector
+    description: Filters active customers and orders them by name; no parameters needed
+    files:
+      - path: "src/SelectActiveCustomers.gx"
+        content: |
+          DataSelector SelectActiveCustomers
+          {
+          	#Parameters
+          	#End
+
+          	#Conditions
+          		CustomerActive = true;
+          	#End
+
+          	#Orders
+          		CustomerName;
+          	#End
+
+          	#DefinedBy
+          	#End
+
+          	#Properties
+          	#End
+          }
+  - id: EX-DSL-002
+    title: Parameterized DataSelector
+    description: Filters orders within a date range, newest first, using two input parameters
+    files:
+      - path: "src/SelectOrdersInRange.gx"
+        content: |
+          DataSelector SelectOrdersInRange
+          {
+          	#Parameters
+          		&StartDate [ DataType = 'Date' ]
+          		&EndDate [ DataType = 'Date' ]
+          	#End
+
+          	#Conditions
+          		OrderDate >= &StartDate;
+          		OrderDate <= &EndDate;
+          	#End
+
+          	#Orders
+          		(OrderDate);
+          	#End
+
+          	#DefinedBy
+          	#End
+
+          	#Properties
+          	#End
+          }
+relatedObjects: [OBJ-DPR, OBJ-QRY, OBJ-PRC, OBJ-TRN]
+openQuestions:
+  - "DataSelector parameter names start with `&` while Query (OBJ-QRY) parameters are prefix-less; this is an explicit cross-object exception, kept as the source rule states"

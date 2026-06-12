@@ -1,0 +1,22 @@
+Procedure DeleteCustomer
+{
+	For each Customer
+		Where CustomerId = &CustomerId
+		Delete
+	EndFor
+	Commit
+
+	#Rules
+		parm(in: &CustomerId);
+	#End
+
+	#Conditions
+	#End
+
+	#Variables
+		CustomerId [ DataType = 'Attribute:CustomerId' ]
+	#End
+
+	#Properties
+	#End
+}

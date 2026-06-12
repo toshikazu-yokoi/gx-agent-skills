@@ -1,0 +1,19 @@
+Image NextArrow
+{
+	"NextArrow.svg"
+	[
+		Description = 'Next arrow icon'
+		RenderingMode = 'Template'
+	]
+
+	"NextArrow_RTL.svg"
+	[
+		Description = 'Next arrow icon (for RTL)'
+		RenderingMode = 'Template'
+		FlipsForRightToLeft = 'True'
+	]
+
+	#Properties
+		Description = "Next arrow icon"
+	#End
+}

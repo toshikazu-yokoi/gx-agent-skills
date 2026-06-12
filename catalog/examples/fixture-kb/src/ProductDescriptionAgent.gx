@@ -1,0 +1,19 @@
+Agent ProductDescriptionAgent
+{
+	Create an attractive and persuasive product description for online shoppers based on the product name {{&ProductName}} and its price {{&ProductPrice}}
+
+	#Rules
+		parm(in: &ProductName, in: &ProductPrice, out: &ProductDescription);
+	#End
+
+	#Variables
+		ProductName [ DataType = 'Attribute:ProductName' ]
+		ProductPrice [ DataType = 'Attribute:ProductPrice' ]
+		ProductDescription [ DataType = 'LongVarChar(1K)' ]
+		Pgmname [ DataType = 'Character(128)' ]
+		Pgmdesc [ DataType = 'Character(256)' ]
+	#End
+
+	#Properties
+	#End
+}

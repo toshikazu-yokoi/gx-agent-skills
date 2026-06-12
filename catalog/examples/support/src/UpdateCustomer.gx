@@ -1,0 +1,24 @@
+Procedure UpdateCustomer
+{
+	For each Customer
+		Where CustomerId = &CustomerId
+		CustomerName = &CustomerData.CustomerName
+		CustomerEmail = &CustomerData.CustomerEmail
+	EndFor
+	Commit
+
+	#Rules
+		parm(in: &CustomerId, in: &CustomerData);
+	#End
+
+	#Conditions
+	#End
+
+	#Variables
+		CustomerId [ DataType = 'Attribute:CustomerId' ]
+		CustomerData [ DataType = 'CustomerData' ]
+	#End
+
+	#Properties
+	#End
+}

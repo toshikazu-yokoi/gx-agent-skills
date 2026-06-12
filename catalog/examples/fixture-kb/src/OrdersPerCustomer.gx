@@ -1,0 +1,20 @@
+Query OrdersPerCustomer
+{
+	Element1 = CustomerName [ Description = 'Customer' ]
+	Element2 = Count(OrderId) BY CustomerName [ Description = 'Orders' ]
+
+	#Parameters
+	#End
+
+	#Filters
+	#End
+
+	#Orders
+		CustomerName
+	#End
+
+	#Properties
+		Title = "Orders per customer"
+		OutputType = "Pivot Table"
+	#End
+}

@@ -1,0 +1,116 @@
+id: OBJ-IMG
+name: Image
+abbreviations: [IMG]
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Represents one logical image with interchangeable variants automatically applied by the given context
+useWhen:
+  - Group physical bitmap variants (density, language, style, RTL direction) under one logical image asset
+  - Provide static imagery referenced from Panel layouts (image source) or DesignSystem styles (gx-image)
+definition: |
+  An `Image` object (or `IMG`) defines a container for several bitmaps. Each entry is one physical
+  image variant inside the logical image container; the runtime automatically applies the variant
+  matching the given context (density, language, style, direction).
+
+  ## Entry
+  Syntax:
+  ~~~
+  "<entry-name>"
+  [
+  	<properties>
+  ]
+  ~~~
+  - `<entry-name>`: Image entry name matching the physical file name
+  - `<properties>`: Image entry properties block; one `<prop-name> = '<prop-value>'` per property
+
+  ## Output
+  Place physical image files under a `/<name>` folder next to the main artifact:
+  ~~~
+  <name>.gx
+  <name>/
+  	<name>@1x.png
+  	<name>@2x.png
+  	<name>.svg
+  ~~~
+
+  Variant resolution:
+  - By density; otherwise the closest is scaled
+  - By language; otherwise the base language is used
+  - By style; otherwise the base style is used
+
+  SVG entries are resolution-independent (no density variants) and styled at render time.
+syntax:
+  grammar: |
+    Image <name>
+    {
+    	<entries>
+
+    	#Properties
+    		<properties>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter
+    - `<entries>`: Image entry definition list (see Entry in definition)
+    - `<properties>`: Optional object properties in TOML syntax
+  sections:
+    - {name: "#Properties", required: false}
+constraints:
+  - {id: CON-IMG-001, rule: "Each image entry must have a unique property combination"}
+  - {id: CON-IMG-002, rule: "Each image entry name must be filename only; no path"}
+  - {id: CON-IMG-003, rule: "Only use supported formats per platform: .png, .jpeg, .bmp, .gif on all platforms; .svg on Web only"}
+  - {id: CON-IMG-004, rule: "Always define the variants required by context: by density (otherwise closest is scaled), by language (otherwise base language), by style (otherwise base style)"}
+  - {id: CON-IMG-005, rule: "Never define density or style variants for .svg format (resolution-independent)"}
+requires:
+  - lang-markdown
+artifacts:
+  category: "#images"
+  files: ["<name>.gx", "<name>/<entry-file> (one physical image file per entry, under the /<name> folder)"]
+examples:
+  - id: EX-IMG-001
+    title: Single bitmap with metadata
+    description: One logo entry with description, density, and rendering mode; requires the LogoApp/LogoApp.png physical file
+    files:
+      - path: "src/#images/LogoApp.gx"
+        content: |
+          Image LogoApp
+          {
+          	"LogoApp.png"
+          	[
+          		Description = 'Primary application logo (1x)'
+          		Density = '100% (mdpi Android, 1x iOS, 1x Web)'
+          		RenderingMode = 'Original'
+          	]
+          }
+  - id: EX-IMG-002
+    title: Directional icon with RTL variant
+    description: SVG arrow icon with an RTL-flipped variant; entry names match the physical files NextArrow/NextArrow.svg and NextArrow/NextArrow_RTL.svg
+    files:
+      - path: "src/#images/NextArrow.gx"
+        content: |
+          Image NextArrow
+          {
+          	"NextArrow.svg"
+          	[
+          		Description = 'Next arrow icon'
+          		RenderingMode = 'Template'
+          	]
+
+          	"NextArrow_RTL.svg"
+          	[
+          		Description = 'Next arrow icon (for RTL)'
+          		RenderingMode = 'Template'
+          		FlipsForRightToLeft = 'True'
+          	]
+
+          	#Properties
+          		Description = "Next arrow icon"
+          	#End
+          }
+relatedObjects: [OBJ-PNL, OBJ-DSO, OBJ-LNG]
+openQuestions:
+  - "The source OUTPUT section mentions a <name>.properties.toml artifact that is not part of the output contract; dropped — the source should remove it"
+  - "Entry property blocks in the source separate properties by line breaks without commas (unlike attribute [...] blocks); kept as-is — confirm against the engine"
+  - "A language-variant example (localized banner with Language = 'English'/'Spanish' entries) was deferred until physical fixture files exist; variant resolution rules remain in the definition"
+  - "Whether validation requires the physical image files to exist next to the .gx artifact is unconfirmed"

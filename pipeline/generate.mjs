@@ -103,8 +103,13 @@ for (const o of objects) {
     }
   }
   const manifest = [];
+  let skipped = 0;
   for (const o of objects) {
     for (const ex of o.data.examples ?? []) {
+      if (ex.validate === false) {
+        skipped++;
+        continue; // engine verification pending — documented in the object's openQuestions
+      }
       for (const f of ex.files) {
         const target = path.join(fixtureRoot, f.path);
         write(target, f.content);
@@ -112,6 +117,7 @@ for (const o of objects) {
       }
     }
   }
+  if (skipped) console.log(`  (${skipped} example(s) excluded from fixture: validate: false)`);
   write(path.join(ROOT, "catalog", "examples", "manifest.json"), JSON.stringify(manifest, null, 2));
 }
 
@@ -127,9 +133,11 @@ for (const o of objects) {
   const index = ["| Object | Abbr | Use when | Reference | Availability |", "|---|---|---|---|---|"];
   for (const o of objects) {
     const d = o.data;
-    const ref = d.generateReference === false ? "(legacy — not authored)" : `[object-${kebab(d.name)}](references/object-${kebab(d.name)}.md)`;
+    const ref = d.generateReference === false
+      ? (d.legacyReplacement ? `legacy — ${d.legacyReplacement.note}` : "(not authored)")
+      : `[object-${kebab(d.name)}](references/object-${kebab(d.name)}.md)`;
     const avail = d.availability ? `ProductVersion \`${d.availability.productVersion}\`` : "-";
-    index.push(`| ${d.name} | ${(d.abbreviations ?? []).join(", ") || "-"} | ${d.useWhen[0]} | ${ref} | ${avail} |`);
+    index.push(`| ${d.name} | ${(d.abbreviations ?? []).join(", ") || "-"} | ${d.useWhen?.[0] ?? "-"} | ${ref} | ${avail} |`);
   }
   replaceBlock("object-index", index.join("\n"));
   const principles = modelingConstraints.map((c) => `- \`${c.id}\` ${c.rule}`);

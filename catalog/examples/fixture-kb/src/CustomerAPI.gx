@@ -1,0 +1,28 @@
+API CustomerAPI
+{
+	CustomerAPI
+	{
+		[Description("List all customers")]
+		ListCustomers(out: &Customers)
+			=> ListCustomers(&Customers);
+	}
+
+	#Events
+	#End
+
+	#Variables
+		Pgmname [ DataType = 'Character(128)' ]
+		Pgmdesc [ DataType = 'Character(256)' ]
+		RestMethod [ DataType = 'HttpMethod, GeneXus' ]
+		RestCode [ DataType = 'Numeric(3.0)' ]
+		Customers
+		[
+			DataType = 'CustomerData',
+			Collection = 'True'
+		]
+	#End
+
+	#Properties
+		MainProgram = true
+	#End
+}

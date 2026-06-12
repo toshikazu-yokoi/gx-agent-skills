@@ -1,5 +1,161 @@
 [
   {
+    "id": "EX-AGT-001",
+    "object": "OBJ-AGT",
+    "title": "Simple Agent",
+    "file": "catalog/examples/fixture-kb/src/ProductDescriptionAgent.gx"
+  },
+  {
+    "id": "EX-AGT-002",
+    "object": "OBJ-AGT",
+    "title": "Agent with Context",
+    "file": "catalog/examples/fixture-kb/src/CustomerSupportAgent.gx"
+  },
+  {
+    "id": "EX-API-001",
+    "object": "OBJ-API",
+    "title": "Simple API",
+    "file": "catalog/examples/fixture-kb/src/CustomerAPI.gx"
+  },
+  {
+    "id": "EX-API-002",
+    "object": "OBJ-API",
+    "title": "CRUD API with custom paths",
+    "file": "catalog/examples/fixture-kb/src/CustomerCrudAPI.gx"
+  },
+  {
+    "id": "EX-DPR-001",
+    "object": "OBJ-DPR",
+    "title": "Database-backed collection",
+    "file": "catalog/examples/fixture-kb/src/ActiveCustomers.gx"
+  },
+  {
+    "id": "EX-DPR-002",
+    "object": "OBJ-DPR",
+    "title": "Collection populated from a procedure with Input iteration",
+    "file": "catalog/examples/fixture-kb/src/CustomerDirectory.gx"
+  },
+  {
+    "id": "EX-DSL-001",
+    "object": "OBJ-DSL",
+    "title": "Simple DataSelector",
+    "file": "catalog/examples/fixture-kb/src/SelectActiveCustomers.gx"
+  },
+  {
+    "id": "EX-DSL-002",
+    "object": "OBJ-DSL",
+    "title": "Parameterized DataSelector",
+    "file": "catalog/examples/fixture-kb/src/SelectOrdersInRange.gx"
+  },
+  {
+    "id": "EX-DVW-001",
+    "object": "OBJ-DVW",
+    "title": "External customer table with explicit composition",
+    "file": "catalog/examples/fixture-kb/src/#dataviews/CustomerExternal.gx"
+  },
+  {
+    "id": "EX-DVW-002",
+    "object": "OBJ-DVW",
+    "title": "Dynamic association with empty composition",
+    "file": "catalog/examples/fixture-kb/src/#dataviews/ProductExternal.gx"
+  },
+  {
+    "id": "EX-DPU-001",
+    "object": "OBJ-DPU",
+    "title": "Backend services unit",
+    "file": "catalog/examples/fixture-kb/src/BackendServices.gx"
+  },
+  {
+    "id": "EX-DSO-001",
+    "object": "OBJ-DSO",
+    "title": "Design system with theme variants",
+    "file": "catalog/examples/fixture-kb/src/#designsystems/MyDesignSystem.gx"
+  },
+  {
+    "id": "EX-DOC-001",
+    "object": "OBJ-DOC",
+    "title": "Knowledge Base object inventory",
+    "file": "catalog/examples/fixture-kb/src/#documentation/Structure_Objects.gx"
+  },
+  {
+    "id": "EX-DOM-001",
+    "object": "OBJ-DOM",
+    "title": "Simple numeric domain",
+    "file": "catalog/examples/fixture-kb/src/#domains/Price.gx"
+  },
+  {
+    "id": "EX-DOM-002",
+    "object": "OBJ-DOM",
+    "title": "Enumerated domain",
+    "file": "catalog/examples/fixture-kb/src/#domains/OrderStatus.gx"
+  },
+  {
+    "id": "EX-EXO-001",
+    "object": "OBJ-EXO",
+    "title": "Telemetry external object",
+    "file": "catalog/examples/fixture-kb/src/DeviceTelemetryEO.gx"
+  },
+  {
+    "id": "EX-FLD-001",
+    "object": "OBJ-FLD",
+    "title": "Procedure inside a folder",
+    "file": "catalog/examples/fixture-kb/src/@Sales/SalesListCustomers.gx"
+  },
+  {
+    "id": "EX-IMG-001",
+    "object": "OBJ-IMG",
+    "title": "Single bitmap with metadata",
+    "file": "catalog/examples/fixture-kb/src/#images/LogoApp.gx"
+  },
+  {
+    "id": "EX-IMG-002",
+    "object": "OBJ-IMG",
+    "title": "Directional icon with RTL variant",
+    "file": "catalog/examples/fixture-kb/src/#images/NextArrow.gx"
+  },
+  {
+    "id": "EX-LNG-001",
+    "object": "OBJ-LNG",
+    "title": "Languages with constant keys",
+    "file": "catalog/examples/fixture-kb/src/#localization/English.gx"
+  },
+  {
+    "id": "EX-LNG-001",
+    "object": "OBJ-LNG",
+    "title": "Languages with constant keys",
+    "file": "catalog/examples/fixture-kb/src/#localization/Spanish.gx"
+  },
+  {
+    "id": "EX-LNG-001",
+    "object": "OBJ-LNG",
+    "title": "Languages with constant keys",
+    "file": "catalog/examples/fixture-kb/src/#localization/Arabic.gx"
+  },
+  {
+    "id": "EX-MOD-001",
+    "object": "OBJ-MOD",
+    "title": "Module with properties and documentation",
+    "file": "catalog/examples/fixture-kb/src/Sales/module.toml"
+  },
+  {
+    "id": "EX-MOD-001",
+    "object": "OBJ-MOD",
+    "title": "Module with properties and documentation",
+    "file": "catalog/examples/fixture-kb/src/Sales/README.md"
+  },
+  {
+    "id": "EX-MOD-002",
+    "object": "OBJ-MOD",
+    "title": "Distributable module with Public interface",
+    "file": "catalog/examples/fixture-kb/src/Catalog/module.toml"
+  },
+  {
+    "id": "EX-MOD-002",
+    "object": "OBJ-MOD",
+    "title": "Distributable module with Public interface",
+    "file": "catalog/examples/fixture-kb/src/Catalog/README.md"
+  },
+  {
     "id": "EX-PRC-001",
     "object": "OBJ-PRC",
     "title": "Create with New command",
@@ -10,6 +166,18 @@
     "object": "OBJ-PRC",
     "title": "Query with parameters and For each",
     "file": "catalog/examples/fixture-kb/src/ListCustomers.gx"
+  },
+  {
+    "id": "EX-QRY-001",
+    "object": "OBJ-QRY",
+    "title": "Order count per customer",
+    "file": "catalog/examples/fixture-kb/src/OrdersPerCustomer.gx"
+  },
+  {
+    "id": "EX-QRY-002",
+    "object": "OBJ-QRY",
+    "title": "Order totals per year split by customer",
+    "file": "catalog/examples/fixture-kb/src/OrderTotalsPerYearAndCustomer.gx"
   },
   {
     "id": "EX-SDT-001",
@@ -24,6 +192,12 @@
     "file": "catalog/examples/fixture-kb/src/OrderInfo.gx"
   },
   {
+    "id": "EX-TBL-001",
+    "object": "OBJ-TBL",
+    "title": "Justified Unique user index",
+    "file": "catalog/examples/fixture-kb/src/#tables/Customer.gx"
+  },
+  {
     "id": "EX-TRN-001",
     "object": "OBJ-TRN",
     "title": "Simple Transaction",
@@ -34,5 +208,11 @@
     "object": "OBJ-TRN",
     "title": "Transaction with Sublevel",
     "file": "catalog/examples/fixture-kb/src/Order.gx"
+  },
+  {
+    "id": "EX-URW-001",
+    "object": "OBJ-URW",
+    "title": "Parameterized route",
+    "file": "catalog/examples/fixture-kb/src/CustomerRoutes.gx"
   }
 ]

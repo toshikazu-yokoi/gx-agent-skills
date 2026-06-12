@@ -1,0 +1,13 @@
+Language Arabic
+{
+	"APP_TITLE" = "ادارة العملاء"
+	"APP_WELCOME" = "مرحبا"
+	"APP_SAVE_OK" = "تم الحفظ بنجاح"
+
+	#Properties
+		Description = "Arabic localization"
+		IsoLanguageCode = "AR"
+		IsoCountryCode = "SA"
+		Codepage = 1256
+	#End
+}

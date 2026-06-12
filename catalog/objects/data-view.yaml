@@ -1,0 +1,185 @@
+id: OBJ-DVW
+name: DataView
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Maps an external table to internal Knowledge Base attribute names for GeneXus navigation
+useWhen:
+  - Access an external (non-GeneXus-managed) database table through GeneXus navigation
+  - Map external field, table, and index names to internal Knowledge Base names
+  - Define platform-specific metadata for an external table across supported DBMS targets
+definition: |
+  A `Data View` object maps an external table to internal attributes for GeneXus
+  navigation.
+
+  Source model:
+  - The physical source is an external table
+  - Internal association uses the `Associated table` property pointing to a
+    transaction-backed internal table
+
+  ATTRIBUTES — defines the external structure exposed with internal Knowledge Base
+  attribute names:
+
+  	<name> [ ExternalName = '<field>' ]
+
+  - `<name>`: attribute name used in the Knowledge Base
+  - `<field>`: physical field name in the external source; omit when it matches `<name>`
+  - The composition may be empty when `AssociatedTable` is defined; an empty composition
+    implies dynamic association with the associated table structure and indexes
+
+  INDEX — maps one internal index to one external index plus platform-specific metadata:
+
+  	<index>
+  	[
+  		Type = '<type>',
+  		ExternalName = '<external-index>',
+  		<properties>
+  	]
+  	{
+  		Composition
+  		{
+  			<attributes>
+  		}
+
+  		Platforms
+  		{
+  			<definition>
+  		}
+  	}
+
+  - `<type>`: `Duplicate` (default), `Primary Key`, or `Unique`
+  - Index creation and updates follow the user-index rules of the `Table` object
+    reference, with the composition restricted to attributes of the owner Data View
+
+  PLATFORM — defines one target platform entry for the external table:
+
+  	<platform>
+  	[
+  		<properties>
+  	]
+
+  Allowed `<platform>` values: `Access`, `AS400`, `DB2Common`, `DB2400`, `DBFCDX`,
+  `DBFIDX`, `Informix`, `Oracle`, `SQLServer`, `SQLCE`, `PostgreSQL`, `MySQL`, `SQLite`,
+  `Service`, `HANA`, `Dameng`. The platform name must be consistent between the
+  object-level `#Platforms` section and the index-level `Platforms { ... }` blocks.
+
+  Navigation:
+  - With an associated table, navigate with standard `For each` over the internal name
+  - Without an associated table, navigate with `XFor Each` / `XFor First` plus an
+    explicit `Index` clause, e.g. `XFor Each CustomerExternal Index ICustomer`;
+    `XFor First` supports a `When none` branch
+syntax:
+  grammar: |
+    DataView <name>
+    {
+    	<attributes>
+
+    	#Platforms
+    		<platforms>
+    	#End
+
+    	#Indexes
+    		<indexes>
+    	#End
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter
+    - `<attributes>`: Internal attribute mapping list (see ATTRIBUTES in definition)
+    - `<platforms>`: Platform-specific external table mapping list (see PLATFORM in definition)
+    - `<indexes>`: External index mapping list (see INDEX in definition)
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation (exported to external `.doc.md` file)
+  sections:
+    - {name: "#Platforms", required: true}
+    - {name: "#Indexes", required: true}
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-DVW-001, rule: "Apply the Table object as the Associated table concept"}
+  - {id: CON-DVW-002, rule: "Define one Data View per external table"}
+  - {id: CON-DVW-003, rule: "Keep one Data View per Associated table when required"}
+  - {id: CON-DVW-004, rule: "Keep the Composition aligned with the Associated table attributes when defined"}
+  - {id: CON-DVW-005, rule: "Only use attributes already defined in the Data View composition when defining an index composition"}
+  - {id: CON-DVW-006, rule: "Keep external names in metadata and internal names in source"}
+  - {id: CON-DVW-007, rule: "When defining or updating indexes, follow the user-index rules of the Table object reference"}
+  - {id: CON-DVW-008, rule: "Restrict #Platforms entries to the allowed platform keywords (Access, AS400, DB2Common, DB2400, DBFCDX, DBFIDX, Informix, Oracle, SQLServer, SQLCE, PostgreSQL, MySQL, SQLite, Service, HANA, Dameng)"}
+  - {id: CON-DVW-009, rule: "Keep the platform name consistent between the object-level #Platforms section and the index-level Platforms blocks"}
+requires:
+  - lang-markdown
+artifacts:
+  category: "#dataviews"
+  files: ["<name>.gx", "<name>.doc.md"]
+examples:
+  - id: EX-DVW-001
+    title: External customer table with explicit composition
+    description: Maps an external CUSTOMER table to the fixture Customer table, with the PK index mapped to its external name and SQL Server platform metadata
+    files:
+      - path: "src/#dataviews/CustomerExternal.gx"
+        content: |
+          DataView CustomerExternal
+          {
+          	CustomerId [ ExternalName = 'id' ]
+          	CustomerName [ ExternalName = 'name' ]
+          	CustomerEmail [ ExternalName = 'email' ]
+          	CustomerActive [ ExternalName = 'active' ]
+
+          	#Platforms
+          		SQLServer [ Name = 'CUSTOMER', SchemaName = 'dbo' ]
+          	#End
+
+          	#Indexes
+          		ICustomerExternal
+          		[
+          			Type = 'Primary Key',
+          			ExternalName = 'PK_CUSTOMER'
+          		]
+          		{
+          			Composition
+          			{
+          				CustomerId
+          			}
+
+          			Platforms
+          			{
+          				SQLServer [ SchemaName = 'dbo' ]
+          			}
+          		}
+          	#End
+
+          	#Properties
+          		AssociatedTable = "Customer"
+          	#End
+          }
+  - id: EX-DVW-002
+    title: Dynamic association with empty composition
+    description: Empty attribute composition with AssociatedTable defined, implying dynamic association with the fixture Product table structure and indexes
+    files:
+      - path: "src/#dataviews/ProductExternal.gx"
+        content: |
+          DataView ProductExternal
+          {
+          	#Platforms
+          		SQLServer [ Name = 'PRODUCT', SchemaName = 'dbo' ]
+          	#End
+
+          	#Indexes
+          	#End
+
+          	#Properties
+          		AssociatedTable = "Product"
+          	#End
+          }
+relatedObjects: [OBJ-TBL, OBJ-TRN]
+openQuestions:
+  - "The source index grammar uses the same placeholder for the internal index name and the external physical name; interpreted as two distinct names"
+  - "Source ordered #Indexes before #Platforms in Example 1, contradicting its own grammar; catalog examples follow the grammar order"
+  - "DataStore property dropped from examples (source value unverified against the fixture environment); confirm the canonical DataStore reference form"
+  - "XFor Each / XFor First navigation commands are defined in the data language reference, not in this object source"

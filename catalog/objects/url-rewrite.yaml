@@ -1,0 +1,88 @@
+id: OBJ-URW
+name: URLRewrite
+abbreviations: [URW]
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Maps user-friendly URL patterns to target web object invocations
+useWhen:
+  - Expose user-friendly URLs for web objects instead of default object URLs
+  - Centralize route definitions and URL parameter extraction for web navigation
+definition: |
+  A `URLRewrite` object maps user-friendly URL patterns to target web object
+  calls. It centralizes route definitions and parameter extraction for web
+  navigation.
+
+  Each rewrite rule maps a source URL path to a GeneXus object or invocation:
+
+  	<source> => <target>;
+
+  Route placeholders (e.g. `{&CustomerId}`) bind to variables declared in the
+  `#Variables` section.
+syntax:
+  grammar: |
+    URLRewrite <name>
+    {
+    	<rewrites>
+
+    	#Variables
+    		<variables>
+    	#End
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with a letter
+    - `<rewrites>`: Rewrite rules `<source> => <target>;` mapping URL paths to GeneXus objects or invocations
+    - `<variables>`: Variable definitions used by route placeholders, with mandatory `DataType`
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation (exported to external `.doc.md` file)
+  sections:
+    - {name: "#Variables", required: true}
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-URW-001, rule: "Define each rewrite rule with arrow (=>) and terminal semicolon (;)"}
+  - {id: CON-URW-002, rule: "Keep route placeholders aligned with #Variables section declarations; e.g. Id -> {&Id}"}
+  - {id: CON-URW-003, rule: "Ensure each target object is web-callable and exists"}
+  - {id: CON-URW-004, rule: "Never duplicate source patterns in the same URLRewrite object"}
+  - {id: CON-URW-005, rule: "Never use an API object as the target of a URLRewrite object"}
+  - {id: CON-URW-006, rule: "Target objects must set Encrypt URL Parameters = No"}
+  - {id: CON-URW-007, rule: "The Environment must use Parameters Style = Named"}
+  - {id: CON-URW-008, rule: "Affected web objects should use Web User Experience = Smooth"}
+  - {id: CON-URW-009, rule: "Treat Link() output as server-relative (/path) when any URLRewrite object exists"}
+  - {id: CON-URW-010, rule: "Never overlap source patterns across URLRewrite objects"}
+  - {id: CON-URW-011, rule: "Preserve unchanged rules and variables on updates"}
+requires:
+  - lang-markdown
+artifacts:
+  category: null
+  files: ["<name>.gx", "<name>.doc.md"]
+examples:
+  - id: EX-URW-001
+    title: Parameterized route
+    description: Route with a placeholder bound to a typed variable extracted from the URL path
+    files:
+      - path: "src/CustomerRoutes.gx"
+        content: |
+          URLRewrite CustomerRoutes
+          {
+          	customers/{&CustomerId} => ViewCustomer(&CustomerId);
+
+          	#Variables
+          		CustomerId [ DataType = 'Attribute:CustomerId' ]
+          	#End
+
+          	#Properties
+          	#End
+          }
+relatedObjects: [OBJ-PNL, OBJ-API]
+openQuestions:
+  - "supportNeeded: web-callable object ViewCustomer(in:&CustomerId) used as route target; sketch: WebPanel ViewCustomer with parm(in:&CustomerId) and Encrypt URL Parameters = No"
+  - "Mapping restrictions CON-URW-006..008 are enforced on target objects and the Environment, not inside the URLRewrite object itself"

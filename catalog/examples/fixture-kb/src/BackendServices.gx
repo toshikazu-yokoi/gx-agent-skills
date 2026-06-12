@@ -1,0 +1,8 @@
+DeploymentUnitCategory BackendServices
+{
+	AddProduct
+	ListCustomers
+
+	#Properties
+	#End
+}

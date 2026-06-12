@@ -1,0 +1,22 @@
+DataSelector SelectOrdersInRange
+{
+	#Parameters
+		&StartDate [ DataType = 'Date' ]
+		&EndDate [ DataType = 'Date' ]
+	#End
+
+	#Conditions
+		OrderDate >= &StartDate;
+		OrderDate <= &EndDate;
+	#End
+
+	#Orders
+		(OrderDate);
+	#End
+
+	#DefinedBy
+	#End
+
+	#Properties
+	#End
+}

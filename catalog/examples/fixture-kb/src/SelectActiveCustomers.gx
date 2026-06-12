@@ -1,0 +1,19 @@
+DataSelector SelectActiveCustomers
+{
+	#Parameters
+	#End
+
+	#Conditions
+		CustomerActive = true;
+	#End
+
+	#Orders
+		CustomerName;
+	#End
+
+	#DefinedBy
+	#End
+
+	#Properties
+	#End
+}

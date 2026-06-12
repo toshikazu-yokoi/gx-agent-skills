@@ -226,4 +226,4 @@ Procedure ListCustomers
 # RELATED OBJECTS
 - [Transaction](./object-transaction.md)
 - [StructuredDataType](./object-structured-data-type.md)
-- `OBJ-DPR` — reference not yet cataloged
+- [DataProvider](./object-data-provider.md)

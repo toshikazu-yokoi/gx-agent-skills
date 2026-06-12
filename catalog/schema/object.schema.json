@@ -4,7 +4,9 @@
   "title": "GeneXus object catalog entry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "generateReference", "purpose", "useWhen", "definition", "syntax", "constraints", "artifacts", "examples"],
+  "required": ["id", "name", "generateReference", "purpose"],
+  "if": {"properties": {"generateReference": {"const": true}}},
+  "then": {"required": ["useWhen", "definition", "syntax", "constraints", "artifacts", "examples"]},
   "properties": {
     "id": {"type": "string", "pattern": "^OBJ-[A-Z]{2,5}$"},
     "name": {"type": "string", "pattern": "^[A-Z][A-Za-z]+$"},
@@ -98,6 +100,7 @@
           "id": {"type": "string", "pattern": "^EX-[A-Z]{2,5}-\\d{3}$"},
           "title": {"type": "string"},
           "description": {"type": "string"},
+          "validate": {"type": "boolean", "description": "false = exclude from fixture materialization (engine verification pending); document the reason in openQuestions"},
           "files": {
             "type": "array",
             "minItems": 1,

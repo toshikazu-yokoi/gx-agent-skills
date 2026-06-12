@@ -1,0 +1,133 @@
+id: OBJ-TBL
+name: Table
+abbreviations: [TBL]
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Defines the physical persistence structure derived from an owner Transaction, with explicit index definitions
+useWhen:
+  - Inspect derived physical tables (src/#tables/*.gx) after exporting a Transaction
+  - Add a justified user index (U-prefixed) for efficient data access or uniqueness
+  - Enforce a 1:1 relationship with a Unique user index over the FK attributes
+definition: |
+  A `Table` object (or `TBL`) defines the physical persistence structure. Each `Table`
+  depends on an owner `Transaction` defining each attribute, plus index definitions.
+  The attribute list is automatically derived from the owner `Transaction` (do not edit).
+  Attribute markers: `*` primary key, `!` description, `?` nullable.
+
+  The `#Indexes` section enables efficient data access, uniqueness, and referential
+  integrity. Index syntax:
+
+  	<name>
+  	[
+  		Type = '<type>',
+  		Source = '<source>',
+  		<properties>
+  	]
+  	{
+  		<attributes>
+  	}
+
+  - `<name>`: index name using alphanumeric or underscore, starting with `I` for automatic
+    indexes (`Source = 'Automatic'`; forbid generating them) or `U` for user (custom)
+    indexes (`Source = 'User'`)
+  - `<type>`: `Duplicate` (default, can have duplicated values) or `Unique` (cannot have
+    duplicated values; represents a CK constraint)
+  - `<source>`: `Automatic` (default; automatically created, e.g. over PK attributes) or
+    `User` (user custom index)
+  - `<properties>`: optional index properties in TOML syntax
+  - `<attributes>`: ordered index attribute composition, one attribute per line; order
+    defines key precedence; attributes in `( )` indicate descending order
+
+  This object OWNS the user-index rules; every other object that defines or maps indexes
+  defers to them:
+  - Only create user indexes (`U`-prefixed) if justified
+  - Never create or update automatic indexes (`I`-prefixed)
+  - Never duplicate attributes in the same index
+  - Use only attributes from the owner table structure
+syntax:
+  grammar: |
+    Table <name>
+    {
+    	<attributes>
+
+    	#Indexes
+    		<indexes>
+    	#End
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter; matches the owner `Transaction` or `Transaction + Level` name
+    - `<attributes>`: Attribute name list, one per line; automatically derived (do not edit); markers: `*` primary key, `!` description, `?` nullable
+    - `<indexes>`: Index definition list (see index syntax in definition)
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation (exported to external `.doc.md` file)
+  sections:
+    - {name: "#Indexes", required: true}
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-TBL-001, rule: "Never create Table objects; they derive from their owner Transaction"}
+  - {id: CON-TBL-002, rule: "Never modify the <attributes> list; it is auto-derived from the owner Transaction object"}
+  - {id: CON-TBL-003, rule: "Only update the <indexes> list with user index definitions"}
+  - {id: CON-TBL-004, rule: "Never duplicate names in the <indexes> list"}
+  - {id: CON-TBL-005, rule: "Avoid redundant indexes; reduce maintenance cost"}
+  - {id: CON-TBL-006, rule: "Ensure a Unique user index for 1:1 relationships over FK attributes"}
+  - {id: CON-TBL-007, rule: "Only create user indexes (U-prefixed, Source = 'User') if justified"}
+  - {id: CON-TBL-008, rule: "Never create or update automatic indexes (I-prefixed, Source = 'Automatic')"}
+  - {id: CON-TBL-009, rule: "Never duplicate attributes in the same index"}
+  - {id: CON-TBL-010, rule: "Use only attributes from the owner table structure in index compositions"}
+requires:
+  - lang-markdown
+artifacts:
+  category: "#tables"
+  files: ["<name>.gx (where <name> matches the owner Transaction or Transaction + Level name)"]
+examples:
+  - id: EX-TBL-001
+    title: Justified Unique user index
+    description: Fixture Customer table extended with a U-prefixed Unique user index over CustomerEmail; the automatic ICustomer index is left untouched
+    files:
+      - path: "src/#tables/Customer.gx"
+        content: |
+          Table Customer
+          {
+          	CustomerId*
+          	CustomerName
+          	CustomerEmail
+          	CustomerActive
+
+          	#Indexes
+          		ICustomer
+          		[
+          			Type = 'Unique',
+          			Source = 'Automatic'
+          		]
+          		{
+          			CustomerId
+          		}
+          		UCustomerByEmail
+          		[
+          			Type = 'Unique',
+          			Source = 'User'
+          		]
+          		{
+          			CustomerEmail
+          		}
+          	#End
+
+          	#Properties
+          	#End
+          }
+relatedObjects: [OBJ-TRN, OBJ-DVW]
+openQuestions:
+  - "Source Example 2 declared an Automatic-source index over a lone non-key attribute, which the engine never generates; replaced by user-index guidance"
+  - "Source Example 3 declared FK/extended attributes with properties in the embedded Transaction; per Transaction rules they take empty brackets []"
+  - "Source index property values used double quotes; corrected to single quotes per the bracket-literal rules"
+  - "A two-level derived-tables example (Order/OrderOrderLine) was considered but dropped from fixtures to avoid asserting unverified auto-derivation details; verify the real export of the fixture Order Transaction in Phase B follow-up"

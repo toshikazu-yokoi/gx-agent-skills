@@ -1,0 +1,25 @@
+Document Structure_Objects
+{
+	# GeneXus Knowledge Base: Object Inventory
+
+	This document lists all **objects** defined in the Knowledge Base (KB), organized by type
+
+	## Transactions
+
+	| Name                     | Description                           |
+	|:-------------------------|:--------------------------------------|
+	| [[Transaction.Product]]  | Manages the product catalog.          |
+	| [[Transaction.Customer]] | Manages customer information.         |
+	| [[Transaction.Order]]    | Manages orders and their order lines. |
+
+	## Procedures
+
+	| Name                        | Description                        |
+	|:----------------------------|:-----------------------------------|
+	| [[Procedure.AddProduct]]    | Adds a new product to the catalog. |
+	| [[Procedure.ListCustomers]] | Lists registered customers.        |
+
+	#Properties
+		Description = "Object table of contents"
+	#End
+}

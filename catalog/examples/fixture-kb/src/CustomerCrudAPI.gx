@@ -1,0 +1,54 @@
+API CustomerCrudAPI
+{
+	CustomerCrudAPI
+	{
+		[Description("List all customers")]
+		[RestPath('/customers')]
+		ListCustomers(out: &Customers)
+			=> ListCustomers(&Customers);
+
+		[Description("Get information on a particular customer")]
+		[RestMethod(GET)]
+		[RestPath('/customers/{&CustomerId}')]
+		GetCustomer(in: &CustomerId, out: &CustomerData)
+			=> GetCustomer(&CustomerId, &CustomerData);
+
+		[Description("Add a new customer")]
+		[RestMethod(POST)]
+		[RestPath('/customers')]
+		AddCustomer(in: &CustomerData, out: &CustomerId)
+			=> CreateCustomer(&CustomerData, &CustomerId);
+
+		[Description("Update an existing customer")]
+		[RestMethod(PUT)]
+		[RestPath('/customers/{&CustomerId}')]
+		UpdateCustomer(in: &CustomerId, in: &CustomerData)
+			=> UpdateCustomer(&CustomerId, &CustomerData);
+
+		[Description("Delete a customer")]
+		[RestMethod(DELETE)]
+		[RestPath('/customers/{&CustomerId}')]
+		DeleteCustomer(in: &CustomerId)
+			=> DeleteCustomer(&CustomerId);
+	}
+
+	#Events
+	#End
+
+	#Variables
+		Pgmname [ DataType = 'Character(128)' ]
+		Pgmdesc [ DataType = 'Character(256)' ]
+		RestMethod [ DataType = 'HttpMethod, GeneXus' ]
+		RestCode [ DataType = 'Numeric(3.0)' ]
+		Customers
+		[
+			DataType = 'CustomerData',
+			Collection = 'True'
+		]
+		CustomerData [ DataType = 'CustomerData' ]
+		CustomerId [ DataType = 'Attribute:CustomerId' ]
+	#End
+
+	#Properties
+	#End
+}

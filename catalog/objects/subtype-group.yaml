@@ -1,0 +1,112 @@
+id: OBJ-STG
+name: SubTypeGroup
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Defines object specialization through subtype aliases, enabling type hierarchies and polymorphism without data duplication
+useWhen:
+  - Model the same entity in different roles (e.g. Sender/Receiver, Departure/Arrival)
+  - Model hierarchical self-relationships (e.g. a record referencing another record of the same entity)
+  - Model inheritance relationships (specialized entities sharing a supertype key)
+  - Preserve semantic clarity without data duplication
+definition: |
+  A `SubType Group` is a logical container of `SubType` items derived from the same or
+  related supertypes.
+
+  Purpose:
+  - Acts as a "virtual" transaction: defines structure and semantics but is not
+    physically stored
+  - Each SubType is an alias of an existing Attribute or SubType, enabling reuse with a
+    new name without duplicating data
+
+  SUBTYPE — defines one subtype alias entry:
+
+  	<name> : <base-type>
+  	[
+  		<properties>
+  	]
+
+  - `<name>`: subtype alias derived from `<base-type>` with a contextual/role prefix
+  - `<base-type>`: existing `Attribute` or `SubType` object name
+  - `<properties>`: overridden supertype properties; omit the block if none
+
+  Once a SubType Group is defined, any Transaction can reference its subtype attributes
+  without properties; the SubType Group defines them implicitly.
+syntax:
+  grammar: |
+    Group <name>
+    {
+    	<subtypes>
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter
+    - `<subtypes>`: Subtype definition list (see SUBTYPE in definition)
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation (exported to external `.doc.md` file)
+  sections:
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-STG-001, rule: "Each subtype name must be unique"}
+  - {id: CON-STG-002, rule: "Each subtype inherits from an existing attribute or other subtype"}
+  - {id: CON-STG-003, rule: "Define the subtype [ ... ] property block only to override supertype properties; omit it when none are overridden"}
+bestPractices:
+  - "Name each subtype alias as the base attribute name with a contextual/role prefix (e.g. ReferrerCustomerId from CustomerId)"
+requires:
+  - lang-markdown
+artifacts:
+  category: "#subtypes"
+  files: ["<name>.gx", "<name>.doc.md"]
+examples:
+  - id: EX-STG-001
+    validate: false
+    title: Self-relationship role aliases
+    description: Aliases the fixture Customer key and name so a customer can reference the customer who referred them, overriding the Description of each subtype
+    files:
+      - path: "src/#subtypes/ReferrerCustomer.gx"
+        content: |
+          Group ReferrerCustomer
+          {
+          	ReferrerCustomerId : CustomerId
+          	[
+          		Description = 'Identifier of the referring customer'
+          	]
+
+          	ReferrerCustomerName : CustomerName
+          	[
+          		Description = 'Name of the referring customer'
+          	]
+
+          	#Properties
+          		Description = "Represents the customer who referred another customer"
+          	#End
+          }
+  - id: EX-STG-002
+    validate: false
+    title: Role aliases without property overrides
+    description: Aliases the fixture Product key and name for a substitute-product role, omitting the per-subtype property blocks because no supertype properties are overridden
+    files:
+      - path: "src/#subtypes/SubstituteProduct.gx"
+        content: |
+          Group SubstituteProduct
+          {
+          	SubstituteProductId : ProductId
+          	SubstituteProductName : ProductName
+
+          	#Properties
+          		Description = "Represents the product offered as a substitute"
+          	#End
+          }
+relatedObjects: [OBJ-TRN]
+openQuestions:
+  - "Source Example 1 was missing a comma in a multi-line subtype property block and a blank line before #Properties; normalized"
+  - "Source Examples 3-4 used double quotes inside [...] and apostrophes in literals; rewritten per the literal rules"
+  - "Whether Group object names may collide with existing Transaction names is unspecified in the source"

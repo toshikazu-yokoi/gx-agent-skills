@@ -1,0 +1,24 @@
+Procedure GetCustomer
+{
+	For each Customer
+		Where CustomerId = &CustomerId
+		&CustomerData.CustomerId = CustomerId
+		&CustomerData.CustomerName = CustomerName
+		&CustomerData.CustomerEmail = CustomerEmail
+	EndFor
+
+	#Rules
+		parm(in: &CustomerId, out: &CustomerData);
+	#End
+
+	#Conditions
+	#End
+
+	#Variables
+		CustomerId [ DataType = 'Attribute:CustomerId' ]
+		CustomerData [ DataType = 'CustomerData' ]
+	#End
+
+	#Properties
+	#End
+}

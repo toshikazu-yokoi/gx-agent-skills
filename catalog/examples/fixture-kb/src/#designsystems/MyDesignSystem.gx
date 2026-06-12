@@ -1,0 +1,142 @@
+DesignSystem MyDesignSystem
+{
+	#DesignTokens
+		tokens MyDesignSystem(color-scheme:[light]|dark)
+		{
+			#colors // applies globally
+			{
+				brand-primary: #1c6ef2;
+				brand-primary-strong: #0d4fba;
+				state-success: #0f8a5f;
+				state-error: #c23030;
+			}
+
+			@color-scheme = light // applies only on light-mode
+			{
+				#colors
+				{
+					page-bg: #eef3f9;
+					surface-1: #ffffff;
+					surface-2: #f6f8fb;
+					text-primary: #1b2430;
+					text-secondary: #526173;
+					border-default: #d9e1ea;
+				}
+			}
+
+			@color-scheme = dark // applies only on dark-mode
+			{
+				#colors
+				{
+					page-bg: #10151d;
+					surface-1: #16202c;
+					surface-2: #1c2836;
+					text-primary: #f4f7fb;
+					text-secondary: #b8c3d3;
+					border-default: #2b3c50;
+				}
+			}
+
+			#spacing
+			{
+				xs: 8px;
+				sm: 12px;
+				md: 16px;
+				lg: 24px;
+			}
+
+			#fontSizes
+			{
+				title: 24px;
+				body: 14px;
+			}
+
+			#radius
+			{
+				md: 10px;
+				lg: 16px;
+			}
+
+			#times
+			{
+				fast: 120ms;
+			}
+		}
+	#End
+
+	#DesignStyles
+		styles MyDesignSystem
+		{
+			#region Buttons
+
+				.btn-primary
+				{
+					font-size: $fontSizes.body;
+					text-color: #ffffff;
+					background-color: $colors.brand-primary;
+					border-color: $colors.brand-primary;
+					border-width: 1px;
+					border-radius: $radius.md;
+					padding: $spacing.sm $spacing.lg;
+					transition: background-color $times.fast ease;
+				}
+
+				.btn-primary:hover
+				{
+					background-color: $colors.brand-primary-strong;
+				}
+
+				.btn-secondary
+				{
+					@include btn-primary;
+					text-color: $colors.brand-primary;
+					background-color: transparent;
+					border-color: $colors.border-default;
+				}
+
+			#endregion
+
+			#region LayoutAndTypography
+
+				.page
+				{
+					background-color: $colors.page-bg;
+					padding: $spacing.lg;
+				}
+
+				.surface
+				{
+					background-color: $colors.surface-1;
+					border-color: $colors.border-default;
+					border-width: 1px;
+					border-radius: $radius.lg;
+					padding: $spacing.md;
+				}
+
+				.surface-muted
+				{
+					background-color: $colors.surface-2;
+					border-radius: $radius.md;
+					padding: $spacing.md;
+				}
+
+				.text-title
+				{
+					font-size: $fontSizes.title;
+					text-color: $colors.text-primary;
+				}
+
+				.text-body
+				{
+					font-size: $fontSizes.body;
+					text-color: $colors.text-secondary;
+				}
+
+			#endregion
+		}
+	#End
+
+	#Properties
+		Description = "Design system defined for the fixture application"
+	#End
+}

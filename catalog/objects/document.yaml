@@ -1,0 +1,78 @@
+id: OBJ-DOC
+name: Document
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Stores Markdown documentation content within the Knowledge Base
+useWhen:
+  - Storing documentation content inside the Knowledge Base
+  - Maintaining KB object inventories or tables of contents
+  - Recording functional or technical specifications alongside KB objects
+definition: |
+  A `Document` object stores information within the Knowledge Base.
+
+  Its body is documentation content written in Markdown syntax; KB objects can be referenced
+  from the content using wiki-style links such as `[[Transaction.Customer]]` or
+  `[[Procedure.AddProduct]]`.
+syntax:
+  grammar: |
+    Document <name>
+    {
+    	<documentation>
+
+    	#Properties
+    		<properties>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter
+    - `<documentation>`: Documentation content with Markdown syntax (see lang-markdown)
+    - `<properties>`: Optional object properties in TOML syntax
+  sections:
+    - {name: "#Properties", required: false}
+constraints:
+  - {id: CON-DOC-001, rule: "Define Document objects only in Root Module; no folders or named modules"}
+bestPractices:
+  - "Use Markdown headings, lists, and tables to structure the content"
+  - "Reference KB objects from the content with wiki-style links such as [[Transaction.Customer]]"
+requires:
+  - lang-markdown
+artifacts:
+  category: "#documentation"
+  files: ["<name>.gx"]
+examples:
+  - id: EX-DOC-001
+    title: Knowledge Base object inventory
+    description: Document listing KB objects by type with wiki-style links and tables
+    files:
+      - path: "src/#documentation/Structure_Objects.gx"
+        content: |
+          Document Structure_Objects
+          {
+          	# GeneXus Knowledge Base: Object Inventory
+
+          	This document lists all **objects** defined in the Knowledge Base (KB), organized by type
+
+          	## Transactions
+
+          	| Name                     | Description                           |
+          	|:-------------------------|:--------------------------------------|
+          	| [[Transaction.Product]]  | Manages the product catalog.          |
+          	| [[Transaction.Customer]] | Manages customer information.         |
+          	| [[Transaction.Order]]    | Manages orders and their order lines. |
+
+          	## Procedures
+
+          	| Name                        | Description                        |
+          	|:----------------------------|:-----------------------------------|
+          	| [[Procedure.AddProduct]]    | Adds a new product to the catalog. |
+          	| [[Procedure.ListCustomers]] | Lists registered customers.        |
+
+          	#Properties
+          		Description = "Object table of contents"
+          	#End
+          }
+relatedObjects: [OBJ-MOD]
+openQuestions:
+  - "The source frontmatter and three CONSTRAINTS describe a template mechanism ('Template file must exist', data bindings) that the DEFINITION and SYNTAX do not support; suspected residue from another object type — extracted as what it is: a Markdown documentation object"
+  - "Unclear whether the Markdown body should remain inline in the .gx main artifact or be externalized per the documentation-artifact rules, since the body itself is the documentation content"

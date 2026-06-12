@@ -1,0 +1,7 @@
+id: OBJ-THM
+name: Theme
+generateReference: false
+availability: { productVersion: "<17.6" }
+legacyReplacement: { object: OBJ-DSO, note: "Use DesignSystem style classes instead" }
+docsUrl: https://docs.genexus.com/en/wiki?4375
+purpose: Legacy styles and appearance for application controls

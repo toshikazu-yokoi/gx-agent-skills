@@ -57,3 +57,29 @@ The KB export (`export_kb_to_text` / create-KB side effect) confirmed:
   matches the output contract in `catalog/artifacts/output-rules.yaml`.
 - Engine-validated syntax details: `&Mode = TrnMode.Insert` (single `=` comparison) is valid;
   SDT collection iteration via item instance + `.Add(&item)` is valid.
+
+## Phase B Wave 1 engine findings (2026-06-12, engine 19.2.0.265)
+
+- **Panel type keyword is `SDPanel`** in the text format — `Panel <name>` fails with
+  `TXP0006: Type Panel is invalid`. The nexa source's allowed-values list (which omitted
+  `Panel`) was correct; its definition/examples were wrong.
+- **The source layout schema does not match real GXML.** Actual layout exports use
+  `<Root Screenshot="..."><Controls><table tableType="Responsive" layoutType="SD|Web">
+  <row><cell><textblock controlName=... />...` — not the `<layout><view><smart>` schema
+  described in the nexa Panel reference (engine NPE when parsing it). Report layouts are
+  `<layout type="Report"><printBlock .../></layout>`. Stencil layouts export as
+  `<name>.stencillayout.xml`. The Panel layout knowledge must be rebuilt from real exports.
+- **File objects with extension-in-name fail**: `File AppSettingsFile.json` parses the dot as
+  a module qualifier (`Module AppSettingsFile not found`); quoting does not help. Canonical
+  File text serialization is unresolved.
+- **Query `#Parameters` syntax is unresolved**: declarations both with and without the `&`
+  prefix fail (parse error / type mismatch); parameterless queries with BY/FOR EACH clauses
+  validate fine.
+- **BPD text files need more than raw JSON**: a bare `{` first line is rejected
+  (`TXP1003: malformed first line without type`); the real BPD text header is unresolved.
+- **SubTypeGroup validation hits `Cannot save reference with Id = 0`** in scratch validation;
+  may require import-time context.
+- **EO member invocation** from a Procedure fails scratch validation until the EO itself is
+  imported into the KB (member resolution requires the model, not just the text batch).
+- Unresolved-syntax examples are flagged `validate: false` in the catalog (excluded from the
+  fixture; reasons in each object's `openQuestions`).

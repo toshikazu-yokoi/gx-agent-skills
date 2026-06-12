@@ -1,0 +1,37 @@
+DataProvider CustomerDirectory
+{
+	Customers
+	{
+		&Customers = ListCustomers()
+
+		CustomerData
+		Input &Customer in &Customers
+		{
+			CustomerId = &Customer.CustomerId
+			CustomerName = &Customer.CustomerName
+			CustomerEmail = &Customer.CustomerEmail
+		}
+	}
+
+	#Rules
+	#End
+
+	#Variables
+		Today [ DataType = 'Date' ]
+		Time [ DataType = 'Character(8)' ]
+		Pgmname [ DataType = 'Character(128)' ]
+		Pgmdesc [ DataType = 'Character(256)' ]
+		Customer [ DataType = 'CustomerData' ]
+		Customers
+		[
+			DataType = 'CustomerData',
+			Collection = 'True'
+		]
+	#End
+
+	#Properties
+		Output = "CustomerData"
+		Collection = true
+		CollectionName = "Customers"
+	#End
+}

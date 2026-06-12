@@ -1,0 +1,13 @@
+DataView ProductExternal
+{
+	#Platforms
+		SQLServer [ Name = 'PRODUCT', SchemaName = 'dbo' ]
+	#End
+
+	#Indexes
+	#End
+
+	#Properties
+		AssociatedTable = "Product"
+	#End
+}

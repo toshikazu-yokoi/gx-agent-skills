@@ -1,0 +1,29 @@
+Table Customer
+{
+	CustomerId*
+	CustomerName
+	CustomerEmail
+	CustomerActive
+
+	#Indexes
+		ICustomer
+		[
+			Type = 'Unique',
+			Source = 'Automatic'
+		]
+		{
+			CustomerId
+		}
+		UCustomerByEmail
+		[
+			Type = 'Unique',
+			Source = 'User'
+		]
+		{
+			CustomerEmail
+		}
+	#End
+
+	#Properties
+	#End
+}

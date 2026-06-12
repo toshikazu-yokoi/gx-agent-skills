@@ -1,0 +1,24 @@
+Procedure CreateCustomer
+{
+	New
+		CustomerName = &CustomerData.CustomerName
+		CustomerEmail = &CustomerData.CustomerEmail
+		CustomerActive = True
+		&CustomerId = CustomerId
+	EndNew
+
+	#Rules
+		parm(in: &CustomerData, out: &CustomerId);
+	#End
+
+	#Conditions
+	#End
+
+	#Variables
+		CustomerData [ DataType = 'CustomerData' ]
+		CustomerId [ DataType = 'Attribute:CustomerId' ]
+	#End
+
+	#Properties
+	#End
+}

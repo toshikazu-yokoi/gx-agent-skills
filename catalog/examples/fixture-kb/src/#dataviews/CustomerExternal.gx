@@ -1,0 +1,34 @@
+DataView CustomerExternal
+{
+	CustomerId [ ExternalName = 'id' ]
+	CustomerName [ ExternalName = 'name' ]
+	CustomerEmail [ ExternalName = 'email' ]
+	CustomerActive [ ExternalName = 'active' ]
+
+	#Platforms
+		SQLServer [ Name = 'CUSTOMER', SchemaName = 'dbo' ]
+	#End
+
+	#Indexes
+		ICustomerExternal
+		[
+			Type = 'Primary Key',
+			ExternalName = 'PK_CUSTOMER'
+		]
+		{
+			Composition
+			{
+				CustomerId
+			}
+
+			Platforms
+			{
+				SQLServer [ SchemaName = 'dbo' ]
+			}
+		}
+	#End
+
+	#Properties
+		AssociatedTable = "Customer"
+	#End
+}

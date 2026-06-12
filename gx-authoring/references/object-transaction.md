@@ -226,5 +226,5 @@ Transaction Order
 ~~~
 
 # RELATED OBJECTS
-- `OBJ-TBL` — reference not yet cataloged
-- `OBJ-DPR` — reference not yet cataloged
+- [Table](./object-table.md)
+- [DataProvider](./object-data-provider.md)

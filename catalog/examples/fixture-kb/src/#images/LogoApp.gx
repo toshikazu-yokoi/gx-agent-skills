@@ -1,0 +1,9 @@
+Image LogoApp
+{
+	"LogoApp.png"
+	[
+		Description = 'Primary application logo (1x)'
+		Density = '100% (mdpi Android, 1x iOS, 1x Web)'
+		RenderingMode = 'Original'
+	]
+}

@@ -1,0 +1,111 @@
+id: OBJ-FIL
+name: File
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Stores external resources (JSON, XML, TXT, etc.) within the Knowledge Base
+useWhen:
+  - Storing external text resources (JSON, XML, INI, TXT, scripts, source snippets) inside the Knowledge Base
+  - Exchanging information with external systems through packaged resource files
+  - Including resource files in deployment packaging
+definition: |
+  A `File` object stores external resources within the Knowledge Base for information exchange
+  or deployment packaging.
+
+  Content is UTF-8 encoded (plain, JSON, XML, INI, etc.) or Base64 encoded. Only text formats
+  may be authored; binary files are read-only and their content is never output. The object
+  name must include the file extension in lowercase.
+
+  File objects are stored only in module-level `#files/` category directories; they can never
+  be placed under folders. The `<content>` block may be omitted when a sibling file named
+  exactly `<name>` exists holding the raw content.
+syntax:
+  grammar: |
+    File <name>
+    {
+    	<content>
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter; must include the file extension in lowercase
+    - `<content>`: File object content in UTF-8 encoding (plain, JSON, XML, INI, etc) or Base64 encoded; omit when a sibling file with the `<name>` filename exists
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation; exported to the external `.doc.md` artifact, never inline in `.gx`
+  sections:
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-FIL-001, rule: "Name must include the file extension in lowercase"}
+  - {id: CON-FIL-002, rule: "Text files only (.txt, .json, .xml, .ini, .bat, .sh, .cs, .java, etc.)"}
+  - {id: CON-FIL-003, rule: "Binary files (.mp3, .wav, .ttf, .otf, .dll, .exe, etc.) are read-only; never output binary content"}
+  - {id: CON-FIL-004, rule: "Avoid leading or trailing tabs/whitespace unless required by the format"}
+  - {id: CON-FIL-005, rule: "Use UTF-8 encoding"}
+  - {id: CON-FIL-006, rule: "Store File objects only in module #files/ directories"}
+  - {id: CON-FIL-007, rule: "Files cannot be specified under folders, only modules"}
+  - {id: CON-FIL-008, rule: "Omit <content> when a sibling file with the <name> filename exists"}
+bestPractices:
+  - "Set the Description property to document the resource purpose"
+requires:
+  - lang-markdown
+artifacts:
+  category: "#files"
+  files: ["#files/<name>.gx", "#files/<name>.doc.md (only when documentation exists)"]
+examples:
+  - id: EX-FIL-001
+    validate: false
+    title: JSON configuration file
+    description: Application settings stored as a JSON File object in the Root Module #files directory
+    files:
+      - path: "src/#files/AppSettingsFile.json.gx"
+        content: |
+          File AppSettingsFile.json
+          {
+          	{
+          		"baseUrl": "https://api.example.com/v1/",
+          		"timeout": 30,
+          		"retries": 3,
+          		"logging": {
+          			"enabled": true,
+          			"level": "info"
+          		}
+          	}
+
+          	#Properties
+          		Description = "Application settings file"
+          	#End
+          }
+  - id: EX-FIL-002
+    validate: false
+    title: INI configuration file
+    description: Application configuration stored as an INI File object
+    files:
+      - path: "src/#files/AppConfig.ini.gx"
+        content: |
+          File AppConfig.ini
+          {
+          	[Database]
+          	Server=localhost
+          	Port=5432
+          	Database=mydb
+          	Username=admin
+
+          	[Logging]
+          	Level=INFO
+          	FilePath=./logs/app.log
+
+          	#Properties
+          		Description = "Application configuration file"
+          	#End
+          }
+relatedObjects: [OBJ-MOD, OBJ-IMG]
+openQuestions:
+  - "Main artifact filename contains a dot extension (e.g. AppSettingsFile.json.gx), in tension with the global-output rule 'Never encode segments in file-name using dot-notation'; source does not resolve it"
+  - "The content-omission rule implies a raw sibling artifact holding the actual content, which is not listed in the canonical artifact set"
+  - "EX-FIL-001: removed a realistic-looking apiKey sample value from the source example (never embed credential-like values in examples)"

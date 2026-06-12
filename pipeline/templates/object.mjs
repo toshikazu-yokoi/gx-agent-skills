@@ -78,7 +78,7 @@ export function renderObject(obj, ctx) {
   lines.push("# EXAMPLES");
   obj.examples.forEach((ex, i) => {
     lines.push(`## Example ${i + 1}: ${ex.title}`);
-    lines.push(`${ex.description} (\`${ex.id}\`, validated in CI)`);
+    lines.push(`${ex.description} (\`${ex.id}\`${ex.validate === false ? " — engine validation pending" : ", validated in CI"})`);
     for (const f of ex.files) {
       lines.push(`\`${f.path}\`:`);
       lines.push(fence);

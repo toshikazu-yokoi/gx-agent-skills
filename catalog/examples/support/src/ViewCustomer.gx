@@ -1,0 +1,27 @@
+WebPanel ViewCustomer
+{
+	#Events
+		Event Refresh
+			GetCustomer(&CustomerId, &CustomerData)
+		EndEvent
+	#End
+
+	#Rules
+		parm(in: &CustomerId);
+	#End
+
+	#Conditions
+	#End
+
+	#Variables
+		CustomerId [ DataType = 'Attribute:CustomerId' ]
+		CustomerData [ DataType = 'CustomerData' ]
+	#End
+
+	#Layout
+	#End
+
+	#Properties
+		EncryptUrlParameters = "No"
+	#End
+}

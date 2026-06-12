@@ -1,0 +1,120 @@
+id: OBJ-MOD
+name: Module
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Encapsulation container for grouping and organizing GeneXus objects with interface definition
+useWhen:
+  - Grouping Knowledge Base objects and encapsulating functionality behind a controlled interface
+  - Controlling object visibility (Public / Knowledge Base / Internal / Private)
+  - Packaging functionality for distribution and installation in other Knowledge Bases
+  - Reusing the same object name in different modules via fully qualified names
+definition: |
+  A `Module` object is a GeneXus object designed to group objects from the Knowledge Base,
+  encapsulate functionalities, define interfaces, and facilitate understanding, maintenance,
+  and integration of objects among KBs.
+
+  The SYNTAX is a conceptual representation only: a Module never produces a `.gx` file. Its
+  `#Properties` content maps to a `module.toml` file and its `#Documentation` content maps to
+  a `README.md` file, both inside the module directory. README.md is created only when the
+  module has `#Documentation` content, and module.toml only when properties exist. Modules are
+  regular directories on disk with no special character prefix (folders, by contrast, use
+  `@`-prefixed directories).
+
+  AUTHORITATIVE visibility semantics (design decision D8). The `ObjectVisibility` property sets
+  the default visibility for objects in the module; the value `Knowledge Base` is written with
+  a space (never `KnowledgeBase`):
+  - `Public`: Accessible from any module, included in the module interface, can be distributed
+  - `Knowledge Base`: Accessible from any module in the same KB, cannot be distributed
+  - `Internal`: Only accessible by objects with a common root module, cannot be distributed
+  - `Private`: Only accessible within the same module and its sub-modules, cannot be distributed
+
+  Hierarchy: `src/` is the `Root Module` target directory; every object belongs to a module
+  (`Root Module` by default); objects in modules use the fully qualified name syntax
+  `[<module>.]*<name>`, excluding folders (e.g. `Sales.CreateOrder`).
+syntax:
+  grammar: |
+    Module <name>
+    {
+    	#Properties
+    		Description = "<description>"
+    		Version = "<version>"
+    		ObjectVisibility = "<visibility>"
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Module name using alphanumeric or underscore, starting with letter
+    - `<description>`: Optional description of the module's purpose
+    - `<version>`: Optional version identifier
+    - `<visibility>`: Default visibility for objects in the module; values: `Public`, `Knowledge Base`, `Internal`, `Private` (see definition for authoritative semantics)
+    - `<properties>`: Optional module properties; exported to the `module.toml` artifact
+    - `<documentation>`: Optional module documentation; exported to the `README.md` artifact
+  sections:
+    - {name: "#Properties", required: false}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-MOD-001, rule: "Treat the Module SYNTAX as a conceptual representation; never produce a *.gx file for a Module"}
+  - {id: CON-MOD-002, rule: "Modules provide encapsulation and visibility control"}
+  - {id: CON-MOD-003, rule: "Modules can contain: sub-modules, folders, objects, and module-level category directories (# prefixed)"}
+  - {id: CON-MOD-004, rule: "Modules can be distributed and installed in other Knowledge Bases"}
+  - {id: CON-MOD-005, rule: "Modules allow the same object name in different modules"}
+  - {id: CON-MOD-006, rule: "Define module.toml only when properties exist"}
+  - {id: CON-MOD-007, rule: "Define README.md only when the module has #Documentation content; README.md holds that documentation content for the module"}
+  - {id: CON-MOD-008, rule: "Modules must be regular directories on disk; never prepend a special character prefix"}
+  - {id: CON-MOD-009, rule: "Modules can be converted into Folders by adding the @ prefix to the target directory name and removing the associated .toml/.md files if they exist"}
+  - {id: CON-MOD-010, rule: "Folders cannot contain modules; only modules can contain modules"}
+  - {id: CON-MOD-011, rule: "Define src/ as the Root Module module target directory"}
+  - {id: CON-MOD-012, rule: "All objects belong to a module; defaults to Root Module if not specified"}
+  - {id: CON-MOD-013, rule: "All objects in modules use the fully qualified name syntax [<module>.]*<name>, excluding folders (e.g. Sales.CreateOrder)"}
+  - {id: CON-MOD-014, rule: "Write the ObjectVisibility value Knowledge Base with a space, never KnowledgeBase"}
+bestPractices:
+  - "For distributable modules, set ObjectVisibility = \"Private\" as the module default and mark only the interface objects as Public"
+  - "Use folders (@-prefixed) inside a module for simple organization when no additional encapsulation or visibility control is needed"
+requires:
+  - lang-markdown
+artifacts:
+  category: null
+  files: ["<name>/module.toml (only when properties exist)", "<name>/README.md (only when #Documentation content exists)"]
+examples:
+  - id: EX-MOD-001
+    title: Module with properties and documentation
+    description: Sales module grouping the fixture Customer and Order transactions; only module.toml and README.md are exported, never a .gx file
+    files:
+      - path: "src/Sales/module.toml"
+        content: |
+          Description = "Sales management module"
+          Version = "1.0.0"
+          ObjectVisibility = "Knowledge Base"
+      - path: "src/Sales/README.md"
+        content: |
+          # Sales
+
+          Groups the Customer and Order transactions and their supporting logic.
+          Objects are referenced with fully qualified names, e.g. Sales.Order.
+  - id: EX-MOD-002
+    title: Distributable module with Public interface
+    description: Catalog module packaged for distribution; Private default visibility with interface objects exposed as Public
+    files:
+      - path: "src/Catalog/module.toml"
+        content: |
+          Description = "Product catalog SDK"
+          Version = "2.1.0"
+          ObjectVisibility = "Private"
+      - path: "src/Catalog/README.md"
+        content: |
+          # Catalog SDK
+
+          Product catalog services for third-party integration.
+
+          ## Version History
+          - 2.1.0: Added product maintenance support
+          - 2.0.0: Initial release
+relatedObjects: [OBJ-FLD]
+openQuestions:
+  - "Source sentence 'Define README.md only when documentation; otherwise recommend creation' was unintelligible; rewritten as: create README.md only when the module has #Documentation content"
+  - "Source never shows module.toml file contents; examples assume flat TOML keys mirroring the #Properties entries"

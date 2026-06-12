@@ -1,0 +1,91 @@
+id: OBJ-DOM
+name: Domain
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Global reusable data type definition ensuring consistency across attributes and variables
+useWhen:
+  - A specific concept (Price, Name, Id) must be typed consistently across multiple attributes and variables
+  - A type needs attached constraints or formatting (regular expression validation, picture, default value)
+  - A closed set of values must be modeled as an enumerated type instead of raw string literals
+definition: |
+  A `Domain` object is a reusable element based on a built-in type or an existing domain,
+  representing a specific concept (Price, Name, Id) with optional constraints
+  (format, validation, default values).
+
+  Key properties:
+  - `Data Type`: Mandatory base type: built-in type or existing domain
+  - `Length`: For string/numeric types
+  - `Decimals`: For numeric types
+  - `Signed`: For numeric types (allows negative values)
+  - `EnumValues`: For enumeration domains (see lang-enum-domain for syntax)
+  - `Regular Expression`: POSIX BRE or ERE pattern for validation
+  - `Picture`: Display formatting pattern (see lang-data-picture for syntax)
+  - `Default`: Default value
+syntax:
+  grammar: |
+    Domain <name>
+    {
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter
+    - `<properties>`: Object properties in TOML syntax; `DataType` is mandatory
+    - `<documentation>`: Optional object documentation (external `.doc.md` artifact)
+  sections:
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-DOM-001, rule: "Body block must be empty `{ }`; only properties are available (no rules, variables, or source)"}
+  - {id: CON-DOM-002, rule: "Resolve the `DataType` property using the data type resolution rules in lang-data-types"}
+  - {id: CON-DOM-003, rule: "Define the `EnumValues` property for enumerated Domain objects"}
+  - {id: CON-DOM-004, rule: "Use POSIX BRE or ERE syntax for `Regular Expression` property values"}
+  - {id: CON-DOM-005, rule: "Define Domain objects only under modules in `#domains/`; folders are forbidden"}
+  - {id: CON-DOM-006, rule: "Extend a Domain only from another domain; self-reference is forbidden"}
+  - {id: CON-DOM-007, rule: "Reuse built-in Semantic Domain objects; do not create custom duplicates"}
+  - {id: CON-DOM-008, rule: "`Autonumber` is NOT a valid Domain property; it is only available on Attribute definitions within a Transaction"}
+bestPractices:
+  - "Name domains after context-agnostic concepts (Price, Quantity, Email), not the entities that use them"
+  - "Never add the redundant suffix `Domain` to a domain name (no `NameDomain`)"
+  - "Avoid prefix specializations such as `UserName`; prefer the generic concept (`Name`) reusable across contexts"
+  - "Do not create meaningless data-type overlays (a domain that only restates a built-in type adds no semantic value)"
+  - "Never use reserved keywords, built-in type names, or built-in domain names as a domain name"
+  - "Model closed value sets as enumerated domains instead of scattering raw string literals through code"
+requires: [lang-data-types, lang-enum-domain, lang-data-picture, lang-semantic-types, lang-markdown]
+artifacts:
+  category: "#domains"
+  files: ["<name>.gx", "<name>.doc.md"]
+examples:
+  - id: EX-DOM-001
+    title: Simple numeric domain
+    description: Context-agnostic unsigned price concept reusable by attributes such as ProductPrice
+    files:
+      - path: "src/#domains/Price.gx"
+        content: |
+          Domain Price
+          {
+          	#Properties
+          		DataType = "Numeric(10.2)"
+          		Signed = false
+          	#End
+          }
+  - id: EX-DOM-002
+    title: Enumerated domain
+    description: Closed set of order states modeled as an enumerated domain instead of raw string literals
+    files:
+      - path: "src/#domains/OrderStatus.gx"
+        content: |
+          Domain OrderStatus
+          {
+          	#Properties
+          		DataType = "Character(20)"
+          		EnumValues = "Pending, Order is pending, Pending; Confirmed, Order confirmed, Confirmed; Shipped, Order shipped, Shipped; Delivered, Order delivered, Delivered; Cancelled, Order cancelled, Cancelled"
+          	#End
+          }
+relatedObjects: [OBJ-TRN, OBJ-SDT]

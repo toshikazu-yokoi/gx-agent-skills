@@ -1,0 +1,11 @@
+URLRewrite CustomerRoutes
+{
+	customers/{&CustomerId} => ViewCustomer(&CustomerId);
+
+	#Variables
+		CustomerId [ DataType = 'Attribute:CustomerId' ]
+	#End
+
+	#Properties
+	#End
+}

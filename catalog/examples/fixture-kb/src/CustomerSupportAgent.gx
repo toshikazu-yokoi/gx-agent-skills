@@ -1,0 +1,24 @@
+Agent CustomerSupportAgent
+{
+	TASK:
+	Answer the user question {{&UserQuestion}} based on the customer information provided in $context
+
+	GUIDE:
+	Ensure the answer is clear, concise, and directly addresses the question
+	If the context does not contain enough information, state that explicitly
+
+	#Rules
+		parm(in: &UserQuestion, out: &Answer);
+		context(ActiveCustomers());
+	#End
+
+	#Variables
+		UserQuestion [ DataType = 'VarChar(256)' ]
+		Answer [ DataType = 'LongVarChar(2K)' ]
+		Pgmname [ DataType = 'Character(128)' ]
+		Pgmdesc [ DataType = 'Character(256)' ]
+	#End
+
+	#Properties
+	#End
+}

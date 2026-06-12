@@ -1,0 +1,7 @@
+Domain Price
+{
+	#Properties
+		DataType = "Numeric(10.2)"
+		Signed = false
+	#End
+}

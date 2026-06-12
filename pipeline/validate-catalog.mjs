@@ -76,12 +76,12 @@ for (const name of objectFiles) {
   }
   registerId(data.id, file);
   objectIds.add(data.id);
-  for (const c of data.constraints) {
+  for (const c of data.constraints ?? []) {
     registerId(c.id, file);
     const expected = `CON-${data.id.slice(4)}-`;
     if (!c.id.startsWith(expected)) fail(file, `${c.id} does not match object prefix ${expected}NNN`);
   }
-  for (const ex of data.examples) registerId(ex.id, file);
+  for (const ex of data.examples ?? []) registerId(ex.id, file);
   parsed.push({ file, data });
 }
 
@@ -97,7 +97,7 @@ for (const { file, data } of parsed) {
     console.warn(`WARN ${rel(file)}: legacyReplacement ${data.legacyReplacement.object} not yet cataloged`);
   }
   // example code lint: tabs-only indentation
-  for (const ex of data.examples) {
+  for (const ex of data.examples ?? []) {
     for (const f of ex.files) {
       f.content.split("\n").forEach((line, i) => {
         if (/^\t* {1,}/.test(line) && line.trim() !== "") {

@@ -1,0 +1,14 @@
+Language Spanish
+{
+	"APP_TITLE" = "Gestión de clientes"
+	"APP_WELCOME" = "Bienvenido"
+	"APP_SAVE_OK" = "Guardado correctamente"
+
+	#Properties
+		Description = "Spanish localization"
+		IsoLanguageCode = "ES"
+		IsoCountryCode = "ES"
+		DateFormat = "SPA"
+		DecimalSeparator = "Comma"
+	#End
+}

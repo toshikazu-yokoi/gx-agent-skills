@@ -1,0 +1,13 @@
+Language English
+{
+	"APP_TITLE" = "Customer Management"
+	"APP_WELCOME" = "Welcome"
+	"APP_SAVE_OK" = "Saved successfully"
+
+	#Properties
+		Description = "English localization"
+		IsoLanguageCode = "EN"
+		IsoCountryCode = "US"
+		DateFormat = "ENG"
+	#End
+}

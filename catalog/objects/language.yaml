@@ -1,0 +1,130 @@
+id: OBJ-LNG
+name: Language
+abbreviations: [LNG]
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Stores localized translations for one target language in a multilingual Knowledge Base
+useWhen:
+  - Add a new target language to a multilingual application
+  - Maintain or override translations for an existing target language
+  - Specialize an existing language through the ParentLanguage fallback chain
+  - Configure locale conventions (date/time format, decimal separator, codepage, RTL) for a language
+definition: |
+  A `Language` object stores translations for one target language in a
+  multilingual Knowledge Base.
+
+  Each entry maps a stable string literal, shared across all languages, to its
+  language-specific translation:
+
+  	"<string-literal>" = "<localized-text>"
+
+  Entry rules:
+  - Encode localized text using UTF-8; the full Unicode character set is allowed
+  - Preserve placeholders and formatting tokens in translations
+  - Define only overrides; resolve missing entries through:
+    * The fallback `Language` object named by the `ParentLanguage` property, if defined
+    * The key name verbatim otherwise
+
+  At runtime, the active language is switched and queried with the
+  `SetLanguage()` and `GetLanguage()` functions:
+
+  	SetLanguage(!"Spanish")
+  	&CurrentLanguage = GetLanguage()
+syntax:
+  grammar: |
+    Language <name>
+    {
+    	<translations>
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Language object name using alphanumeric or underscore, starting with letter
+    - `<translations>`: Localized entries using key-value pairs of the form `"<string-literal>" = "<localized-text>"`, where `<string-literal>` is the stable literal shared across all languages and `<localized-text>` is the translation for the target language
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation (exported to external `.doc.md` file)
+  sections:
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-LNG-001, rule: "Encode localized text using UTF-8; allow the full Unicode character set"}
+  - {id: CON-LNG-002, rule: "Preserve placeholders and formatting tokens in translations"}
+  - {id: CON-LNG-003, rule: "Define only overrides; resolve missing entries through the fallback Language object named by the ParentLanguage property if defined, otherwise through the key name verbatim"}
+  - {id: CON-LNG-004, rule: "For translation keys, choose one strategy: UPPER_SNAKE_CASE keys (recommended for consistency), or natural-language keys in the Knowledge Base language (KbLanguage property of the *.kb.gx file); the base language may leave values empty so keys resolve verbatim"}
+  - {id: CON-LNG-005, rule: "Keep Language objects under the root src/#localization/ category directory only (never under modules)"}
+  - {id: CON-LNG-006, rule: "Keep runtime language names aligned with existing Language object names"}
+  - {id: CON-LNG-007, rule: "Keep translation keys stable across all target languages"}
+  - {id: CON-LNG-008, rule: "Set locale properties explicitly for custom languages, including RTL when applicable"}
+  - {id: CON-LNG-009, rule: "Warn the user before modifying translation keys with reserved prefixes; e.g. GX*, GAM*"}
+bestPractices:
+  - "Use UPPER_SNAKE_CASE translation keys for consistency across all target languages"
+requires:
+  - lang-functions
+  - lang-markdown
+artifacts:
+  category: "#localization"
+  files: ["<name>.gx", "<name>.doc.md"]
+examples:
+  - id: EX-LNG-001
+    title: Languages with constant keys
+    description: English, Spanish, and Arabic Language objects sharing stable UPPER_SNAKE_CASE keys, with locale properties per language
+    files:
+      - path: "src/#localization/English.gx"
+        content: |
+          Language English
+          {
+          	"APP_TITLE" = "Customer Management"
+          	"APP_WELCOME" = "Welcome"
+          	"APP_SAVE_OK" = "Saved successfully"
+
+          	#Properties
+          		Description = "English localization"
+          		IsoLanguageCode = "EN"
+          		IsoCountryCode = "US"
+          		DateFormat = "ENG"
+          	#End
+          }
+      - path: "src/#localization/Spanish.gx"
+        content: |
+          Language Spanish
+          {
+          	"APP_TITLE" = "Gestión de clientes"
+          	"APP_WELCOME" = "Bienvenido"
+          	"APP_SAVE_OK" = "Guardado correctamente"
+
+          	#Properties
+          		Description = "Spanish localization"
+          		IsoLanguageCode = "ES"
+          		IsoCountryCode = "ES"
+          		DateFormat = "SPA"
+          		DecimalSeparator = "Comma"
+          	#End
+          }
+      - path: "src/#localization/Arabic.gx"
+        content: |
+          Language Arabic
+          {
+          	"APP_TITLE" = "ادارة العملاء"
+          	"APP_WELCOME" = "مرحبا"
+          	"APP_SAVE_OK" = "تم الحفظ بنجاح"
+
+          	#Properties
+          		Description = "Arabic localization"
+          		IsoLanguageCode = "AR"
+          		IsoCountryCode = "SA"
+          		Codepage = 1256
+          	#End
+          }
+relatedObjects: [OBJ-IMG]
+openQuestions:
+  - "The source references a SetLanguage() runtime function missing from common-functions.md (only GetLanguage documented); kept pending documentation"
+  - "Source CONSTRAINTS said to keep Language objects under a root Localization folder, contradicting the OUTPUT location; corrected to the src/#localization/ category directory, which matches the engine export"
+  - "Source example #Properties used quoted IDE display-label names; corrected to PascalCase TOML property names"
+  - "A second example (natural-language keys with empty base-language values) was dropped because it would redefine the same Language object names in the fixture; the strategy is captured in CON-LNG-004"

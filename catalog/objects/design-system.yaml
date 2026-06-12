@@ -1,0 +1,268 @@
+id: OBJ-DSO
+name: DesignSystem
+abbreviations: [DSO]
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Defines a UI design system with tokens, styles, themes, and components for consistent application styling
+useWhen:
+  - Centralize visual styling (design tokens and style classes) across the application
+  - Define the semantic class contract consumed by Panel object layouts
+  - Provide theme variants (e.g. light/dark color schemes) through token arguments
+definition: |
+  A `DesignSystem` object (or `DSO`) defines a UI design system with styles, themes, and components.
+
+  ## Tokens
+  Reusable design variables grouped by category and optionally scoped by argument value.
+
+  Definition syntax:
+  ~~~
+  @<arg-name> = <arg-value>
+  {
+  	#<token-group>
+  	{
+  		<token-name>: <token-value>;
+  	}
+  }
+  ~~~
+
+  Reference syntax: `$<token-group>.<token-name>`
+
+  Token groups: `colors`, `spacing`, `fonts`, `fontSizes`, `borders`, `radius`, `shadows`, `times`,
+  `mediaQueries`, `zIndex`, `opacity`. Token names use kebab-case; token values are concrete.
+
+  Notes:
+  - Omit `@<arg-name> = <arg-value>` for global (always-on) tokens
+  - Declare the default argument value using `[<default>]` in the `tokens <name>(...)` argument list
+  - Re-defining the same token in a conditional block overrides it only for that context
+
+  ## Styles
+  Style classes/selectors, font-face declarations, and inheritance/composition rules:
+  - `@import <object-name>;` extends an existing DesignSystem object (fully-qualified name)
+  - `@font-face { ... }` declares fonts (required: `src`, `font-family`; optional: `font-weight`, `font-style`, `font-display`); reference font files with `gx-file(<file-object-name>)`
+  - `#region <name> ... #endregion` optionally groups selectors
+  - `<style-name> { @include <base-styles>; <prop>: <value>; ... }` composes classes
+  - Token references use `$<token-group>.<token-name>`
+  - Use `gx-image(<image-object-name>)` for Image object references
+  - Map style classes from Panel object layout controls; set the panel Style property to activate the target DesignSystem object
+  - Web accepts full CSS selector/function capabilities; mobile has a restricted subset
+  - Both tokens and styles support `//` and `/* */` comments
+
+  ## Contract (authoritative)
+  The DesignSystem object OWNS the semantic class contract consumed by Panel layouts:
+  - Page shell: `.page`, `.page-header`, `.page-content`, `.page-footer`
+  - Surfaces: `.surface`, `.surface-elevated`, `.surface-muted`
+  - Typography: `.text-title`, `.text-subtitle`, `.text-body`, `.text-caption`
+  - Actions: `.btn-primary`, `.btn-secondary`, `.btn-ghost`, `.btn-danger`
+  - Forms/feedback: `.field`, `.field-label`, `.field-help`, `.field-error`, `.state-loading`, `.state-empty`, `.state-error`, `.state-success`
+syntax:
+  grammar: |
+    DesignSystem <name>
+    {
+    	#DesignTokens
+    		tokens <name>[(<arguments>)]
+    		{
+    			<tokens>
+    		}
+    	#End
+
+    	#DesignStyles
+    		styles <name>
+    		{
+    			<styles>
+    		}
+    	#End
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name (alphanumeric or `_`, starting with a letter); keep all `<name>` values in header, tokens, and styles identical
+    - `<tokens>`: Object tokens (see Tokens in definition)
+    - `<styles>`: Object styles (see Styles in definition)
+    - `<arguments>`: Optional token arguments; syntax `<arg>:[<default>]|<value-1>|<value-2>|...`
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation; exported to the documentation artifact
+  sections:
+    - {name: "#DesignTokens", required: true}
+    - {name: "#DesignStyles", required: true}
+    - {name: "#Properties", required: false}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-DSO-001, rule: "Keep tokens definition before style classes"}
+  - {id: CON-DSO-002, rule: "Keep include order deterministic; local classes override included classes"}
+  - {id: CON-DSO-003, rule: "Keep all <name> values in object header, tokens block, and styles block identical"}
+  - {id: CON-DSO-004, rule: "All referenced objects must use fully-qualified names (@import rule, gx-image(...) and gx-file(...) functions)"}
+  - {id: CON-DSO-005, rule: "@font-face requires src and font-family; only font-weight, font-style, and font-display are optional"}
+  - {id: CON-DSO-006, rule: "Token references must use $<token-group>.<token-name> syntax with one of the defined token groups"}
+  - {id: CON-DSO-007, rule: "Web accepts full CSS selector/function capabilities; mobile has a restricted subset"}
+bestPractices:
+  - "Define visual direction before tokens: style, mood, and accessibility target"
+  - "Define styling contract in DesignSystem; keep screen structure in Panel"
+  - "Use %/dip for mobile-oriented styles; use any web standard unit otherwise"
+  - "Reference tokens from style classes; avoid hardcoded repeated values"
+  - "Define component variants and states: Default, Hover, Active, Focused, Disabled"
+  - "Keep color tokens consistent across style groups; use contrast-safe token pairs"
+  - "Keep one spacing scale across all components (4/8/12/16/24/32...)"
+  - "Define consistent focus ring styles for keyboard accessibility"
+requires: [lang-markdown]
+artifacts:
+  category: "#designsystems"
+  files: ["<name>.gx", "<name>.doc.md"]
+examples:
+  - id: EX-DSO-001
+    title: Design system with theme variants
+    description: Light/dark token scheme with semantic button, layout, and typography classes
+    files:
+      - path: "src/#designsystems/MyDesignSystem.gx"
+        content: |
+          DesignSystem MyDesignSystem
+          {
+          	#DesignTokens
+          		tokens MyDesignSystem(color-scheme:[light]|dark)
+          		{
+          			#colors // applies globally
+          			{
+          				brand-primary: #1c6ef2;
+          				brand-primary-strong: #0d4fba;
+          				state-success: #0f8a5f;
+          				state-error: #c23030;
+          			}
+
+          			@color-scheme = light // applies only on light-mode
+          			{
+          				#colors
+          				{
+          					page-bg: #eef3f9;
+          					surface-1: #ffffff;
+          					surface-2: #f6f8fb;
+          					text-primary: #1b2430;
+          					text-secondary: #526173;
+          					border-default: #d9e1ea;
+          				}
+          			}
+
+          			@color-scheme = dark // applies only on dark-mode
+          			{
+          				#colors
+          				{
+          					page-bg: #10151d;
+          					surface-1: #16202c;
+          					surface-2: #1c2836;
+          					text-primary: #f4f7fb;
+          					text-secondary: #b8c3d3;
+          					border-default: #2b3c50;
+          				}
+          			}
+
+          			#spacing
+          			{
+          				xs: 8px;
+          				sm: 12px;
+          				md: 16px;
+          				lg: 24px;
+          			}
+
+          			#fontSizes
+          			{
+          				title: 24px;
+          				body: 14px;
+          			}
+
+          			#radius
+          			{
+          				md: 10px;
+          				lg: 16px;
+          			}
+
+          			#times
+          			{
+          				fast: 120ms;
+          			}
+          		}
+          	#End
+
+          	#DesignStyles
+          		styles MyDesignSystem
+          		{
+          			#region Buttons
+
+          				.btn-primary
+          				{
+          					font-size: $fontSizes.body;
+          					text-color: #ffffff;
+          					background-color: $colors.brand-primary;
+          					border-color: $colors.brand-primary;
+          					border-width: 1px;
+          					border-radius: $radius.md;
+          					padding: $spacing.sm $spacing.lg;
+          					transition: background-color $times.fast ease;
+          				}
+
+          				.btn-primary:hover
+          				{
+          					background-color: $colors.brand-primary-strong;
+          				}
+
+          				.btn-secondary
+          				{
+          					@include btn-primary;
+          					text-color: $colors.brand-primary;
+          					background-color: transparent;
+          					border-color: $colors.border-default;
+          				}
+
+          			#endregion
+
+          			#region LayoutAndTypography
+
+          				.page
+          				{
+          					background-color: $colors.page-bg;
+          					padding: $spacing.lg;
+          				}
+
+          				.surface
+          				{
+          					background-color: $colors.surface-1;
+          					border-color: $colors.border-default;
+          					border-width: 1px;
+          					border-radius: $radius.lg;
+          					padding: $spacing.md;
+          				}
+
+          				.surface-muted
+          				{
+          					background-color: $colors.surface-2;
+          					border-radius: $radius.md;
+          					padding: $spacing.md;
+          				}
+
+          				.text-title
+          				{
+          					font-size: $fontSizes.title;
+          					text-color: $colors.text-primary;
+          				}
+
+          				.text-body
+          				{
+          					font-size: $fontSizes.body;
+          					text-color: $colors.text-secondary;
+          				}
+
+          			#endregion
+          		}
+          	#End
+
+          	#Properties
+          		Description = "Design system defined for the fixture application"
+          	#End
+          }
+relatedObjects: [OBJ-PNL, OBJ-IMG, OBJ-FIL]
+openQuestions:
+  - "@import and @font-face/gx-file usages removed from the example to keep it fixture-self-contained; their syntax remains documented in the definition — add an import/font example once a base DesignSystem and a font File object exist in the UI fixture"

@@ -1,0 +1,7 @@
+id: OBJ-WKP
+name: WorkPanel
+generateReference: false
+availability: { productVersion: "<15" }
+legacyReplacement: { object: OBJ-PNL, note: "Use Panel or WebPanel instead" }
+docsUrl: https://docs.genexus.com/en/wiki?7387
+purpose: Legacy screen definition for the Windows desktop environment

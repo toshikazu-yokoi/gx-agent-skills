@@ -1,0 +1,80 @@
+id: OBJ-FLD
+name: Folder
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Container for organizing GeneXus objects in a hierarchical structure
+useWhen:
+  - Organizing Knowledge Base objects into a hierarchical tree without encapsulation needs
+  - Grouping related objects under a module (or under another folder) purely for navigation
+  - Structuring objects when visibility control and distribution are not required (otherwise use a Module)
+definition: |
+  A `Folder` object is a simple container used to organize GeneXus objects in a hierarchical
+  tree structure within the Knowledge Base.
+
+  Folders have no syntax (N/A) and export no artifacts of their own: a folder exists solely as
+  an `@`-prefixed directory (`@<name>/`) in the paths of the objects it contains. Folders
+  provide no encapsulation and no visibility control, and they are excluded from fully
+  qualified object names.
+
+  Hierarchy rules (containment):
+  - `Root Module` (always exists): can contain Modules, Folders, and Objects
+  - `Module`: can contain Modules, Folders, and Objects
+  - `Folder`: can contain Folders and Objects (NOT Modules)
+syntax:
+  grammar: |
+    (no syntax — a Folder is represented only by an @-prefixed directory in object paths)
+  where: |
+    - `@<name>/`: Directory name on disk for the folder; `<name>` uses alphanumeric or underscore, starting with letter
+  sections: []
+constraints:
+  - {id: CON-FLD-001, rule: "Folders are simple organizational containers"}
+  - {id: CON-FLD-002, rule: "Folders cannot have modules as children (only other folders or objects)"}
+  - {id: CON-FLD-003, rule: "Folders can be children of modules or other folders"}
+  - {id: CON-FLD-004, rule: "Folders do not provide encapsulation or visibility control"}
+  - {id: CON-FLD-005, rule: "Folders are part of the hierarchical tree where the Root Module is the root"}
+  - {id: CON-FLD-006, rule: "Folders must use the @<name> directory name on disk"}
+  - {id: CON-FLD-007, rule: "Folders can be converted into Modules by removing the @ prefix from the target directory name and adding the associated .toml/.md files if required"}
+  - {id: CON-FLD-008, rule: "Folders have no SYNTAX and export no artifacts of their own; they appear only as @-prefixed directories in contained object paths"}
+  - {id: CON-FLD-009, rule: "Category directories (#-prefixed) must never exist under a Folder; they exist only under Modules"}
+  - {id: CON-FLD-010, rule: "Folders are excluded from fully qualified object names ([<module>.]*<name>)"}
+artifacts:
+  category: null
+  files: ["@<name>/ (directory only; the folder itself exports no files)"]
+examples:
+  - id: EX-FLD-001
+    title: Procedure inside a folder
+    description: The fixture ListCustomers procedure saved under a Sales folder; the folder contributes only the @-prefixed path segment
+    files:
+      - path: "src/@Sales/SalesListCustomers.gx"
+        content: |
+          Procedure SalesListCustomers
+          {
+          	For each Customer
+          		Where CustomerActive
+          		&Customer = new()
+          		&Customer.CustomerId = CustomerId
+          		&Customer.CustomerName = CustomerName
+          		&Customer.CustomerEmail = CustomerEmail
+          		&Customers.Add(&Customer)
+          	EndFor
+
+          	#Rules
+          		parm(out: &Customers);
+          	#End
+
+          	#Conditions
+          	#End
+
+          	#Variables
+          		Customers [ DataType = 'CustomerData', Collection = 'True' ]
+          		Customer [ DataType = 'CustomerData' ]
+          	#End
+
+          	#Properties
+          	#End
+          }
+relatedObjects: [OBJ-MOD]
+openQuestions:
+  - "Source HIERARCHY RULES block has corrupted formatting (line breaks lost); reconstructed as: Root Module and Module can contain Modules, Folders, and Objects; Folder can contain Folders and Objects but NOT Modules"
+  - "EX-FLD-001 renamed the contained procedure to SalesListCustomers to avoid a name collision with the fixture root-level ListCustomers (one name binds to one object)"

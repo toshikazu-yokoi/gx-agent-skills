@@ -1,0 +1,100 @@
+ExternalObject DeviceTelemetryEO
+{
+	#GenericTypes
+	#End
+
+	#ExternalProperties
+		Enabled
+		[
+			PropertyType = 'ReadWrite',
+			Description = 'Indicates whether telemetry tracking is enabled.',
+			Type = 'Boolean',
+			NetFrameworkExternalName = 'Enabled',
+			NetFrameworkExternalType = 'bool',
+			JavaExternalName = 'enabled',
+			JavaExternalType = 'boolean',
+			JavaExternalGetMethod = 'isEnabled',
+			JavaExternalSetMethod = 'setEnabled'
+		]
+
+		LastMetric
+		[
+			PropertyType = 'Read',
+			Description = 'Returns the last tracked metric.',
+			Type = 'VarChar(200)',
+			NetFrameworkExternalName = 'LastMetric',
+			NetFrameworkExternalType = 'string',
+			JavaExternalName = 'lastMetric',
+			JavaExternalType = 'String',
+			JavaExternalGetMethod = 'getLastMetric'
+		]
+	#End
+
+	#ExternalMethods
+		Track
+		[
+			Description = 'Tracks a telemetry metric.',
+			NetFrameworkExternalName = 'Track',
+			NetFrameworkExternalType = 'void',
+			JavaExternalName = 'track',
+			JavaExternalType = 'void'
+		]
+		{
+			Parameters
+			{
+				MetricName
+				[
+					AccessType = 'In',
+					Type = 'VarChar(80)'
+				]
+
+				Value
+				[
+					AccessType = 'In',
+					Type = 'Numeric(10.2)'
+				]
+			}
+		}
+
+		GetLastMetric
+		[
+			Description = 'Gets the last tracked metric value.',
+			Type = 'VarChar(200)',
+			NetFrameworkExternalName = 'GetLastMetric',
+			NetFrameworkExternalType = 'string',
+			JavaExternalName = 'getLastMetric',
+			JavaExternalType = 'String'
+		]
+	#End
+
+	#ExternalEvents
+		MetricTracked
+		[
+			Description = 'Raised when a metric is tracked.',
+			NetFrameworkExternalName = 'MetricTracked',
+			JavaExternalName = 'metricTracked'
+		]
+		{
+			Parameters
+			{
+				MetricName
+				[
+					Type = 'VarChar(80)'
+				]
+
+				Value
+				[
+					Type = 'Numeric(10.2)'
+				]
+			}
+		}
+	#End
+
+	#Properties
+		Name = "DeviceTelemetryEO"
+		Description = "Telemetry bridge for tracking and querying device metrics"
+		".NET Framework External Name" = "TelemetryBridge"
+		JavaExternalName = "TelemetryBridge"
+		ExternalPackageName = "com.contoso.telemetry"
+	#End
+}
