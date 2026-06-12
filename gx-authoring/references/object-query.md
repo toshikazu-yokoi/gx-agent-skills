@@ -10,7 +10,7 @@ A `Query` object defines complex queries for data retrieval from multiple source
 ## Parameters
 Every parameter follows `<param-name> [ <param-properties> ]`, where:
 - `<param-name>`: Parameter name without any prefix, but referenced with ampersand (&) prefix from other sections
-- `<param-properties>`: ENGINE-CONFIRMED form: `BasedOn = '<attribute>'` — the parameter takes its type from the referenced attribute (e.g. `FromDate [ BasedOn = 'OrderDate' ]`). The source also lists `DataType`, `Description`, `IsCollection`, `Value` properties, but a `DataType`-typed parameter fails engine validation (19.2.0.265); prefer `BasedOn`
+- `<param-properties>`: for ATTRIBUTE-DERIVED parameters the engine-confirmed form is `BasedOn = '<attribute>'` (the parameter takes its type from the referenced attribute, e.g. `FromDate [ BasedOn = 'OrderDate' ]`); primitive-typed parameters (Numeric/Character/VarChar/Date, ...) use a different notation that is not yet engine-confirmed — the literal form `[ DataType = 'Date' ]` failed validation (19.2.0.265)
 
 ## Expressions
 Every expression follows `<element-name-alias> = <element-expression> [ <element-properties> ]`, where:
@@ -106,7 +106,7 @@ Object-specific:
 - `CON-QRY-004` Allowed aggregation formulas: Count, Sum, Average, Min, Max
 - `CON-QRY-005` Allowed clause set: BY, DEFINED BY, WEIGHTED BY, FOR EACH, WHERE
 - `CON-QRY-006` Query parameters are declared WITHOUT the & prefix and referenced WITH the & prefix from other sections
-- `CON-QRY-007` Type Query parameters with BasedOn = '<attribute>' (engine-confirmed); DataType-typed parameters fail validation
+- `CON-QRY-007` Type attribute-derived Query parameters with BasedOn = '<attribute>' (engine-confirmed); the notation for primitive-typed parameters is pending engine confirmation
 - `CON-QRY-008` #Filters lines do NOT end with semicolons (unlike rule/condition sections of other objects; engine-confirmed)
 
 All rules in [global-constraints](./global-constraints.md) apply in full.
