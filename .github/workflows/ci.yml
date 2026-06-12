@@ -43,11 +43,8 @@ jobs:
       - run: npm ci
       - name: Install gxnext CLI
         run: dotnet tool install --global GeneXus.Next.CLI
-      - name: Dump gxnext tool specs (Phase A discovery)
-        run: |
-          echo "=== gxnext --help ==="
-          gxnext --help || true
-          echo "=== gxnext list-tools --json ==="
-          gxnext list-tools --json || true
+      # NOTE: full validation needs the GeneXus MCP server (GeneXus.PIA.McpServer), which is
+      # not on NuGet — on plain runners this step reports SKIP. Wire a runner with GeneXus
+      # Next installed (or a server URL via GXNEXT_MCP_SERVER) to activate real validation.
       - name: Validate fixture examples
         run: npm run examples

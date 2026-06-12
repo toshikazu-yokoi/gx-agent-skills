@@ -11,8 +11,9 @@ Knowledge Base lifecycle and tooling only. For GeneXus object syntax, modeling, 
 
 # Session bootstrap (always, in order)
 
-1. Run `node scripts/detect-tooling.mjs` → `{interface, version, notes}`.
-   - `interface: "none"` → offer the user: install the gxnext CLI (`dotnet tool install --global GeneXus.Next.CLI`) or use the GeneXus MCP server standalone (check the agent runtime tool registry for it). Wait for the choice; do not proceed without a working interface.
+1. Run `node scripts/detect-tooling.mjs` → `{interface, version, server: {reachable, toolCount}, notes}`.
+   - The gxnext CLI is a client for the GeneXus MCP server (`GeneXus.PIA.McpServer`, default `http://127.0.0.1:1989/mcp`); all real tools are loaded from that server. `server.reachable: false` means only `list-tools` exists — follow the notes to start or point at a server before any KB operation.
+   - `interface: "none"` → offer the user: install the gxnext CLI (`dotnet tool install --global GeneXus.Next.CLI`) or use the GeneXus MCP server registered directly in the agent runtime (check the runtime tool registry). Wait for the choice; do not proceed without a working interface.
 2. Run `node scripts/kb-info.mjs <dir>` → `{exists, productVersion, kbLanguage, backendOnly, currentEnvironment, environments}`.
    - `<dir>` is the user-provided output directory, defaulting to the current directory.
    - Keep `productVersion` for feature-availability checks; re-run when switching Knowledge Bases.
