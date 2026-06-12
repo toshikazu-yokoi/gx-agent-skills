@@ -157,10 +157,10 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-commands` (module reference pending Phase B)
-- `lang-business-component` (module reference pending Phase B)
-- `lang-standard-variables` (module reference pending Phase B)
-- `lang-markdown` (module reference pending Phase B)
+- [lang-commands](./lang-commands.md)
+- [lang-business-component](./lang-business-component.md)
+- [lang-standard-variables](./lang-standard-variables.md)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Create with New command

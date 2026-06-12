@@ -15,6 +15,7 @@ const ajv = new Ajv2020.default({ allErrors: true, allowUnionTypes: true });
 ajv.addFormat("uri", /^https?:\/\/.+/);
 const objectSchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/schema/object.schema.json"), "utf8")));
 const constraintsSchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/schema/constraints.schema.json"), "utf8")));
+const languageSchema = ajv.compile(JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/schema/language.schema.json"), "utf8")));
 
 // Terminology lint: strings that must never appear anywhere in the catalog.
 const FORBIDDEN = [
@@ -54,6 +55,37 @@ for (const name of ["global.yaml", "modeling.yaml"]) {
   }
 }
 
+// ---- language modules -------------------------------------------------------------
+const langNames = new Set();
+const languageDir = path.join(ROOT, "catalog/language");
+const languageFiles = fs.existsSync(languageDir) ? fs.readdirSync(languageDir).filter((f) => f.endsWith(".yaml")) : [];
+const parsedLangs = [];
+for (const name of languageFiles) {
+  const file = path.join(languageDir, name);
+  const text = fs.readFileSync(file, "utf8");
+  lintText(file, text);
+  let data;
+  try {
+    data = YAML.parse(text);
+  } catch (e) {
+    fail(file, `YAML parse error: ${e.message}`);
+    continue;
+  }
+  if (!languageSchema(data)) {
+    for (const e of languageSchema.errors) fail(file, `${e.instancePath} ${e.message}`);
+    continue;
+  }
+  if (`${data.name}.yaml` !== name) fail(file, `name '${data.name}' does not match file name`);
+  registerId(data.name, file);
+  langNames.add(data.name);
+  parsedLangs.push({ file, data });
+}
+for (const { file, data } of parsedLangs) {
+  for (const ref of data.requires ?? []) {
+    if (!langNames.has(ref)) fail(file, `requires references unknown language module ${ref}`);
+  }
+}
+
 // ---- object files ---------------------------------------------------------------
 const objectsDir = path.join(ROOT, "catalog/objects");
 const objectIds = new Set();
@@ -90,6 +122,9 @@ for (const { file, data } of parsed) {
   for (const ref of data.appliesConstraints ?? []) {
     if (!constraintIds.has(ref)) fail(file, `appliesConstraints references unknown ${ref}`);
   }
+  for (const ref of data.requires ?? []) {
+    if (!langNames.has(ref)) fail(file, `requires references unknown language module ${ref}`);
+  }
   for (const ref of data.relatedObjects ?? []) {
     if (!objectIds.has(ref)) console.warn(`WARN ${rel(file)}: relatedObjects ${ref} not yet cataloged (allowed during extraction)`);
   }
@@ -125,4 +160,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log(`Catalog validation OK: ${objectFiles.length} objects, ${constraintIds.size} shared constraints, ${ids.size} unique IDs.`);
+console.log(`Catalog validation OK: ${objectFiles.length} objects, ${languageFiles.length} language modules, ${constraintIds.size} shared constraints, ${ids.size} unique IDs.`);

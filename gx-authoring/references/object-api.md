@@ -171,9 +171,9 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-events` (module reference pending Phase B)
-- `lang-standard-variables` (module reference pending Phase B)
-- `lang-markdown` (module reference pending Phase B)
+- [lang-events](./lang-events.md)
+- [lang-standard-variables](./lang-standard-variables.md)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Simple API

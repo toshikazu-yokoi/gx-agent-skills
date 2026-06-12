@@ -149,10 +149,10 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-operators` (module reference pending Phase B)
-- `lang-standard-variables` (module reference pending Phase B)
-- `lang-data` (module reference pending Phase B)
-- `lang-markdown` (module reference pending Phase B)
+- [lang-operators](./lang-operators.md)
+- [lang-standard-variables](./lang-standard-variables.md)
+- [lang-data](./lang-data.md)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Database-backed collection

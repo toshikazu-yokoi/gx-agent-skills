@@ -86,8 +86,8 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-functions` (module reference pending Phase B)
-- `lang-markdown` (module reference pending Phase B)
+- [lang-functions](./lang-functions.md)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Languages with constant keys

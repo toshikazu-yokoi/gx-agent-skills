@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gx-agent-skills/schema/language.schema.json",
+  "title": "GeneXus language module catalog entry (markdown-passthrough wrapper)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "source", "content"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^lang-[a-z0-9-]+$"},
+    "description": {"type": "string", "minLength": 10},
+    "source": {"type": "string", "pattern": "^nexa/references/common-[a-z0-9-]+\\.md$"},
+    "requires": {"type": "array", "items": {"type": "string", "pattern": "^lang-[a-z0-9-]+$"}},
+    "availability": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["productVersion"],
+          "properties": {
+            "productVersion": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "content": {"type": "string", "minLength": 100}
+  }
+}

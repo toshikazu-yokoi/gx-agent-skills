@@ -23,6 +23,14 @@ const objects = fs.readdirSync(objectsDir).filter((f) => f.endsWith(".yaml")).ma
   data: loadYaml(path.join(objectsDir, f)),
 }));
 const objectsById = new Map(objects.map((o) => [o.data.id, o.data]));
+const languageDir = path.join(ROOT, "catalog", "language");
+const languages = fs.existsSync(languageDir)
+  ? fs.readdirSync(languageDir).filter((f) => f.endsWith(".yaml")).map((f) => ({
+      sourcePath: rel(path.join(languageDir, f)),
+      data: loadYaml(path.join(languageDir, f)),
+    }))
+  : [];
+const langNames = new Set(languages.map((l) => l.data.name));
 const globalConstraints = loadYaml(path.join(ROOT, "catalog", "constraints", "global.yaml")).constraints;
 const modelingConstraints = loadYaml(path.join(ROOT, "catalog", "constraints", "modeling.yaml")).constraints;
 const outputRules = loadYaml(path.join(ROOT, "catalog", "artifacts", "output-rules.yaml"));
@@ -35,7 +43,22 @@ const GEN_NOTE = (src) =>
 console.log("Generating object references:");
 for (const o of objects) {
   if (o.data.generateReference === false) continue;
-  write(path.join(REFS, `object-${kebab(o.data.name)}.md`), renderObject(o.data, { objectsById, sourcePath: o.sourcePath }));
+  write(path.join(REFS, `object-${kebab(o.data.name)}.md`), renderObject(o.data, { objectsById, langNames, sourcePath: o.sourcePath }));
+}
+
+// ---- language module references ------------------------------------------------
+console.log("Generating language module references:");
+for (const l of languages) {
+  const lines = [GEN_NOTE(l.sourcePath), "---", `name: ${l.data.name}`, `description: ${l.data.description}`, "---", ""];
+  if (l.data.availability) {
+    lines.push("# AVAILABILITY", `- ProductVersion: \`${l.data.availability.productVersion}\``, "");
+  }
+  lines.push(l.data.content.replace(/\n$/, ""));
+  if (l.data.requires?.length) {
+    lines.push("", "# RELATED MODULES");
+    for (const r of l.data.requires) lines.push(`- [${r}](./${r}.md)`);
+  }
+  write(path.join(REFS, `${l.data.name}.md`), lines.join("\n"));
 }
 
 // ---- global constraints reference -------------------------------------------

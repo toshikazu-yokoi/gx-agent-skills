@@ -135,13 +135,13 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-data` (module reference pending Phase B)
-- `lang-attribute-types` (module reference pending Phase B)
-- `lang-business-component` (module reference pending Phase B)
-- `lang-rules` (module reference pending Phase B)
-- `lang-events` (module reference pending Phase B)
-- `lang-standard-variables` (module reference pending Phase B)
-- `lang-markdown` (module reference pending Phase B)
+- [lang-data](./lang-data.md)
+- [lang-attribute-types](./lang-attribute-types.md)
+- [lang-business-component](./lang-business-component.md)
+- [lang-rules](./lang-rules.md)
+- [lang-events](./lang-events.md)
+- [lang-standard-variables](./lang-standard-variables.md)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Simple Transaction

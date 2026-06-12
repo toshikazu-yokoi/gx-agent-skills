@@ -56,7 +56,7 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-markdown` (module reference pending Phase B)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Knowledge Base object inventory

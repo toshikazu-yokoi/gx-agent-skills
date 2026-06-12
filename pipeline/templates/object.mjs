@@ -4,7 +4,7 @@ export function kebab(name) {
 }
 
 export function renderObject(obj, ctx) {
-  const { objectsById, sourcePath } = ctx;
+  const { objectsById, langNames, sourcePath } = ctx;
   const lines = [];
   const fence = "~~~";
 
@@ -71,7 +71,9 @@ export function renderObject(obj, ctx) {
   if (obj.requires?.length) {
     lines.push("# REQUIRES");
     lines.push("Load these language modules together with this reference:");
-    for (const r of obj.requires) lines.push(`- \`${r}\` (module reference pending Phase B)`);
+    for (const r of obj.requires) {
+      lines.push(langNames?.has(r) ? `- [${r}](./${r}.md)` : `- \`${r}\` (module reference pending)`);
+    }
     lines.push("");
   }
 

@@ -113,8 +113,8 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-formulas` (module reference pending Phase B)
-- `lang-markdown` (module reference pending Phase B)
+- [lang-formulas](./lang-formulas.md)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Order count per customer

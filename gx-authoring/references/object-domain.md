@@ -79,11 +79,11 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-data-types` (module reference pending Phase B)
-- `lang-enum-domain` (module reference pending Phase B)
-- `lang-data-picture` (module reference pending Phase B)
-- `lang-semantic-types` (module reference pending Phase B)
-- `lang-markdown` (module reference pending Phase B)
+- [lang-data-types](./lang-data-types.md)
+- [lang-enum-domain](./lang-enum-domain.md)
+- [lang-data-picture](./lang-data-picture.md)
+- [lang-semantic-types](./lang-semantic-types.md)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Simple numeric domain

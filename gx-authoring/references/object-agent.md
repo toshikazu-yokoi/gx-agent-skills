@@ -106,9 +106,9 @@ All rules in [global-constraints](./global-constraints.md) apply in full.
 
 # REQUIRES
 Load these language modules together with this reference:
-- `lang-rules` (module reference pending Phase B)
-- `lang-agent-invocation` (module reference pending Phase B)
-- `lang-markdown` (module reference pending Phase B)
+- [lang-rules](./lang-rules.md)
+- [lang-agent-invocation](./lang-agent-invocation.md)
+- [lang-markdown](./lang-markdown.md)
 
 # EXAMPLES
 ## Example 1: Simple Agent
