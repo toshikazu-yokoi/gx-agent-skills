@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  catalog:
+    name: Catalog validation and regen check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Validate catalog
+        run: npm run validate
+      - name: Regenerate and verify no drift
+        run: |
+          npm run build
+          git diff --exit-code || {
+            echo "::error::Generated output does not match the catalog. Run 'npm run build' and commit the result."
+            exit 1
+          }
+
+  examples:
+    name: Validate examples with gxnext
+    runs-on: ubuntu-latest
+    # Tool spec unconfirmed in Phase A — failures are surfaced but do not block merges yet.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: npm ci
+      - name: Install gxnext CLI
+        run: dotnet tool install --global GeneXus.Next.CLI
+      - name: Validate fixture examples
+        run: npm run examples

@@ -1,0 +1,47 @@
+Transaction Order
+{
+	OrderId* [ DataType = 'Numeric(10.0)', Autonumber = 'True' ]
+	CustomerId []
+	CustomerName []
+	OrderDate [ DataType = 'Date' ]
+	OrderTotal
+	[
+		DataType = 'Numeric(10.2)',
+		Formula = 'Sum(OrderLineTotal)'
+	]
+	OrderLastLine [ DataType = 'Numeric(10.0)' ]
+
+	OrderLine
+	{
+		OrderLineId* [ DataType = 'Numeric(10.0)' ]
+		ProductId []
+		ProductName []
+		OrderLineQuantity [ DataType = 'Numeric(5.0)' ]
+		OrderLineUnitPrice [ DataType = 'Numeric(10.2)' ]
+		OrderLineTotal
+		[
+			DataType = 'Numeric(10.2)',
+			Formula = 'OrderLineQuantity * OrderLineUnitPrice'
+		]
+	}
+
+	#Rules
+		Default(OrderDate, Today());
+		Serial(OrderLineId, OrderLastLine, 1);
+	#End
+
+	#Events
+		Event After Trn
+			If &Mode = TrnMode.Insert
+				msg(format(!"[INFO] Inserted: %1", OrderId), status)
+			EndIf
+		EndEvent
+	#End
+
+	#Variables
+	#End
+
+	#Properties
+		BusinessComponent = true
+	#End
+}

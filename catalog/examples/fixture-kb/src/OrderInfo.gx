@@ -1,0 +1,67 @@
+SDT OrderInfo
+{
+	OrderInfo
+	{
+		OrderId
+		[
+			Description = 'Order identifier',
+			DataType = 'Numeric(10.0)'
+		]
+		OrderDate
+		[
+			Description = 'Order date',
+			DataType = 'Date'
+		]
+		CustomerId
+		[
+			Description = 'Customer identifier',
+			DataType = 'Numeric(10.0)'
+		]
+		CustomerName
+		[
+			Description = 'Customer full name',
+			DataType = 'VarChar(128)'
+		]
+
+		OrderItems
+		[
+			Collection = 'True'
+		]
+		{
+			ProductId
+			[
+				Description = 'Product identifier',
+				DataType = 'Numeric(10.0)'
+			]
+			ProductName
+			[
+				Description = 'Product name',
+				DataType = 'VarChar(128)'
+			]
+			Quantity
+			[
+				Description = 'Ordered quantity',
+				DataType = 'Numeric(5.0)'
+			]
+			UnitPrice
+			[
+				Description = 'Unit price of the product',
+				DataType = 'Numeric(10.2)'
+			]
+			LineTotal
+			[
+				Description = 'Total amount for the line',
+				DataType = 'Numeric(10.2)'
+			]
+		}
+
+		OrderTotal
+		[
+			Description = 'Total amount of the order',
+			DataType = 'Numeric(10.2)'
+		]
+	}
+
+	#Properties
+	#End
+}

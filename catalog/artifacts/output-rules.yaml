@@ -1,0 +1,83 @@
+# Output contract: directory tree semantics, category routing, path resolution, artifact set.
+# Expanded into gx-authoring/references/output.md
+directories:
+  - {pattern: "src/", meaning: "Root Module directory; all exported artifacts live under it"}
+  - {pattern: "ref/", meaning: "Package directory exposing read-only Module object references"}
+  - {pattern: "<name>/", meaning: "Module directory"}
+  - {pattern: "@<name>/", meaning: "Folder directory"}
+  - {pattern: "#<name>/", meaning: "Category directory"}
+directoryRules:
+  - "The Root Module follows the same artifact rules as any other Module object"
+  - "ref/ is read-only: never update, regenerate, or extend contained objects; consider only fully-qualified names and signatures"
+  - "Category directories must exist only under a Module object (Root Module included), never under a Folder object"
+  - "Each name binds to a single object under a category directory"
+categories:
+  rootLevel:
+    - {name: "#preferences", contains: "Model configuration (KB, Versions, Environments)"}
+    - {name: "#attributes", contains: "Attribute artifacts"}
+    - {name: "#tables", contains: "Physical Table and related Index artifacts"}
+    - {name: "#subtypes", contains: "SubTypeGroup artifacts aliasing Attribute groups"}
+    - {name: "#categories", contains: "Category artifacts"}
+    - {name: "#localization", contains: "Language artifacts"}
+    - {name: "#themes", contains: "Theme artifacts"}
+    - {name: "#documentation", contains: "Document artifacts for KB documentation"}
+  moduleLevel:
+    - {name: "#dataviews", contains: "DataView artifacts"}
+    - {name: "#domains", contains: "Domain artifacts"}
+    - {name: "#images", contains: "Image artifacts"}
+    - {name: "#files", contains: "File artifacts"}
+    - {name: "#designsystems", contains: "DesignSystem artifacts"}
+    - {name: "#patterns", contains: "Pattern-specific artifacts"}
+pathResolution:
+  order:
+    - "Start at the src/ directory"
+    - "Append every parent Module as <name>/ directory"
+    - "Then either append every parent Folder as @<name>/ directory, or append the category directory if the object type requires one"
+    - "Create the target artifacts in the resulting directory"
+  patterns:
+    - "src/[<module-1>/...][@<folder-1>/...]  (uncategorized)"
+    - "src/[<module-1>/...]#<category>/  (categorized)"
+  rules:
+    - "Resolve category directories to the nearest allowed Module path"
+    - "Resolve the containing Module before appending any category directory"
+    - "Apply rooted or containment restrictions from the object reference"
+artifactSet:
+  - name: main
+    pattern: "<name>.gx"
+    rules:
+      - "Never encode segments in the file name using dot notation"
+      - "Infer object type from the file content header"
+  - name: local
+    pattern: "<name>.local.*.gx"
+    rules:
+      - "Model definitions only; typically listed in .gitignore"
+      - "Must include properties with Scope set to .local; may override or extend the main file definition"
+  - name: properties
+    pattern: "module.toml"
+    rules:
+      - "Module objects only; keep #Properties inline in the .gx main artifact by default"
+      - "Forbid duplicate property definitions across artifacts"
+  - name: documentation
+    pattern: "README.md (Module) | <name>.doc.md (other objects)"
+    rules:
+      - "The #Documentation section in object syntax is reference-only; its content goes to the external .md file"
+      - "Forbid #Documentation definition inside the .gx main file"
+  - name: layout
+    pattern: "<name>.report.xml (Procedure) | <name>.web.xml (WebPanel, WebComponent, MasterPage) | <name>.panel.xml (Panel, MasterPanel)"
+    rules:
+      - "Derive the supported layout family from the object type; for Stencil, derive the family from the consuming context (open question inherited from the source — verify against product behavior)"
+      - "The #Layout section in object syntax is reference-only; its content goes to the external .xml file"
+      - "Forbid #Layout definition inside the .gx main file"
+globalRules:
+  - "Output path resolution governs artifact selection"
+  - "Never override object syntax or completeness rules; allow only stricter object-specific rules"
+  - "Keep one canonical artifact set per target and keep path resolution deterministic"
+  - "Never create extra files for other object sections"
+examples:
+  - "Root Module definition -> src/module.toml, src/README.md"
+  - "Commerce module -> src/Commerce/module.toml, src/Commerce/README.md"
+  - "Customer object in Root Module -> src/Customer.gx, src/Customer.doc.md"
+  - "MonthlySales in Reports folder of Sales module -> src/Sales/@Reports/MonthlySales.gx (+ .doc.md)"
+  - "CustomerStatus domain in Sales module -> src/Sales/#domains/CustomerStatus.gx (+ .doc.md)"
+  - "InvoiceReport procedure with report layout -> src/Reports/InvoiceReport.gx, .doc.md, .report.xml"
+  - "KB model files -> src/#preferences/MyKB.kb.gx, NETSQLServer.env.gx, NETSQLServer.local.env.gx"

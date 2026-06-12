@@ -1,0 +1,22 @@
+Transaction Product
+{
+	ProductId* [ DataType = 'Numeric(10.0)', Autonumber = 'True' ]
+	ProductName! [ DataType = 'VarChar(128)' ]
+	ProductPrice [ DataType = 'Numeric(10.2)' ]
+	ProductStock [ DataType = 'Numeric(5.0)' ]
+
+	#Rules
+		Error("Product price must be positive") IF ProductPrice <= 0;
+		Default(ProductStock, 0);
+	#End
+
+	#Events
+	#End
+
+	#Variables
+	#End
+
+	#Properties
+		BusinessComponent = true
+	#End
+}

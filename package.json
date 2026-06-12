@@ -1,0 +1,18 @@
+{
+  "name": "gx-agent-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Catalog-driven AI agent skills for GeneXus development",
+  "license": "Apache-2.0",
+  "scripts": {
+    "validate": "node pipeline/validate-catalog.mjs",
+    "build": "node pipeline/generate.mjs",
+    "examples": "node pipeline/validate-examples.mjs",
+    "check": "npm run validate && npm run build && npm run examples"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "yaml": "^2.6.0"
+  }
+}

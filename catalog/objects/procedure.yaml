@@ -1,0 +1,210 @@
+id: OBJ-PRC
+name: Procedure
+abbreviations: [PRC]
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Executable code for business logic, data manipulation, and service implementation
+useWhen:
+  - Implement server-side business logic or batch data manipulation (CRUD over Transaction tables)
+  - Implement service operations, referenced from an API object by default or exposed as a Web Service when explicitly requested
+  - Generate printed reports (PDF output) using Print commands with a declarative #Layout section
+  - Build command-line main programs (MainProgram = true, CallProtocol = "Command Line")
+definition: |
+  A `Procedure` object (or `PRC`) contains executable code for business logic, data manipulation,
+  and service implementation.
+
+  Its body holds procedural code (`For each`, `New`, `Sub`, `Do`, object calls, etc.), complemented by
+  business rules (`parm`, `error`, `default`, etc.), conditional rules (`when` clauses), variable
+  definitions, an optional report layout, object properties (TOML syntax), and documentation.
+
+  **Attribute parameters.** PK/FK attributes can be passed directly in the `parm` rule (without `&`)
+  as `in:` parameters to create an implicit navigation context: the attribute becomes instantiated
+  with the received value and every `For each` automatically filters by it, with no explicit `Where`
+  needed. Attributes must never be `out:` or `inout:` parameters.
+
+  **Web service exposure.** By default a Procedure is referenced from an API object; only when
+  explicitly requested is it configured as a Web Service (`Expose as Web Service` property enabled
+  plus `Web Service Protocol` set to the requested protocol).
+
+  **Embedded native code.** Target-specific code can be embedded with `JAVA` / `CSHARP` directives
+  (one per line) using `[!&Var!]` syntax to reference GeneXus variables. Use only when strictly
+  required for exceptional generator-specific logic.
+
+  **Report layout.** A declarative XML-based schema used in the `#Layout` section when the source
+  uses `Print`, `Header`, or `Footer`. Hierarchy: `layout` root, then one `printBlock` band per
+  printed section (its `name` matches the `Print` command), then report controls (`label`,
+  `attribute`, `image`, `line`, `rectangle`) with position/size, font, color, border, alignment,
+  format, and word-wrap attributes. When the `Output_File` rule is used, the `Print` command is
+  required and the object must set `MainProgram = true` with `CallProtocol = "HTTP"`.
+syntax:
+  grammar: |
+    Procedure <name>
+    {
+    	<code>
+
+    	#Rules
+    		<rules>
+    	#End
+
+    	#Conditions
+    		<conditions>
+    	#End
+
+    	#Variables
+    		<variables>
+    	#End
+
+    	#Layout
+    		<layout>
+    	#End
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter
+    - `<code>`: Procedural code (For each, New, Sub, calls, etc.)
+    - `<rules>`: Business rules (parm, error, default, etc.)
+    - `<conditions>`: Conditional rules with when clauses
+    - `<variables>`: Variable definitions with `DataType`
+    - `<layout>`: Optional report layout definition; only when using `Print`, `Header`, or `Footer`
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation; exported to the external `.doc.md` artifact
+  sections:
+    - {name: "#Rules", required: true}
+    - {name: "#Conditions", required: true}
+    - {name: "#Variables", required: true}
+    - {name: "#Layout", required: false}
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+execution: |
+  Running a generated main Procedure is done via the OS command line for the target environment,
+  NOT via gxnext or MCP tooling. Direct command-line execution is possible after build
+  (specification, generation, and compilation) using the target environment runtime.
+
+  Requires:
+  - `MainProgram = true`
+  - `CallProtocol = "Command Line"`
+
+  Working directory resolution in order:
+  1. Read `src/#preferences/<ver-name>.kb.gx` file
+  2. Read `CurrentEnvironment` (from `<ver-name>.local.kb.gx` override when present) as `<env-name>`
+  3. Read `src/#preferences/<env-name>.env.gx` file
+  4. Get the `TargetPath` property value as `<target-path>`
+  5. Navigate to `<kb-root>/<target-path>/web` as working directory
+
+  ## JAVA environment
+  ~~~
+  java -cp "build/classes/java/main;build/resources/main;lib/*;build/dependency/*" com.<package>.<prc-name>
+  ~~~
+  Where `<package>` is derived from `gradle.properties` (`JAVA_PACKAGE_NAME_FOLDER`, replacing `\` with `.`)
+  and `<prc-name>` is the Procedure name in lowercase. On Unix/Linux use `:` instead of `;` as
+  classpath separator.
+
+  ## .NET environment
+  ~~~
+  dotnet ./bin/a<prc-name>.dll
+  ~~~
+  GeneXus prefixes the assembly with `a`; e.g. `LoadTestData` -> `aloadtestdata.dll`.
+constraints:
+  - {id: CON-PRC-001, rule: "Define parameters with the Parm rule using in:, out:, inout: accessors"}
+  - {id: CON-PRC-002, rule: "Use For each exclusively for data filtering, never for navigating or linking tables (SQL JOINs are invalid)"}
+  - {id: CON-PRC-003, rule: "Choose CRUD strategy by Transaction definition: use Business Components only if the transaction has BC enabled; use For each / New / Delete commands otherwise"}
+  - {id: CON-PRC-004, rule: "Include standard variables according to procedure context; for DB/runtime error handling, include the procedure error variables from the standard variables reference"}
+  - {id: CON-PRC-005, rule: "When the Output_File rule is used, require Print command usage and set MainProgram = true with CallProtocol = \"HTTP\""}
+  - {id: CON-PRC-006, rule: "Include a /* signature */ comment for each Sub definition"}
+  - {id: CON-PRC-007, rule: "Invoke subroutines via the Do command without parameters; subroutines share the procedure's variables"}
+  - {id: CON-PRC-008, rule: "Pass PK/FK attributes directly in parm (without &) only as in: parameters for implicit navigation context; never define attributes as out: or inout: parameters"}
+  - {id: CON-PRC-009, rule: "When an attribute parameter is received, rely on the implicit For each filter; do not add a redundant explicit Where on that attribute"}
+  - {id: CON-PRC-010, rule: "For web service exposure, reference the procedure from an API object by default; enable Expose as Web Service plus Web Service Protocol only when explicitly requested"}
+  - {id: CON-PRC-011, rule: "Embedded native code supports only JAVA and CSHARP directives, one per line, using [!&Var!] syntax to embed GeneXus variables; apply it only when strictly required"}
+  - {id: CON-PRC-012, rule: "Command-line execution requires MainProgram = true and CallProtocol = \"Command Line\""}
+  - {id: CON-PRC-013, rule: "Define #Layout only when the source uses Print, Header, or Footer; declare one printBlock per printed section with name matching the Print command"}
+  - {id: CON-PRC-014, rule: "In report layout XML: numeric values carry no unit suffix; colors are hex #RRGGBB or Transparent with no alpha; escape XML special characters"}
+  - {id: CON-PRC-015, rule: "Format report layout XML with tab indentation only; indent attributes one tab deeper than the element; expand element tags as multiline when more than two attributes, one attribute per line"}
+bestPractices:
+  - "Prefer referencing the procedure from an API object over direct Web Service exposure"
+  - "Prefer attribute parameters for PK/FK inputs so every For each filters implicitly, avoiding explicit Where clauses"
+  - "Issue Commit after data-modifying For each blocks"
+  - "Use embedded native code only as a last resort for logic that cannot be expressed in GeneXus code"
+  - "Document each Sub's implicit inputs and outputs in its /* signature */ comment, since Do passes no parameters"
+requires:
+  - lang-commands
+  - lang-business-component
+  - lang-standard-variables
+  - lang-markdown
+artifacts:
+  category: null
+  files: ["<name>.gx", "<name>.doc.md", "<name>.report.xml (only when the procedure defines a report layout)"]
+examples:
+  - id: EX-PRC-001
+    title: Create with New command
+    description: Simple data procedure inserting a record with the New command
+    files:
+      - path: "src/AddProduct.gx"
+        content: |
+          Procedure AddProduct
+          {
+          	New
+          		ProductName = &Name
+          		ProductDescription = &Description
+          	EndNew
+
+          	#Rules
+          		parm(in: &Name, in: &Description);
+          	#End
+
+          	#Conditions
+          	#End
+
+          	#Variables
+          		Name [ DataType = 'Attribute:ProductName' ]
+          		Description [ DataType = 'Attribute:ProductDescription' ]
+          	#End
+
+          	#Properties
+          	#End
+          }
+  - id: EX-PRC-002
+    title: Query with parameters and For each
+    description: Filters customers with For each and returns a collection output parameter
+    files:
+      - path: "src/ListCustomers.gx"
+        content: |
+          Procedure ListCustomers
+          {
+          	For each Customer
+          		Where CustomerActive
+          		&Customer = new()
+          		&Customer.CustomerId = CustomerId
+          		&Customer.CustomerName = CustomerName
+          		&Customer.CustomerEmail = CustomerEmail
+          		&Customers.Add(&Customer)
+          	EndFor
+
+          	#Rules
+          		parm(out: &Customers);
+          	#End
+
+          	#Conditions
+          	#End
+
+          	#Variables
+          		Customers [ DataType = 'CustomerData', Collection = 'True' ]
+          		Customer [ DataType = 'CustomerData' ]
+          	#End
+
+          	#Properties
+          	#End
+          }
+relatedObjects: [OBJ-TRN, OBJ-SDT, OBJ-DPR]
+openQuestions:
+  - "Commit usage is inconsistent in the source (update examples include Commit, create examples omit it); canonical commit policy unstated"
+  - "The Sub signature comment format is shown only by example, not formally specified"
+  - "Collection Add() pattern rewritten to item-instance style; original multi-argument Add() signature was undefined in the source — verify against gxnext validate"

@@ -1,0 +1,26 @@
+Procedure ListCustomers
+{
+	For each Customer
+		Where CustomerActive
+		&Customer = new()
+		&Customer.CustomerId = CustomerId
+		&Customer.CustomerName = CustomerName
+		&Customer.CustomerEmail = CustomerEmail
+		&Customers.Add(&Customer)
+	EndFor
+
+	#Rules
+		parm(out: &Customers);
+	#End
+
+	#Conditions
+	#End
+
+	#Variables
+		Customers [ DataType = 'CustomerData', Collection = 'True' ]
+		Customer [ DataType = 'CustomerData' ]
+	#End
+
+	#Properties
+	#End
+}

@@ -1,0 +1,206 @@
+id: OBJ-SDT
+name: StructuredDataType
+abbreviations: [SDT]
+generateReference: true
+availability: null
+legacyReplacement: null
+purpose: Compound data type grouping members, sub-items, and collections for data transfer and manipulation
+useWhen:
+  - Grouping related fields into a single reusable compound structure
+  - Modeling repeated groups of data as collections (lists of items)
+  - Defining nested substructures (sub-items) inside a parent structure
+  - Typing variables in Procedures or Transactions with structured data
+  - Serializing structured data (e.g. to JSON) for data transfer
+definition: |
+  A `Structured Data Type` object (or `SDT`) is a compound type that groups members of other
+  types and collections.
+
+  The object body contains a root item (typically named the same as the SDT) holding member
+  definitions and optional nested sub-items. Any item or member may be marked as a collection
+  via the `Collection` property (only written when `True`). Each member is defined with a
+  mandatory `DataType` property and may carry the same complementary properties available to
+  `Attribute` definitions (e.g. `Description`).
+
+  An SDT can be used as a variable type in a Procedure or Transaction, and SDT instances
+  support serialization.
+syntax:
+  grammar: |
+    SDT <name>
+    {
+    	<item-name>
+    	[
+    		Collection = '<collection>'
+    	]
+    	{
+    		<member> | <sub-item>
+    	}
+
+    	#Properties
+    		<properties>
+    	#End
+
+    	#Documentation
+    		<documentation>
+    	#End
+    }
+
+    // Member syntax
+    <member-name>
+    [
+    	Description = '<description>',
+    	DataType = '<type>',
+    	Collection = '<collection>',
+    	<complement>
+    ]
+  where: |
+    - `<name>`: Object name using alphanumeric or underscore, starting with letter
+    - `<item-name>`: Item name (typically same as `<name>`)
+    - `<member>`: Member definition with `DataType` property
+    - `<sub-item>`: Nested substructure following `<item-name>` syntax
+    - `<collection>`: True if item/member is collection, False otherwise (omit brackets if False)
+    - `<member-name>`: Member name using alphanumeric or underscore, starting with letter
+    - `<description>`: Purpose of member (optional but recommended)
+    - `<type>`: Mandatory data type; resolve via the canonical Data Type Priority (defined in lang-data)
+    - `<complement>`: Other relevant properties (same as `Attribute` available properties)
+    - `<properties>`: Optional object properties in TOML syntax
+    - `<documentation>`: Optional object documentation; exported to the external `.doc.md` artifact, never inline in `.gx`
+  sections:
+    - {name: "#Properties", required: true}
+    - {name: "#Documentation", required: false}
+constraints:
+  - {id: CON-SDT-001, rule: "Check SDT existence before updating it"}
+  - {id: CON-SDT-002, rule: "Write one member per line and use tabs for indentation"}
+  - {id: CON-SDT-003, rule: "Every member must have the DataType property"}
+  - {id: CON-SDT-004, rule: "Name the root item the same as the SDT name"}
+  - {id: CON-SDT-005, rule: "Write the Collection property only when its value is True; omit the property (and its brackets, if otherwise empty) when False"}
+  - {id: CON-SDT-006, rule: "Member names must start with a letter and use only alphanumeric characters or underscore"}
+  - {id: CON-SDT-007, rule: "Nested sub-items follow the same syntax as the root item"}
+  - {id: CON-SDT-008, rule: "When choosing a member DataType, follow the canonical Data Type Priority (defined in lang-data)"}
+  - {id: CON-SDT-009, rule: "Never duplicate member names within an SDT, including across its sub-items"}
+  - {id: CON-SDT-010, rule: "An SDT may be used as a variable type in Procedure or Transaction objects (declare the variable DataType as the SDT name; use '<SdtName>.<ItemName>' for nested collection item types)"}
+  - {id: CON-SDT-011, rule: "SDTs support serialization (e.g. ToJson()); keep structures serializable"}
+bestPractices:
+  - "Define the Description property on every member to document its purpose"
+  - "Prefer Attribute or Domain references over raw built-in types when a member shares meaning with an existing definition"
+  - "Reuse existing SDTs as member types (structured reference) instead of redefining equivalent substructures"
+  - "Use nested sub-items for one-to-one groupings and Collection = 'True' items for repeated groups"
+  - "Use concise meaningful names without cryptic abbreviations"
+requires:
+  - lang-data
+  - lang-markdown
+artifacts:
+  category: null
+  files: ["<name>.gx", "<name>.doc.md"]
+examples:
+  - id: EX-SDT-001
+    title: Flat SDT
+    description: Simple flat structure grouping customer fields with domain references
+    files:
+      - path: "src/CustomerData.gx"
+        content: |
+          SDT CustomerData
+          {
+          	CustomerData
+          	{
+          		CustomerId
+          		[
+          			Description = 'Customer identifier',
+          			DataType = 'Numeric(10.0)'
+          		]
+          		CustomerName
+          		[
+          			Description = 'Customer full name',
+          			DataType = 'VarChar(128)'
+          		]
+          		CustomerEmail
+          		[
+          			Description = 'Customer email address',
+          			DataType = 'Email, GeneXus'
+          		]
+          		CustomerPhone
+          		[
+          			Description = 'Customer phone number',
+          			DataType = 'Phone, GeneXus'
+          		]
+          	}
+
+          	#Properties
+          	#End
+          }
+  - id: EX-SDT-002
+    title: SDT with nested collection
+    description: Order header with a nested OrderItems collection of line items
+    files:
+      - path: "src/OrderInfo.gx"
+        content: |
+          SDT OrderInfo
+          {
+          	OrderInfo
+          	{
+          		OrderId
+          		[
+          			Description = 'Order identifier',
+          			DataType = 'Numeric(10.0)'
+          		]
+          		OrderDate
+          		[
+          			Description = 'Order date',
+          			DataType = 'Date'
+          		]
+          		CustomerId
+          		[
+          			Description = 'Customer identifier',
+          			DataType = 'Numeric(10.0)'
+          		]
+          		CustomerName
+          		[
+          			Description = 'Customer full name',
+          			DataType = 'VarChar(128)'
+          		]
+
+          		OrderItems
+          		[
+          			Collection = 'True'
+          		]
+          		{
+          			ProductId
+          			[
+          				Description = 'Product identifier',
+          				DataType = 'Numeric(10.0)'
+          			]
+          			ProductName
+          			[
+          				Description = 'Product name',
+          				DataType = 'VarChar(128)'
+          			]
+          			Quantity
+          			[
+          				Description = 'Ordered quantity',
+          				DataType = 'Numeric(5.0)'
+          			]
+          			UnitPrice
+          			[
+          				Description = 'Unit price of the product',
+          				DataType = 'Numeric(10.2)'
+          			]
+          			LineTotal
+          			[
+          				Description = 'Total amount for the line',
+          				DataType = 'Numeric(10.2)'
+          			]
+          		}
+
+          		OrderTotal
+          		[
+          			Description = 'Total amount of the order',
+          			DataType = 'Numeric(10.2)'
+          		]
+          	}
+
+          	#Properties
+          	#End
+          }
+relatedObjects: [OBJ-TRN, OBJ-PRC, OBJ-DPR]
+openQuestions:
+  - "Source duplicates the Data Type Priority as a 4-level list, contradicting the canonical 5-level rule in common-data.md; this catalog defers to lang-data instead of restating the list"
+  - "Source does not state whether multiple root items are allowed; assumed single root item per SDT"

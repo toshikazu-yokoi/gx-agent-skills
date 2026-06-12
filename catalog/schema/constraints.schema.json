@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gx-agent-skills/schema/constraints.schema.json",
+  "title": "Shared constraints catalog (global / modeling)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["constraints"],
+  "properties": {
+    "constraints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "group", "rule"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^CON-(GLB|MDL)-\\d{3}$"},
+          "group": {"type": "string", "pattern": "^[a-z-]+$"},
+          "rule": {"type": "string", "minLength": 10},
+          "examples": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["bad", "good"],
+            "properties": {
+              "bad": {"type": "string"},
+              "good": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

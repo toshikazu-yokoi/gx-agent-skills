@@ -1,0 +1,22 @@
+Procedure AddProduct
+{
+	New
+		ProductName = &Name
+		ProductDescription = &Description
+	EndNew
+
+	#Rules
+		parm(in: &Name, in: &Description);
+	#End
+
+	#Conditions
+	#End
+
+	#Variables
+		Name [ DataType = 'Attribute:ProductName' ]
+		Description [ DataType = 'Attribute:ProductDescription' ]
+	#End
+
+	#Properties
+	#End
+}

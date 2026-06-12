@@ -1,0 +1,95 @@
+# Global syntax and coding constraints — expanded into gx-authoring/references/global-constraints.md
+# Each rule is defined ONCE here; object catalogs reference them via appliesConstraints or rely on
+# the generated global-constraints.md being loaded alongside every object reference.
+constraints:
+  - id: CON-GLB-001
+    group: structure
+    rule: "Write the body block `{...}` with one-tab indented content"
+  - id: CON-GLB-002
+    group: structure
+    rule: "Write section blocks `#<name>...#End` with extra-tab indented content; sections may appear in any order; yield all sections defined by the object syntax, even if empty, unless a section is explicitly excluded by the object reference"
+  - id: CON-GLB-003
+    group: structure
+    rule: "Write properties blocks `[...]` inline or multiline with extra-tab indented content"
+  - id: CON-GLB-004
+    group: structure
+    rule: "Indent code with tabs; never with whitespaces"
+  - id: CON-GLB-005
+    group: structure
+    rule: "Follow formatting conventions from the provided examples"
+  - id: CON-GLB-006
+    group: definition
+    rule: "Prefer semantically compatible reuse before creating new definitions"
+  - id: CON-GLB-007
+    group: definition
+    rule: "Define the Description property on all supported objects, attributes, variables, members, and parameters"
+  - id: CON-GLB-008
+    group: definition
+    rule: "Follow the canonical Data Type Priority when defining any DataType value (see modeling constraints)"
+  - id: CON-GLB-009
+    group: definition
+    rule: "Ensure the standard variables baseline unless explicitly restricted"
+  - id: CON-GLB-010
+    group: statements
+    rule: "Use positional arguments only for object calls; named arguments are forbidden"
+  - id: CON-GLB-011
+    group: statements
+    rule: "Use semicolons only in rules, conditions, and orders; never on assignments or commands"
+  - id: CON-GLB-012
+    group: statements
+    rule: "Write one statement per line"
+  - id: CON-GLB-013
+    group: literals
+    rule: "Forbid non-syntactic characters in assigned values: emojis, control characters, Unicode escapes, curly quotes"
+  - id: CON-GLB-014
+    group: naming
+    rule: "Forbid cryptic abbreviations"
+    examples: {bad: "CstTrx", good: "CustomerTransaction"}
+  - id: CON-GLB-015
+    group: naming
+    rule: "Forbid transaction-qualified attribute names"
+    examples: {bad: "User.UserId", good: "UserId"}
+  - id: CON-GLB-016
+    group: literals
+    rule: "Forbid verbatim string literals"
+    examples: {bad: "\"\"\"Hello\"\"\"", good: "!\"Hello\""}
+  - id: CON-GLB-017
+    group: literals
+    rule: "Forbid escaped quote delimiters in literals"
+    examples: {bad: "\\\"message\\\"", good: "\"message\""}
+  - id: CON-GLB-018
+    group: literals
+    rule: "Forbid escape characters in literals; compose with chr() and Newline() instead"
+    examples: {bad: "!\"\\t•X\\n\"", good: "chr(9) + !\"•X\" + Newline()"}
+  - id: CON-GLB-019
+    group: literals
+    rule: "Forbid apostrophes in literals; rephrase the text"
+    examples: {bad: "\"User's name\"", good: "\"Name of the user\""}
+  - id: CON-GLB-020
+    group: literals
+    rule: "Forbid the ! prefix in translatable literals"
+    examples: {bad: "!\"APP_SAVE\"", good: "\"APP_SAVE\""}
+  - id: CON-GLB-021
+    group: literals
+    rule: "Use the ! prefix for non-translatable literals only"
+    examples: {bad: "\"www.example.com\"", good: "!\"www.example.com\""}
+  - id: CON-GLB-022
+    group: literals
+    rule: "Use enum domain dot notation only; never raw underlying values or literal stand-ins"
+    examples: {bad: "!\"COSMETICS\"", good: "ProductCategoryType.Cosmetics"}
+  - id: CON-GLB-023
+    group: properties
+    rule: "Define all properties in .gx files using PascalCase without quotes around the property name"
+    examples: {bad: "\"Maximum numeric length\"", good: "MaximumNumericLength"}
+  - id: CON-GLB-024
+    group: properties
+    rule: "Use single quotes for all property values inside `[...]` blocks"
+  - id: CON-GLB-025
+    group: safety
+    rule: "Forbid UI-related object changes when Backend Only is enabled in the *.kb.gx file"
+  - id: CON-GLB-026
+    group: safety
+    rule: "Read and write object properties via .gx files only; never use tools for that purpose"
+  - id: CON-GLB-027
+    group: safety
+    rule: "Sync changes after any .gx file modification (validate and import; see gx-kb task-validate-import)"

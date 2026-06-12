@@ -1,0 +1,38 @@
+[
+  {
+    "id": "EX-PRC-001",
+    "object": "OBJ-PRC",
+    "title": "Create with New command",
+    "file": "catalog/examples/fixture-kb/src/AddProduct.gx"
+  },
+  {
+    "id": "EX-PRC-002",
+    "object": "OBJ-PRC",
+    "title": "Query with parameters and For each",
+    "file": "catalog/examples/fixture-kb/src/ListCustomers.gx"
+  },
+  {
+    "id": "EX-SDT-001",
+    "object": "OBJ-SDT",
+    "title": "Flat SDT",
+    "file": "catalog/examples/fixture-kb/src/CustomerData.gx"
+  },
+  {
+    "id": "EX-SDT-002",
+    "object": "OBJ-SDT",
+    "title": "SDT with nested collection",
+    "file": "catalog/examples/fixture-kb/src/OrderInfo.gx"
+  },
+  {
+    "id": "EX-TRN-001",
+    "object": "OBJ-TRN",
+    "title": "Simple Transaction",
+    "file": "catalog/examples/fixture-kb/src/Product.gx"
+  },
+  {
+    "id": "EX-TRN-002",
+    "object": "OBJ-TRN",
+    "title": "Transaction with Sublevel",
+    "file": "catalog/examples/fixture-kb/src/Order.gx"
+  }
+]

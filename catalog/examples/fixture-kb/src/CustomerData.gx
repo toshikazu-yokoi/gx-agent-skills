@@ -1,0 +1,29 @@
+SDT CustomerData
+{
+	CustomerData
+	{
+		CustomerId
+		[
+			Description = 'Customer identifier',
+			DataType = 'Numeric(10.0)'
+		]
+		CustomerName
+		[
+			Description = 'Customer full name',
+			DataType = 'VarChar(128)'
+		]
+		CustomerEmail
+		[
+			Description = 'Customer email address',
+			DataType = 'Email, GeneXus'
+		]
+		CustomerPhone
+		[
+			Description = 'Customer phone number',
+			DataType = 'Phone, GeneXus'
+		]
+	}
+
+	#Properties
+	#End
+}

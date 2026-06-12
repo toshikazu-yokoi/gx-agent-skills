@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gx-agent-skills/schema/object.schema.json",
+  "title": "GeneXus object catalog entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "generateReference", "purpose", "useWhen", "definition", "syntax", "constraints", "artifacts", "examples"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^OBJ-[A-Z]{2,5}$"},
+    "name": {"type": "string", "pattern": "^[A-Z][A-Za-z]+$"},
+    "abbreviations": {"type": "array", "items": {"type": "string"}},
+    "generateReference": {"type": "boolean"},
+    "availability": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["productVersion"],
+          "properties": {
+            "productVersion": {"type": "string", "pattern": "^(=|>=?|<=?)\\d+(\\.\\d+)*( (=|>=?|<=?)\\d+(\\.\\d+)*)*$"}
+          }
+        }
+      ]
+    },
+    "legacyReplacement": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["object", "note"],
+          "properties": {
+            "object": {"type": "string", "pattern": "^OBJ-[A-Z]{2,5}$"},
+            "note": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "docsUrl": {"type": "string", "format": "uri"},
+    "purpose": {"type": "string", "minLength": 10},
+    "useWhen": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "definition": {"type": "string", "minLength": 30},
+    "syntax": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grammar", "where", "sections"],
+      "properties": {
+        "grammar": {"type": "string"},
+        "where": {"type": "string"},
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "required"],
+            "properties": {
+              "name": {"type": "string", "pattern": "^#[A-Za-z]+$"},
+              "required": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    },
+    "execution": {"type": "string"},
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "rule"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^CON-[A-Z]{2,5}-\\d{3}$"},
+          "rule": {"type": "string", "minLength": 10}
+        }
+      }
+    },
+    "appliesConstraints": {"type": "array", "items": {"type": "string", "pattern": "^CON-(GLB|MDL)-\\d{3}$"}},
+    "bestPractices": {"type": "array", "items": {"type": "string"}},
+    "requires": {"type": "array", "items": {"type": "string", "pattern": "^lang-[a-z-]+$"}},
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "files"],
+      "properties": {
+        "category": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^#[a-z]+$"}]},
+        "files": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "description", "files"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^EX-[A-Z]{2,5}-\\d{3}$"},
+          "title": {"type": "string"},
+          "description": {"type": "string"},
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "content"],
+              "properties": {
+                "path": {"type": "string", "pattern": "^src/"},
+                "content": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "relatedObjects": {"type": "array", "items": {"type": "string", "pattern": "^OBJ-[A-Z]{2,5}$"}},
+    "openQuestions": {"type": "array", "items": {"type": "string"}}
+  }
+}

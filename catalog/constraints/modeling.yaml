@@ -1,0 +1,21 @@
+# Modeling principles — expanded into gx-authoring/references/global-constraints.md and the
+# gx-authoring SKILL.md generated section. Single source for rules the old skill duplicated.
+constraints:
+  - id: CON-MDL-001
+    group: data-types
+    rule: "Data Type Priority (canonical, 5 levels): Attribute > Domain > SDT > BusinessComponent > built-in. Use an existing Attribute when the element represents the same real-world concept; an existing Domain when it has a known reusable semantic meaning; an SDT or Business Component for structured data; a built-in type only when no additional semantics, formatting, or validation is required"
+  - id: CON-MDL-002
+    group: design
+    rule: "Follow a bottom-up design; derive objects from actual data and behavior needs"
+  - id: CON-MDL-003
+    group: design
+    rule: "Reuse an existing object when the purpose, meaning, and responsibility match the requirement; never create parallel or redundant objects with overlapping responsibility, meaning, or lifecycle"
+  - id: CON-MDL-004
+    group: design
+    rule: "Place reusable logic in Procedure objects and reusable data-loading logic in DataProvider objects; never duplicate logic across multiple objects"
+  - id: CON-MDL-005
+    group: translation
+    rule: "Write all translatable literals in the language specified by the KbLanguage property of the *.kb.gx file; never mix languages in modeled content"
+  - id: CON-MDL-006
+    group: scope
+    rule: "Create or update an object only when it has a generated object reference in this skill; reject requests for unsupported or legacy object types, suggesting the documented replacement when one is defined. Official websites may be consulted only to answer technical questions, never to author objects"
