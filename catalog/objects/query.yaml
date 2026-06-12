@@ -153,6 +153,7 @@ examples:
           }
 relatedObjects: [OBJ-TRN, OBJ-DSL]
 openQuestions:
+  - "Canonical export serialization (engine-confirmed): clause keywords are lowercase (e.g. `Count(OrderId) by CustomerName`), element property brackets go on indented continuation lines, and EMPTY sections are omitted on export (the engine accepts authored empty sections)"
   - "Query parameter syntax is UNRESOLVED against the engine: declarations both with and without the & prefix fail validation (engine 19.2.0.265 parse error / type mismatch); the parameterized example was replaced by a BY-clause example until the canonical form is confirmed"
   - "Source Example 1 set ExpandCollapse on an element with OutputType 'Card', violating its own restriction; dropped"
   - "Source CONSTRAINTS mention a '#Expressions section' that the syntax does not define (expressions are inline)"

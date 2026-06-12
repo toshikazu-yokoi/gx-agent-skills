@@ -1,0 +1,16 @@
+File AppConfig
+{
+	[Database]
+	Server=localhost
+	Port=5432
+	Database=mydb
+	Username=admin
+
+	[Logging]
+	Level=INFO
+	FilePath=./logs/app.log
+
+	#Properties
+		Description = "Application configuration file"
+	#End
+}

@@ -44,65 +44,29 @@ Use when:
 
 # SYNTAX
 ~~~
+BPDiagram <name>
 {
-	"name": "<name>",
-	"elements": [
-		{
-			"id": "<element-id>",
-			"name": "<element-name>",
-			"x": "<element-x>",
-			"y": "<element-y>",
-			"type": "<element-type>",
-			"taskType": "<element-task-type>",
-			"gatewayType": "<element-gateway-type>",
-			"eventTrigger": "<element-event-trigger>",
-			"connectorInfo": {
-				"condition": {
-					"conditionType": "<element-connector-condition-type>",
-					"conditionRule": "<element-connector-condition-rule>",
-					"text": "<element-connector-condition-text>"
-				},
-				"from": "<element-connector-from>",
-				"to": "<element-connector-to>",
-				"fromPort": "<element-connector-from-port>",
-				"toPort": "<element-connector-to-port>",
-				"points": [
-					{
-						"x": "<element-connector-point-x>",
-						"y": "<element-connector-point-y>"
-					}
-				]
-			},
-			"intermediateEvents": [
-				<element-intermediate-event>
-			],
-			"objects": [
-				{
-					"type": "<element-object-type>",
-					"fullQualifiedName": "<element-object-name>",
-					"relevantData": [
-						{
-							"accessor": "<element-object-relevant-accessor>",
-							"parameter": {
-								"name": "<element-object-relevant-param-name>",
-								"type": "<element-object-relevant-param-type>",
-								"length": <element-object-relevant-param-length>,
-								"decimals": <element-object-relevant-param-decimals>,
-								"signed": <element-object-relevant-param-signed>,
-								"isCollection": <element-object-relevant-param-collection>
-							},
-							"value": "<element-object-relevant-value>"
-						}
-					]
-				}
-			]
-		}
-	]
+	#Diagram
+		<diagram>
+	#End
+
+	#Properties
+		<properties>
+	#End
+
+	#Documentation
+		<documentation>
+	#End
 }
 ~~~
 
 Where:
 - `<name>`: Object name using alphanumeric or underscore, starting with letter
+- `<diagram>`: Diagram definition in XML form (engine-confirmed; an empty diagram is `<Properties />`); the inner XML schema is undocumented — the JSON model below describes the diagram's logical structure
+- `<properties>`: Optional object properties in TOML syntax
+- `<documentation>`: Optional object documentation (exported to external `.doc.md` file)
+
+Diagram logical model (JSON representation from the source; element semantics):
 - `<element-id>`: Numeric element identifier
 - `<element-name>`: Descriptive element name (not used for connectors)
 - `<element-x>`, `<element-y>`: Coordinates of shape top-left corner (ignored for connectors)
@@ -128,6 +92,9 @@ Where:
 Sections:
 | Section | Required |
 |---|---|
+| `#Diagram` | yes |
+| `#Properties` | yes |
+| `#Documentation` | no |
 
 # OUTPUT
 Resolve paths and artifacts per [output](./output.md) with:
@@ -159,40 +126,19 @@ Load these language modules together with this reference:
 - `lang-markdown` (module reference pending Phase B)
 
 # EXAMPLES
-## Example 1: Approve Order process
-Order entered by a user, then routed by an exclusive gateway to approval or customer notification (`EX-BPD-001` — engine validation pending)
-`src/ApproveOrderProcess.gx`:
+## Example 1: Minimal process diagram
+Engine-confirmed canonical text form with an empty diagram definition (`EX-BPD-001`, validated in CI)
+`src/SimpleProcess.gx`:
 ~~~
+BPDiagram SimpleProcess
 {
-	"name": "ApproveOrderProcess",
-	"elements": [
-		{ "id": "1", "type": "StartEvent", "name": "Start", "x": 100, "y": 100 },
-		{ "id": "2", "type": "Task", "name": "Enter Order", "x": 100, "y": 250, "taskType": "User", "objects": [
-			{ "type": "Transaction", "fullQualifiedName": "Order", "relevantData": [
-				{ "accessor": "inout", "parameter": { "name": "OrderId", "type": "NUMERIC", "length": 10 }, "value": "OrderId" }
-			]}
-		]},
-		{ "id": "3", "type": "Task", "name": "Register Product Restock", "x": 100, "y": 400, "taskType": "Script", "objects": [
-			{ "type": "Procedure", "fullQualifiedName": "AddProduct", "relevantData": [
-				{ "accessor": "in", "parameter": { "name": "Name", "type": "CHARACTER", "length": 128 }, "value": "ProductName" },
-				{ "accessor": "in", "parameter": { "name": "Price", "type": "NUMERIC", "length": 10, "decimals": 2 }, "value": "ProductPrice" }
-			]}
-		]},
-		{ "id": "4", "type": "Gateway", "name": "Large order?", "x": 100, "y": 550, "gatewayType": "Exclusive" },
-		{ "id": "5", "type": "EndEvent", "name": "End", "x": 300, "y": 700 },
-		{ "id": "6", "type": "EndEvent", "name": "End", "x": -100, "y": 700 },
-		{ "type": "Connector", "connectorInfo": { "from": "1", "to": "2", "fromPort": "bottom", "toPort": "top" } },
-		{ "type": "Connector", "connectorInfo": { "from": "2", "to": "3", "fromPort": "bottom", "toPort": "top" } },
-		{ "type": "Connector", "connectorInfo": { "from": "3", "to": "4", "fromPort": "bottom", "toPort": "top" } },
-		{ "type": "Connector", "connectorInfo": { "from": "4", "to": "5", "fromPort": "right", "toPort": "top",
-			"condition": { "conditionType": "Rule", "conditionRule": "&OrderTotal > 1000", "text": "If large order" },
-			"points": [ { "x": 120, "y": 570 }, { "x": 300, "y": 570 }, { "x": 300, "y": 682 } ] }
-		},
-		{ "type": "Connector", "connectorInfo": { "from": "4", "to": "6", "fromPort": "left", "toPort": "top",
-			"condition": { "conditionType": "Default", "text": "Otherwise" },
-			"points": [ { "x": 80, "y": 570 }, { "x": -100, "y": 570 } ] }
-		}
-	]
+	#Diagram
+		<Properties />
+	#End
+
+	#Properties
+		Description = "Simple process diagram"
+	#End
 }
 ~~~
 

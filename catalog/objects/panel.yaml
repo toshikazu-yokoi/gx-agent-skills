@@ -323,7 +323,7 @@ examples:
           </layout>
 relatedObjects: [OBJ-DSO]
 openQuestions:
-  - "ENGINE FINDING: the source layout schema (<layout><view><smart>...) does NOT match the real GXML format — actual exports use <Root><Controls><table tableType='Responsive' layoutType='SD|Web'><row><cell>... with controlName attributes (engine NPE on the assumed format); panel layout examples are validation-pending until the layout section of the catalog is rebuilt from real exports"
+  - "ENGINE FINDING: panel text serialization is broken in 19.2.0.265 (GxmlConverter NullReferenceException on BOTH import and export — even IDE-created panels fail export-kb-to-text), so the panel text round-trip is currently unsupported; additionally the source layout schema (<layout><view><smart>...) does NOT match the real GXML format — actual exports use <Root><Controls><table tableType='Responsive' layoutType='SD|Web'><row><cell>... with controlName attributes (engine NPE on the assumed format); panel layout examples are validation-pending until the layout section of the catalog is rebuilt from real exports"
   - "Semantic action-class conflict resolved: the Panel source listed btn-readonly while the DesignSystem object (contract owner) defines .btn-ghost; this entry adopts the DesignSystem contract"
   - "The source prescribes a SetLanguage function missing from common-functions.md; kept in best practices pending documentation"
   - "Layout XML rules duplicate the Procedure report-layout rules; candidate for a shared layout reference module"

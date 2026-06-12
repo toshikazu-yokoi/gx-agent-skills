@@ -1,0 +1,10 @@
+BPDiagram SimpleProcess
+{
+	#Diagram
+		<Properties />
+	#End
+
+	#Properties
+		Description = "Simple process diagram"
+	#End
+}

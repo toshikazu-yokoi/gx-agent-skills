@@ -24,6 +24,12 @@
     "file": "catalog/examples/fixture-kb/src/CustomerCrudAPI.gx"
   },
   {
+    "id": "EX-BPD-001",
+    "object": "OBJ-BPD",
+    "title": "Minimal process diagram",
+    "file": "catalog/examples/fixture-kb/src/SimpleProcess.gx"
+  },
+  {
     "id": "EX-DPR-001",
     "object": "OBJ-DPR",
     "title": "Database-backed collection",
@@ -94,6 +100,18 @@
     "object": "OBJ-EXO",
     "title": "Telemetry external object",
     "file": "catalog/examples/fixture-kb/src/DeviceTelemetryEO.gx"
+  },
+  {
+    "id": "EX-FIL-001",
+    "object": "OBJ-FIL",
+    "title": "JSON configuration file",
+    "file": "catalog/examples/fixture-kb/src/#files/AppSettings.gx"
+  },
+  {
+    "id": "EX-FIL-002",
+    "object": "OBJ-FIL",
+    "title": "INI configuration file",
+    "file": "catalog/examples/fixture-kb/src/#files/AppConfig.gx"
   },
   {
     "id": "EX-FLD-001",

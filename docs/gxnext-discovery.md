@@ -63,20 +63,27 @@ The KB export (`export_kb_to_text` / create-KB side effect) confirmed:
 - **Panel type keyword is `SDPanel`** in the text format — `Panel <name>` fails with
   `TXP0006: Type Panel is invalid`. The nexa source's allowed-values list (which omitted
   `Panel`) was correct; its definition/examples were wrong.
+- **Panel text round-trip is broken in this engine build**: both import (FromGxml) and
+  export (ToGxml) of panel layouts crash with a GxmlConverter NullReferenceException — even
+  IDE-created panels fail `export-kb-to-text`. Panel layout text format is unusable until a
+  fixed engine build.
 - **The source layout schema does not match real GXML.** Actual layout exports use
   `<Root Screenshot="..."><Controls><table tableType="Responsive" layoutType="SD|Web">
   <row><cell><textblock controlName=... />...` — not the `<layout><view><smart>` schema
   described in the nexa Panel reference (engine NPE when parsing it). Report layouts are
   `<layout type="Report"><printBlock .../></layout>`. Stencil layouts export as
   `<name>.stencillayout.xml`. The Panel layout knowledge must be rebuilt from real exports.
-- **File objects with extension-in-name fail**: `File AppSettingsFile.json` parses the dot as
-  a module qualifier (`Module AppSettingsFile not found`); quoting does not help. Canonical
-  File text serialization is unresolved.
+- **File objects (RESOLVED 2026-06-12)**: the object name must NOT include the extension
+  (`File AppConfig` validates; `File AppSettings.json` parses the dot as a module qualifier).
+  Content is inline text or a raw sibling artifact named with the physical file name; IDE
+  binary exports produce `<physical-name>.gx` + raw sibling.
 - **Query `#Parameters` syntax is unresolved**: declarations both with and without the `&`
   prefix fail (parse error / type mismatch); parameterless queries with BY/FOR EACH clauses
-  validate fine.
-- **BPD text files need more than raw JSON**: a bare `{` first line is rejected
-  (`TXP1003: malformed first line without type`); the real BPD text header is unresolved.
+  validate fine. Canonical export serialization: lowercase clause keywords (`by`), property
+  brackets on indented continuation lines, empty sections omitted.
+- **BPD (RESOLVED 2026-06-12)**: the text header is `BPDiagram <name>` with a `#Diagram`
+  XML section (empty diagram = `<Properties />`) — not raw JSON. The inner #Diagram XML
+  schema for non-empty diagrams is still undocumented.
 - **SubTypeGroup validation hits `Cannot save reference with Id = 0`** in scratch validation;
   may require import-time context.
 - **EO member invocation** from a Procedure fails scratch validation until the EO itself is

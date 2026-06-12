@@ -8,13 +8,17 @@ description: Stores external resources (JSON, XML, TXT, etc.) within the Knowled
 A `File` object stores external resources within the Knowledge Base for information exchange
 or deployment packaging.
 
-Content is UTF-8 encoded (plain, JSON, XML, INI, etc.) or Base64 encoded. Only text formats
-may be authored; binary files are read-only and their content is never output. The object
-name must include the file extension in lowercase.
+ENGINE-CONFIRMED (19.2.0.265): the object name does NOT include a file extension — a dot in
+the header is parsed as a module qualifier (`File AppSettings.json` fails; `File AppConfig`
+validates). The physical file (with its extension) is carried either inline as text content
+or as a raw sibling artifact named with the physical file name; IDE exports of binary files
+produce `<physical-file-name>.gx` plus the raw `<physical-file-name>` sibling.
+
+Content is UTF-8 encoded (plain, JSON, XML, INI, etc.). Only text formats may be authored;
+binary files are read-only and their content is never output.
 
 File objects are stored only in module-level `#files/` category directories; they can never
-be placed under folders. The `<content>` block may be omitted when a sibling file named
-exactly `<name>` exists holding the raw content.
+be placed under folders.
 
 Use when:
 - Storing external text resources (JSON, XML, INI, TXT, scripts, source snippets) inside the Knowledge Base
@@ -38,8 +42,8 @@ File <name>
 ~~~
 
 Where:
-- `<name>`: Object name using alphanumeric or underscore, starting with letter; must include the file extension in lowercase
-- `<content>`: File object content in UTF-8 encoding (plain, JSON, XML, INI, etc) or Base64 encoded; omit when a sibling file with the `<name>` filename exists
+- `<name>`: Object name using alphanumeric or underscore, starting with letter; WITHOUT a file extension (a dot is parsed as a module qualifier)
+- `<content>`: File content in UTF-8 encoding (plain, JSON, XML, INI, etc); omit when a raw sibling file holds the content
 - `<properties>`: Optional object properties in TOML syntax
 - `<documentation>`: Optional object documentation; exported to the external `.doc.md` artifact, never inline in `.gx`
 
@@ -54,18 +58,18 @@ Resolve paths and artifacts per [output](./output.md) with:
 - Category directory: `#files/`
 - Files:
   - `#files/<name>.gx`
-  - `#files/<name>.doc.md (only when documentation exists)`
+  - `#files/<physical-file-name> (raw sibling, only when content is not inline)`
 
 # CONSTRAINTS
 Object-specific:
-- `CON-FIL-001` Name must include the file extension in lowercase
-- `CON-FIL-002` Text files only (.txt, .json, .xml, .ini, .bat, .sh, .cs, .java, etc.)
+- `CON-FIL-001` The object name must NOT include a file extension; dots in the header are parsed as module qualifiers (engine-confirmed)
+- `CON-FIL-002` Author text formats only (.txt, .json, .xml, .ini, .bat, .sh, .cs, .java, etc.)
 - `CON-FIL-003` Binary files (.mp3, .wav, .ttf, .otf, .dll, .exe, etc.) are read-only; never output binary content
 - `CON-FIL-004` Avoid leading or trailing tabs/whitespace unless required by the format
 - `CON-FIL-005` Use UTF-8 encoding
 - `CON-FIL-006` Store File objects only in module #files/ directories
 - `CON-FIL-007` Files cannot be specified under folders, only modules
-- `CON-FIL-008` Omit <content> when a sibling file with the <name> filename exists
+- `CON-FIL-008` Omit <content> when a raw sibling artifact holds the content (the sibling is named with the physical file name, including its extension)
 
 All rules in [global-constraints](./global-constraints.md) apply in full.
 
@@ -78,10 +82,10 @@ Load these language modules together with this reference:
 
 # EXAMPLES
 ## Example 1: JSON configuration file
-Application settings stored as a JSON File object in the Root Module (`EX-FIL-001` — engine validation pending)
-`src/#files/AppSettingsFile.json.gx`:
+Application settings stored as a JSON File object in the Root Module (`EX-FIL-001`, validated in CI)
+`src/#files/AppSettings.gx`:
 ~~~
-File AppSettingsFile.json
+File AppSettings
 {
 	{
 		"baseUrl": "https://api.example.com/v1/",
@@ -100,10 +104,10 @@ File AppSettingsFile.json
 ~~~
 
 ## Example 2: INI configuration file
-Application configuration stored as an INI File object (`EX-FIL-002` — engine validation pending)
-`src/#files/AppConfig.ini.gx`:
+Application configuration stored as an INI File object (`EX-FIL-002`, validated in CI)
+`src/#files/AppConfig.gx`:
 ~~~
-File AppConfig.ini
+File AppConfig
 {
 	[Database]
 	Server=localhost
