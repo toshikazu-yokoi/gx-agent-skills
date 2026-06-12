@@ -77,10 +77,11 @@ The KB export (`export_kb_to_text` / create-KB side effect) confirmed:
   (`File AppConfig` validates; `File AppSettings.json` parses the dot as a module qualifier).
   Content is inline text or a raw sibling artifact named with the physical file name; IDE
   binary exports produce `<physical-name>.gx` + raw sibling.
-- **Query `#Parameters` syntax is unresolved**: declarations both with and without the `&`
-  prefix fail (parse error / type mismatch); parameterless queries with BY/FOR EACH clauses
-  validate fine. Canonical export serialization: lowercase clause keywords (`by`), property
-  brackets on indented continuation lines, empty sections omitted.
+- **Query (RESOLVED 2026-06-12, from a real parameterized export)**: parameters are declared
+  WITHOUT `&` and typed with `BasedOn = '<attribute>'` (e.g. `FromDate [ BasedOn = 'OrderDate' ]`),
+  referenced WITH `&` from filters; `#Filters` lines take NO semicolons. `DataType`-typed
+  parameters fail validation. Canonical export serialization: lowercase clause keywords (`by`),
+  property brackets on indented continuation lines, empty sections omitted.
 - **BPD (RESOLVED 2026-06-12)**: the text header is `BPDiagram <name>` with a `#Diagram`
   XML section (empty diagram = `<Properties />`) — not raw JSON. The inner #Diagram XML
   schema for non-empty diagrams is still undocumented.

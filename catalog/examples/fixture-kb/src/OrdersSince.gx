@@ -1,0 +1,21 @@
+Query OrdersSince
+{
+	Element1 = OrderDate [ Description = 'Date' ]
+	Element2 = Sum(OrderTotal) [ Description = 'Total amount' ]
+
+	#Parameters
+		FromDate [ BasedOn = 'OrderDate' ]
+	#End
+
+	#Filters
+		OrderDate >= &FromDate
+	#End
+
+	#Orders
+		OrderDate
+	#End
+
+	#Properties
+		Title = "Orders since date"
+	#End
+}

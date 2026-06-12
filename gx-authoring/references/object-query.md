@@ -10,7 +10,7 @@ A `Query` object defines complex queries for data retrieval from multiple source
 ## Parameters
 Every parameter follows `<param-name> [ <param-properties> ]`, where:
 - `<param-name>`: Parameter name without any prefix, but referenced with ampersand (&) prefix from other sections
-- `<param-properties>`: comma-separated; `DataType` (mandatory), `Description`, `IsCollection` ('True'/'False'), `Value` (default value used when no input is provided)
+- `<param-properties>`: ENGINE-CONFIRMED form: `BasedOn = '<attribute>'` — the parameter takes its type from the referenced attribute (e.g. `FromDate [ BasedOn = 'OrderDate' ]`). The source also lists `DataType`, `Description`, `IsCollection`, `Value` properties, but a `DataType`-typed parameter fails engine validation (19.2.0.265); prefer `BasedOn`
 
 ## Expressions
 Every expression follows `<element-name-alias> = <element-expression> [ <element-properties> ]`, where:
@@ -106,6 +106,8 @@ Object-specific:
 - `CON-QRY-004` Allowed aggregation formulas: Count, Sum, Average, Min, Max
 - `CON-QRY-005` Allowed clause set: BY, DEFINED BY, WEIGHTED BY, FOR EACH, WHERE
 - `CON-QRY-006` Query parameters are declared WITHOUT the & prefix and referenced WITH the & prefix from other sections
+- `CON-QRY-007` Type Query parameters with BasedOn = '<attribute>' (engine-confirmed); DataType-typed parameters fail validation
+- `CON-QRY-008` #Filters lines do NOT end with semicolons (unlike rule/condition sections of other objects; engine-confirmed)
 
 All rules in [global-constraints](./global-constraints.md) apply in full.
 
@@ -169,6 +171,33 @@ Query OrderTotalsPerYearAndCustomer
 	#Properties
 		Title = "Total order amount by year and customer"
 		OutputType = "Chart"
+	#End
+}
+~~~
+
+## Example 3: Parameterized query with BasedOn
+Date-range parameter typed via BasedOn and referenced with the ampersand prefix in the filter (`EX-QRY-003`, validated in CI)
+`src/OrdersSince.gx`:
+~~~
+Query OrdersSince
+{
+	Element1 = OrderDate [ Description = 'Date' ]
+	Element2 = Sum(OrderTotal) [ Description = 'Total amount' ]
+
+	#Parameters
+		FromDate [ BasedOn = 'OrderDate' ]
+	#End
+
+	#Filters
+		OrderDate >= &FromDate
+	#End
+
+	#Orders
+		OrderDate
+	#End
+
+	#Properties
+		Title = "Orders since date"
 	#End
 }
 ~~~

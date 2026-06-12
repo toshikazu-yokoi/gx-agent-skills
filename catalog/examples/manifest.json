@@ -198,6 +198,12 @@
     "file": "catalog/examples/fixture-kb/src/OrderTotalsPerYearAndCustomer.gx"
   },
   {
+    "id": "EX-QRY-003",
+    "object": "OBJ-QRY",
+    "title": "Parameterized query with BasedOn",
+    "file": "catalog/examples/fixture-kb/src/OrdersSince.gx"
+  },
+  {
     "id": "EX-SDT-001",
     "object": "OBJ-SDT",
     "title": "Flat SDT",
