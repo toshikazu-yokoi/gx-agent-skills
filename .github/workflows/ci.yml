@@ -43,5 +43,11 @@ jobs:
       - run: npm ci
       - name: Install gxnext CLI
         run: dotnet tool install --global GeneXus.Next.CLI
+      - name: Dump gxnext tool specs (Phase A discovery)
+        run: |
+          echo "=== gxnext --help ==="
+          gxnext --help || true
+          echo "=== gxnext list-tools --json ==="
+          gxnext list-tools --json || true
       - name: Validate fixture examples
         run: npm run examples
